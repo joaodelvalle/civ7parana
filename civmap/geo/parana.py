@@ -18,7 +18,7 @@ from . import sources
 from .grid import HexGrid
 
 GRID = HexGrid(cols=112, rows=92, hex_km=7.3, lon_west=-55.55, lat_south=-27.25)
-EXAGGERATION = 1.1
+EXAGGERATION = 0.4
 EXTEND_SOURCE = {"Iguaçu (alto)": (-48.98, -25.40)}   # navigable from the Serra do Mar
 FRAME = False         # True = impassable mountain frame beyond STRIP hexes
 WRAP_X = True         # east-west wrap: Paraguay meets the Atlantic across the seam

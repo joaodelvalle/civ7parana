@@ -14,7 +14,8 @@ from collections import deque
 from . import legend
 from .checks import neighbors
 
-STEP = 150        # height difference we treat as a likely cliff
+STEP = 100        # height difference we treat as a likely cliff
+SLOPE = 50        # max height gained per hex away from water
 BANK = 80         # max height of a river/lake bank above the water
 RAMP_EVERY = 3    # along an escarpment, one ramp every N steep hexes
 WATER_STEP = 30   # max height step between neighbouring navigable water tiles
@@ -48,8 +49,15 @@ def _water_kind(proj):
     return kind
 
 
-def build(proj, base, exaggeration=1.1, log=print):
-    """base: {(col,row): metres}. Returns rows of ints (north first)."""
+def build(proj, base, exaggeration=0.4, log=print):
+    """base: {(col,row): metres}. Returns rows of ints (north first).
+
+    Learned in game: navigable river tiles only render and behave as water at
+    elevation 0, and any height step between water tiles becomes a cliff that
+    ships can't pass. So ALL water (sea, lakes, rivers) sits at 0 and the land
+    rises from it in gentle steps: a hex k rings away from water is at most
+    k * SLOPE high. Real relief is scaled down (exaggeration < 1) so plateaus
+    and the Serra still read in 3D without walls of cliffs."""
     w, h = proj.width, proj.height
     E = [[0] * w for _ in range(h)]
     kind = _water_kind(proj)
@@ -58,7 +66,7 @@ def build(proj, base, exaggeration=1.1, log=print):
             if (c, r) not in kind:
                 E[r][c] = int(min(2000, max(0.0, base[(c, r)]) * exaggeration))
 
-    # one smoothing pass on land (keeps the macro relief, softens single-hex spikes)
+    # one smoothing pass on land
     S = [row[:] for row in E]
     for r in range(h):
         for c in range(w):
@@ -69,90 +77,25 @@ def build(proj, base, exaggeration=1.1, log=print):
                 S[r][c] = int(0.6 * E[r][c] + 0.4 * sum(ns) / len(ns))
     E = S
 
-    # lakes: one level per lake, the lowest shore
-    seen = set()
-    for (c, r), k in kind.items():
-        if k != "lake" or (c, r) in seen:
-            continue
-        comp, q = [], deque([(c, r)])
-        seen.add((c, r))
-        while q:
-            cur = q.popleft()
-            comp.append(cur)
-            for n in neighbors(*cur, w, h):
-                if n not in seen and kind.get(n) == "lake":
-                    seen.add(n)
-                    q.append(n)
-        shore = [E[nr][nc] for t in comp for nc, nr in neighbors(*t, w, h) if (nc, nr) not in kind]
-        level = max(0, min(shore) - 5) if shore else 0
-        for cc, rr in comp:
-            E[rr][cc] = level
-
-    # rivers: valley floor, never rising downstream
-    for (c, r), k in kind.items():
-        if k == "river":
-            ns = [E[nr][nc] for nc, nr in neighbors(c, r, w, h) if (nc, nr) not in kind]
-            E[r][c] = max(0, (min(ns) if ns else 0) - 15)
-    for rv in proj.rivers:
-        if rv["kind"] != "navigable":
-            continue
-        lvl = None
-        for c, r in rv["path"]:
-            if kind.get((c, r)) != "river":
-                continue
-            lvl = E[r][c] if lvl is None else min(lvl, E[r][c])
-            E[r][c] = lvl
-
-    # navigable water must be one smooth surface: no step between neighbouring
-    # river/lake tiles bigger than WATER_STEP (big steps become waterfalls/cliffs
-    # that ships can't pass). Sea stays at 0 and anchors the river mouths.
-    lakes = []
-    seen = set()
-    for (c, r), k in kind.items():
-        if k != "lake" or (c, r) in seen:
-            continue
-        comp, q = [], deque([(c, r)])
-        seen.add((c, r))
-        while q:
-            cur = q.popleft()
-            comp.append(cur)
-            for n in neighbors(*cur, w, h):
-                if n not in seen and kind.get(n) == "lake":
-                    seen.add(n)
-                    q.append(n)
-        lakes.append(comp)
-    for _ in range(50):
-        changed = False
-        for (c, r), k in kind.items():
-            if k == "sea":
-                continue
-            for nc, nr in neighbors(c, r, w, h):
-                if (nc, nr) not in kind:
-                    continue
-                lim = E[nr][nc] + WATER_STEP
-                if E[r][c] > lim:
-                    E[r][c] = lim
-                    changed = True
-        for comp in lakes:                       # lakes stay flat
-            lvl = min(E[rr][cc] for cc, rr in comp)
-            for cc, rr in comp:
-                if E[rr][cc] != lvl:
-                    E[rr][cc] = lvl
-                    changed = True
-        if not changed:
-            break
-
-    # banks: land next to water is at most BANK above it
-    for (c, r), k in kind.items():
-        if k == "sea":
-            continue
-        for nc, nr in neighbors(c, r, w, h):
-            if (nc, nr) not in kind:
-                E[nr][nc] = min(E[nr][nc], E[r][c] + BANK)
+    # land climbs out of every water body: ring k is at most k * SLOPE
+    dist = {t: 0 for t in kind}
+    q = deque(kind)
+    while q:
+        cur = q.popleft()
+        for n in neighbors(*cur, w, h):
+            if n not in dist:
+                dist[n] = dist[cur] + 1
+                q.append(n)
+    for r in range(h):
+        for c in range(w):
+            if (c, r) in kind:
+                E[r][c] = 0
+            else:
+                E[r][c] = min(E[r][c], dist.get((c, r), 99) * SLOPE)
 
     proj.elevation = E
     ramps = add_ramps(proj, kind)
-    log(f"  elevação: rios/lagos no nível do vale, {ramps} rampas nas escarpas")
+    log(f"  elevação: toda a água em 0, terra sobe {SLOPE} m por anel, relevo x{exaggeration}, {ramps} rampas")
     return E
 
 
