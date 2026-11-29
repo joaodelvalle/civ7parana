@@ -19,6 +19,7 @@ from .grid import HexGrid
 
 GRID = HexGrid(cols=112, rows=92, hex_km=7.3, lon_west=-55.55, lat_south=-27.25)
 EXAGGERATION = 1.1
+EXTEND_SOURCE = {"Iguaçu (alto)": (-48.98, -25.40)}   # navigable from the Serra do Mar
 FRAME = False         # True = impassable mountain frame beyond STRIP hexes
 WRAP_X = True         # east-west wrap: Paraguay meets the Atlantic across the seam
 OUTSIDE_FEATURES = 0.6  # vegetation density outside Paraná (relative)
@@ -264,7 +265,10 @@ def build(dramatic=True, parana_width=2):
     for name, rv in named.items():
         label = name.replace(" (alto)", "")
         from shapely.geometry import LineString
-        segs = rasterize_line(g, LineString(rv["points"]))
+        pts = rv["points"]
+        if name in EXTEND_SOURCE:                     # start the river at the foot of the Serra
+            pts = [EXTEND_SOURCE[name]] + pts
+        segs = rasterize_line(g, LineString(pts))
         for seq in segs:
             cur = []
             for k in seq:
@@ -551,6 +555,7 @@ def build(dramatic=True, parana_width=2):
     for name, a_, b_ in PF.PASSES:
         elev.carve(proj, tuple(txt(g.to_hex(*a_))), tuple(txt(g.to_hex(*b_))), name)
     elev.open_pockets(proj)
+    elev.navigation_report(proj)
     proj.validate()
     proj.save()
 

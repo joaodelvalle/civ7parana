@@ -81,6 +81,9 @@ def cmd_check(a):
         print("  aviso: players.distant > 0 mas não há Distant Lands (region.txt)")
     from civmap import checks
     checks.report(proj)
+    if proj.elevation:
+        from civmap import elevation
+        elevation.navigation_report(proj)
     return proj
 
 

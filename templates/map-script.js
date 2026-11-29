@@ -210,7 +210,8 @@ function directionTo(x, y, nx, ny) {
 }
 
 function paintRivers() {
-    let ok = 0, bad = 0;
+    let ok = 0, bad = 0, kept = 0;
+    const painted = new Set();      // a tile keeps the first (bigger) river's direction
     for (const r of MAP.rivers) {
         const type = r.kind === "navigable" ? RiverTypes.RIVER_NAVIGABLE : RiverTypes.RIVER_MINOR;
         const p = r.path;
@@ -219,11 +220,55 @@ function paintRivers() {
             const nxt = p[i + 1] || p[i];
             const prev = p[i - 1] || p[i];
             const dir = (i + 1 < p.length) ? directionTo(x, y, nxt[0], nxt[1]) : directionTo(prev[0], prev[1], x, y);
+            const id = y * MAP.width + x;
+            if (painted.has(id)) { kept++; continue; }
+            painted.add(id);
             try { TerrainBuilder.setRiverInfo(x, y, dir, type); ok++; } catch (e) { bad++; }
         }
         try { if (TerrainBuilder.setCustomRiverName && p.length) TerrainBuilder.setCustomRiverName(p[0][0], p[0][1], r.name); } catch (e) { /* optional */ }
     }
-    log("rivers painted: " + ok + " tiles, " + bad + " failed, " + MAP.rivers.length + " rivers");
+    log("rivers painted: " + ok + " tiles, " + bad + " failed, " + kept + " junction tiles kept, " + MAP.rivers.length + " rivers");
+}
+
+// Diagnostic: can each navigable river be sailed end to end? Water network =
+// navigable river tiles + lakes + sea; cliffs between water tiles break it.
+function checkNavigation() {
+    const isNavWater = (x, y) => GameplayMap.isWater(x, y) || GameplayMap.getTerrainType(x, y) === T.navRiver;
+    const comp = new Int32Array(MAP.width * MAP.height).fill(-1);
+    let n = 0, cliffs = 0;
+    const hasCliff = typeof GameplayMap.isCliffCrossing === "function";
+    for (let y = 0; y < MAP.height; y++) for (let x = 0; x < MAP.width; x++) {
+        const id = y * MAP.width + x;
+        if (comp[id] >= 0 || !isNavWater(x, y)) continue;
+        const q = [[x, y]];
+        comp[id] = n;
+        while (q.length) {
+            const [cx, cy] = q.pop();
+            for (const [nx, ny] of neighborsOf(cx, cy)) {
+                const nid = ny * MAP.width + nx;
+                if (comp[nid] >= 0 || !isNavWater(nx, ny)) continue;
+                let cliff = false;
+                if (hasCliff) { try { cliff = GameplayMap.isCliffCrossing(cx, cy, directionTo(cx, cy, nx, ny)); } catch (e) { cliff = false; } }
+                if (cliff) { cliffs++; continue; }
+                comp[nid] = n;
+                q.push([nx, ny]);
+            }
+        }
+        n++;
+    }
+    const byName = {};
+    let lost = 0;
+    for (const r of MAP.rivers) {
+        if (r.kind !== "navigable") continue;
+        const set = byName[r.name] || (byName[r.name] = new Set());
+        for (const [x, y] of r.path) {
+            const c = comp[y * MAP.width + x];
+            if (c < 0) lost++; else set.add(c);
+        }
+    }
+    const broken = Object.keys(byName).filter((k) => byName[k].size > 1);
+    log("navigation check: " + Object.keys(byName).length + " navigable rivers, " + cliffs + " cliff edges between water tiles, " +
+        lost + " river tiles no longer navigable" + (broken.length ? "; BROKEN: " + broken.map((k) => k + "(" + byName[k].size + " parts)").join(", ") : "; all continuous"));
 }
 
 // Diagnostic: is passable land still connected once cliffs exist?
@@ -607,7 +652,10 @@ async function generateMap() {
     }
     step("FertilityBuilder.recalculate", () => FertilityBuilder.recalculate());
     step("assignAdvancedStartRegions", () => assignAdvancedStartRegions());
-    if (MAP.rivers.length) log("navigable river tiles at the end: " + countTerrain(T.navRiver));
+    if (MAP.rivers.length) {
+        log("navigable river tiles at the end: " + countTerrain(T.navRiver));
+        step("checkNavigation", () => checkNavigation());
+    }
     log("generateMap done");
 }
 

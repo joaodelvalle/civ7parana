@@ -17,6 +17,7 @@ from .checks import neighbors
 STEP = 150        # height difference we treat as a likely cliff
 BANK = 80         # max height of a river/lake bank above the water
 RAMP_EVERY = 3    # along an escarpment, one ramp every N steep hexes
+WATER_STEP = 30   # max height step between neighbouring navigable water tiles
 
 HILL_OF = {"g": "G", "p": "P", "d": "D", "j": "J", "t": "T"}
 
@@ -101,6 +102,45 @@ def build(proj, base, exaggeration=1.1, log=print):
                 continue
             lvl = E[r][c] if lvl is None else min(lvl, E[r][c])
             E[r][c] = lvl
+
+    # navigable water must be one smooth surface: no step between neighbouring
+    # river/lake tiles bigger than WATER_STEP (big steps become waterfalls/cliffs
+    # that ships can't pass). Sea stays at 0 and anchors the river mouths.
+    lakes = []
+    seen = set()
+    for (c, r), k in kind.items():
+        if k != "lake" or (c, r) in seen:
+            continue
+        comp, q = [], deque([(c, r)])
+        seen.add((c, r))
+        while q:
+            cur = q.popleft()
+            comp.append(cur)
+            for n in neighbors(*cur, w, h):
+                if n not in seen and kind.get(n) == "lake":
+                    seen.add(n)
+                    q.append(n)
+        lakes.append(comp)
+    for _ in range(50):
+        changed = False
+        for (c, r), k in kind.items():
+            if k == "sea":
+                continue
+            for nc, nr in neighbors(c, r, w, h):
+                if (nc, nr) not in kind:
+                    continue
+                lim = E[nr][nc] + WATER_STEP
+                if E[r][c] > lim:
+                    E[r][c] = lim
+                    changed = True
+        for comp in lakes:                       # lakes stay flat
+            lvl = min(E[rr][cc] for cc, rr in comp)
+            for cc, rr in comp:
+                if E[rr][cc] != lvl:
+                    E[rr][cc] = lvl
+                    changed = True
+        if not changed:
+            break
 
     # banks: land next to water is at most BANK above it
     for (c, r), k in kind.items():
@@ -272,3 +312,56 @@ def open_pockets(proj, max_size=200, log=print):
     left = [len(c) for c, wet in cliff_pockets(proj)[1:] if not wet and len(c) < max_size]
     log(f"  bolsões abertos: {opened}; restantes: {left or 'nenhum'}")
     return opened
+
+
+def navigation_report(proj, log=print):
+    """Checks that every navigable river can be sailed end to end:
+    all its tiles in one water network (rivers + lakes + sea), and no big height
+    step between neighbouring water tiles. Returns list of problems."""
+    w, h = proj.width, proj.height
+    E = proj.elevation
+    kind = _water_kind(proj)
+    comp_of, comps = {}, []
+    for t in kind:
+        if t in comp_of:
+            continue
+        q, comp = deque([t]), []
+        comp_of[t] = len(comps)
+        while q:
+            cur = q.popleft()
+            comp.append(cur)
+            for n in neighbors(*cur, w, h):
+                if n in kind and n not in comp_of:
+                    comp_of[n] = len(comps)
+                    q.append(n)
+        comps.append(comp)
+    problems = []
+    names = {}
+    for rv in proj.rivers:
+        if rv["kind"] != "navigable":
+            continue
+        for t in rv["path"]:
+            names.setdefault(rv["name"], set()).add(comp_of.get(tuple(t)))
+    main = max(range(len(comps)), key=lambda i: len(comps[i]))
+    for name, cs in sorted(names.items()):
+        if None in cs:
+            problems.append(f"{name}: tiles fora da água navegável")
+        if len(cs - {None}) > 1:
+            problems.append(f"{name}: partido em {len(cs)} redes de água separadas")
+    steps = 0
+    worst = 0
+    for t in kind:
+        for n in neighbors(*t, w, h):
+            if n in kind:
+                d = abs(E[t[1]][t[0]] - E[n[1]][n[0]])
+                worst = max(worst, d)
+                if d > WATER_STEP:
+                    steps += 1
+    if steps:
+        problems.append(f"{steps // 2} degraus de água maiores que {WATER_STEP} m (maior: {worst} m)")
+    rede = {n for n, cs in names.items() if cs == {main}}
+    log(f"  navegação: {len(rede)}/{len(names)} rios navegáveis na rede principal "
+        f"({len(comps[main])} hexes de água conectados); maior degrau de água {worst} m")
+    for p_ in problems:
+        log("  PROBLEMA navegação: " + p_)
+    return problems

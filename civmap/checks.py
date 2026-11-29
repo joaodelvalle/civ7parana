@@ -160,7 +160,6 @@ def report(proj, log=print):
         tiles = {tuple(t) for t in rv["path"]}
         if not tiles & ocean and not tiles & edge:
             cut.append(rv["name"])
-    if cut:
-        log(f"  info: rios navegáveis sem saída para o mar (desembocam em lago/represa): {sorted(set(cut))}")
+    # (connectivity of the whole water network is checked in elevation.navigation_report)
     out["rivers_without_sea"] = sorted(set(cut))
     return out

@@ -56,8 +56,8 @@ jjjjjjjjjjjj........ggGgggggggggggg==gggGGggGGGGGGGGggGG==^^GGGGggggggg=GGGGgggg
 .jj.jjjjjjjjj......GGGgGggGGgGgGGGGGGGGGGGGGGGGgGGGGgGGgggG^Ggg=gggggggg====GGGGgG=GGGGGGggg^^JJJJJJJJJJJ.~~~~~~
 .j..jjjjjjj........ggGGJjjGgGGGGGGGGGGGGGGGgGGGgggggggGgggG^Ggg=GGgggggggg==GGGGGGGGGGGgggg^^JJJJJJ...Jj.~~~~~~~
 .jjj...jjjj........jJjjjjjjgGGGGGGGGGGGGggGGggggggggggggggg^GGg=ggggggggggggggGGGGGGGGGGgggg^^jJJJ...Jj..~~~~~~~
-.jjjjj.jjjj.....jjjjjjjjjjjGGGGGGGggggggggGgggggggggggggggg^GggggggggggggggggggGGGGGggggggG^^jjJJ....j.~~~~~~~~~
-.jjjjjjjjjjj....jjjjjjjjjjjjJgggGggGggggGggggggGggGgggggGGGg^GGgggggggggggggggggGgGggggggg^^Jj.JJJ.jjj.~~~~~~~~~
+.jjjjj.jjjj.....jjjjjjjjjjjGGGGGGGggggggggGgggggggggggggggg^GggggggggggggggggggGGGGGggggggGG^jjJJ....j.~~~~~~~~~
+.jjjjjjjjjjj....jjjjjjjjjjjjJgggGggGggggGggggggGggGgggggGGGg^GGgggggggggggggggggGgGgggggg==^Jj.JJJ.jjj.~~~~~~~~~
 .jjjjjjjjjjj..jjjjjjjjjjjjjjjggggGgggGGgggGGGGgGGGgggggGGGGGGGggggggggggggggggggGGggggg==G^^j.....jj..~~~~~~~~~~
 .jjjjjjjjjjj.=gjjj===jjjj==....g===ggggGGgGGGGgGGgggggggGGGGGGgggggggggggggggg=ggGggggg=gg^^jj.....j.~~~~~~~~~~~
 .jjjjjjjjjj.==j==========g=....===...=..gGGGgGGGGggggGggGGGGG^Gggggggggggggg========gg=ggg^^JJJjjj.j.~~~~~~~~~~~
