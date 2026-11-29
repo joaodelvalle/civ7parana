@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="joao-revelar-mapa" version="1" xmlns="ModInfo">
+  <Properties>
+    <Name>Revelar Mapa (teste)</Name>
+    <Description>Revela o mapa inteiro para o jogador humano ao carregar a partida. Para testar mapas.</Description>
+    <Authors>joao</Authors>
+    <Package>Mod</Package>
+    <AffectsSavedGames>0</AffectsSavedGames>
+  </Properties>
+  <Dependencies>
+    <Mod id="base-standard" title="LOC_MODULE_BASE_STANDARD_NAME"/>
+  </Dependencies>
+  <ActionCriteria>
+    <Criteria id="always">
+      <AlwaysMet></AlwaysMet>
+    </Criteria>
+  </ActionCriteria>
+  <ActionGroups>
+    <ActionGroup id="joao-revelar-mapa-game" scope="game" criteria="always">
+      <Actions>
+        <UIScripts>
+          <Item>ui/revelar-mapa.js</Item>
+        </UIScripts>
+      </Actions>
+    </ActionGroup>
+  </ActionGroups>
+</Mod>
