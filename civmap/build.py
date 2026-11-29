@@ -108,7 +108,7 @@ def build(proj):
       </Actions>
     </ActionGroup>"""
     if proj.cities:
-        (out / "ui").mkdir()
+        (out / "ui").mkdir(exist_ok=True)
         names_js = (TEMPLATE.parent / "city-names.js").read_text(encoding="utf-8")
         cities = [{"name": c["name"], "x": c["hex"][0], "y": H - 1 - c["hex"][1]} for c in proj.cities]
         names_js = (names_js.replace("{{CITIES}}", json.dumps(cities, ensure_ascii=False))
@@ -121,6 +121,26 @@ def build(proj):
 
     name = s["name"]
     desc = s["description"]
+
+    # ---- map icon (map-select screen) ----
+    shell_extra = ""
+    if proj.regions:
+        from . import logo
+        (out / "icons").mkdir(exist_ok=True)
+        icon_file = f"{proj.key}-map.png"
+        logo.render_icon(proj, out / "icons" / icon_file)
+        icon_js = ((TEMPLATE.parent / "map-icon.js").read_text(encoding="utf-8")
+                   .replace("{{MOD_ID}}", mod_id).replace("{{ICON_FILE}}", icon_file)
+                   .replace("{{MAP_NAME}}", json.dumps(s["name"], ensure_ascii=False)))
+        (out / "ui").mkdir(exist_ok=True)
+        (out / "ui" / "map-icon.js").write_text(icon_js, encoding="utf-8")
+        shell_extra = f"""
+        <ImportFiles>
+          <Item>icons/{icon_file}</Item>
+        </ImportFiles>
+        <UIScripts>
+          <Item>ui/map-icon.js</Item>
+        </UIScripts>"""
 
     # ---- .modinfo ----
     modinfo = f"""<?xml version="1.0" encoding="utf-8"?>
@@ -145,7 +165,7 @@ def build(proj):
       <Actions>
         <UpdateDatabase>
           <Item>config/config.xml</Item>
-        </UpdateDatabase>
+        </UpdateDatabase>{shell_extra}
       </Actions>
     </ActionGroup>
     <ActionGroup id="{mod_id}-game" scope="game" criteria="always">
@@ -165,7 +185,7 @@ def build(proj):
     config = f"""<?xml version="1.0" encoding="utf-8"?>
 <Database>
   <Maps>
-    <Row File="{script_ref}" Name={quoteattr(name)} Description={quoteattr(desc)} SortIndex="90"/>
+    <Row File="{script_ref}" Name={quoteattr(name)} Description={quoteattr(desc)} SortIndex="90" MapCategoryType="{s.get('mapCategory', 'MAP_CATEGORY_REGIONAL')}"/>
   </Maps>
   <UnsupportedValuesByAge>
     <Row AgeType="AGE_EXPLORATION" Domain="StandardMaps" Value="{script_ref}"/>
