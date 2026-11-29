@@ -60,9 +60,33 @@ function rename(cityID) {
     log((ok ? "renamed " : "kept (not ours) ") + before + " -> " + name + " at " + loc.x + "," + loc.y);
 }
 
+// Diagnostic in the running game: are there cliffs between land and water?
+// (map generation reports none, but the shore may still block landing)
+function cliffReport() {
+    try {
+        let lw = 0, ll = 0, ww = 0;
+        const sample = [];
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+            for (let dir = 0; dir < 6; dir++) {
+                let c = false;
+                try { c = GameplayMap.isCliffCrossing(x, y, dir); } catch (e) { c = false; }
+                if (!c) continue;
+                const n = GameplayMap.getAdjacentPlotLocation({ x: x, y: y }, dir);
+                if (!n || n.x < 0) continue;
+                const a = GameplayMap.isWater(x, y), b = GameplayMap.isWater(n.x, n.y);
+                if (a !== b) { lw++; if (sample.length < 10) sample.push(x + "," + y + "->" + n.x + "," + n.y); }
+                else if (a) ww++; else ll++;
+            }
+        }
+        log("cliffs in game (each counted from both sides): land-water " + lw + ", water-water " + ww + ", land-land " + ll +
+            (sample.length ? " e.g. " + sample.join(" ") : ""));
+    } catch (e) { log("cliffReport failed: " + e); }
+}
+
 engine.whenReady.then(() => {
     if (!onThisMap()) return;
     log("active, " + CITIES.length + " names");
+    cliffReport();
     engine.on("CityInitialized", (data) => {
         try { rename(data.cityID); } catch (e) { log("error: " + e); }
     });

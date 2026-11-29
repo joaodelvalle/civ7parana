@@ -324,6 +324,7 @@ def navigation_report(proj, log=print):
 # tile is a bit higher than the next one downstream and it ends in lower water.
 
 RIVER_RISE = 3       # metres a river tile sits above the tile downstream
+COAST_CAP = (20, 60, 140)  # max land height 1, 2, 3 hexes from the sea
 SLOPE_FROM_WATER = 90  # land rises at most this much per hex away from water
 RIVER_MAX_STEP = 40  # max metres between neighbouring water tiles along the flow
 BANK_MAX = 120       # land next to water is at most this much above it
@@ -476,6 +477,22 @@ def build_flowing(proj, base, exaggeration=1.0, log=print):
             v = E[r][c]
             cur = v if cur is None else max(v, cur + 1)
             E[r][c] = int(cur)
+
+    # coast: land right by the sea stays low (beach / coastal plain), so the
+    # shore never reads as a rocky step between sea and land
+    sea_d = {t: 0 for t in kind if kind[t] == "sea"}
+    q = deque(sea_d)
+    while q:
+        cur = q.popleft()
+        if sea_d[cur] >= len(COAST_CAP):
+            continue
+        for n in neighbors(*cur, w, h):
+            if n not in sea_d and n not in kind:
+                sea_d[n] = sea_d[cur] + 1
+                q.append(n)
+    for (c, r), d in sea_d.items():
+        if (c, r) in land and 1 <= d <= len(COAST_CAP):
+            E[r][c] = min(E[r][c], COAST_CAP[d - 1])
 
     proj.elevation = E
     lv = [level.get(node(t), 0) for t in kind if kind[t] == "river"]
