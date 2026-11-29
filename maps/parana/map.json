@@ -21,7 +21,7 @@
     "rivers": false,
     "features": false,
     "resources": true,
-    "snow": true,
+    "snow": false,
     "discoveries": true,
     "cliffs": true
   },
@@ -29,49 +29,85 @@
   "seed": 1,
   "wonders": [
     {
-      "feature": "FEATURE_IGUAZU_FALLS",
+      "features": [
+        "FEATURE_IGUAZU_FALLS"
+      ],
       "name": "Cataratas do Iguaçu",
       "at": [
         14,
         64
       ],
-      "radius": 3
+      "radius": 3,
+      "prepare": {
+        "terrain": "TERRAIN_HILL",
+        "biome": "BIOME_TROPICAL",
+        "ring": 0
+      }
     },
     {
-      "feature": "FEATURE_ZHANGJIAJIE",
+      "features": [
+        "FEATURE_ZHANGJIAJIE"
+      ],
       "name": "Vila Velha",
       "at": [
         75,
         56
       ],
-      "radius": 3
+      "radius": 3,
+      "prepare": {
+        "terrain": "TERRAIN_HILL",
+        "biome": "BIOME_GRASSLAND",
+        "ring": 1
+      }
     },
     {
-      "feature": "FEATURE_GRAND_CANYON",
+      "features": [
+        "FEATURE_GRAND_CANYON"
+      ],
       "name": "Cânion Guartelá",
       "at": [
         71,
         44
       ],
-      "radius": 3
+      "radius": 4,
+      "prepare": {
+        "terrain": "TERRAIN_FLAT",
+        "biome": "BIOME_DESERT",
+        "ring": 1
+      }
     },
     {
-      "feature": "FEATURE_TORRES_DEL_PAINE",
+      "features": [
+        "FEATURE_MACHAPUCHARE",
+        "FEATURE_TORRES_DEL_PAINE"
+      ],
       "name": "Pico Paraná",
       "at": [
         92,
         56
       ],
-      "radius": 2
+      "radius": 3,
+      "prepare": {
+        "terrain": "TERRAIN_MOUNTAIN",
+        "biome": "BIOME_TROPICAL",
+        "ring": 1
+      }
     },
     {
-      "feature": "FEATURE_REDWOOD_FOREST",
+      "features": [
+        "FEATURE_REDWOOD_FOREST"
+      ],
       "name": "Floresta das Araucárias",
       "at": [
         58,
         77
       ],
-      "radius": 3
+      "radius": 3,
+      "prepare": {
+        "terrain": "TERRAIN_FLAT",
+        "biome": "BIOME_GRASSLAND",
+        "ring": 1
+      }
     }
   ],
   "resourceHints": [

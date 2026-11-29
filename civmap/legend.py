@@ -54,9 +54,11 @@ NAMES_PT = {
 FEATURES = {
     "F": "FEATURE_FOREST", "R": "FEATURE_RAINFOREST", "M": "FEATURE_MANGROVE",
     "W": "FEATURE_MARSH", "S": "FEATURE_SAVANNA_WOODLAND", "T": "FEATURE_TAIGA",
+    "L": "FEATURE_LOTUS", "C": "FEATURE_REEF",
 }
 FEATURE_COLORS = {"F": (20, 70, 30), "R": (10, 60, 20), "M": (60, 90, 50), "W": (90, 140, 120),
-                  "S": (150, 140, 60), "T": (40, 70, 50)}
+                  "S": (150, 140, 60), "T": (40, 70, 50),
+                  "L": (240, 150, 200), "C": (250, 120, 90)}
 
 # region.txt: H = homeland (where players start), D = Distant Lands, anything else = auto
 REGION_HOMELAND = "H"

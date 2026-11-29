@@ -4,7 +4,7 @@
 // matching size. Look for "[civmap-names]" in UI.log / Scripting.log.
 const CITIES = {{CITIES}};
 const W = {{WIDTH}}, H = {{HEIGHT}};
-const RADII = [2, 4, 7];
+const RADII = [2, 4, 7, 12];
 
 function log(m) { console.warn("[civmap-names] " + m); }
 

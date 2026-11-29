@@ -400,6 +400,27 @@ def build(dramatic=True, parana_width=2):
                 and mean[k] < 400 and rnd.random() < 0.18:
             feats[k] = "W"                                                 # várzeas
 
+    # lotus on reservoirs and natural lakes (not on the widened Paraná channel)
+    for k, v in cells.items():
+        if v["zone"] == "lake" and v.get("lake") != "Rio Paraná" and rnd.random() < 0.14:
+            feats[k] = "L"
+    # wet tiles where streams are too small to draw (same trick as Firaxis' Earth map)
+    small = set()
+    for r in R.values():
+        if 4 <= r["dis"] < 15 and r["id"] not in used_ids:
+            for lon_, lat_ in r["pts"][::4]:
+                h_ = g.to_hex(lon_, lat_)
+                if h_:
+                    small.add(h_)
+    minor_tiles = {k for m in minor for k in m}
+    wet = 0
+    for k in small:
+        if k in land and cells[k]["zone"] in ("home", "strip") and k not in mountains and k not in hills \
+                and k not in nav and k not in feats and k not in minor_tiles and rnd.random() < 0.22:
+            feats[k] = "W"
+            wet += 1
+    print(f"Lótus: {list(feats.values()).count('L')}, úmidos de riachos: {wet}")
+
     # ---------- rows ----------
     def tile(c, y):
         k = (c, y)
@@ -423,7 +444,11 @@ def build(dramatic=True, parana_width=2):
         return {"home": "H", "strip": "D"}.get(z, "-")
 
     def feature(c, y):
-        return feats.get((c, y), ".")
+        k = (c, y)
+        f = feats.get(k, ".")
+        if f != "L" and (water(k) or k in nav or (cells[k]["zone"] == "frame")):
+            return "."
+        return f
 
     path = MAPS_DIR / "parana"
     settings = json.loads(json.dumps(DEFAULT_SETTINGS))
@@ -443,9 +468,10 @@ def build(dramatic=True, parana_width=2):
         return [k[0], g.rows - 1 - k[1]]
 
     settings["wonders"] = []
-    for feat, label, lon, lat, rad in PF.WONDERS:
-        h = g.to_hex(lon, lat)
-        settings["wonders"].append({"feature": feat, "name": label, "at": txt(h), "radius": rad})
+    for w in PF.WONDERS:
+        h = g.to_hex(w["lon"], w["lat"])
+        settings["wonders"].append({"features": w["features"], "name": w["name"], "at": txt(h),
+                                    "radius": w["radius"], "prepare": w.get("prepare")})
 
     # resource hint zones
     def zone_hexes(zname):

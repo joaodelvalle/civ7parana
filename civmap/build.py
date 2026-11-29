@@ -52,7 +52,8 @@ def build(proj):
     (out / "maps" / script_name).write_text(js, encoding="utf-8")
 
     ui_items = ""
-    named = [w for w in s.get("wonders", []) if w.get("name")]
+    named = [dict(w, feature=f) for w in s.get("wonders", []) if w.get("name")
+             for f in w.get("features", [w.get("feature")])]
     if named:
         (out / "text").mkdir()
         en = "".join(f'    <Replace Tag="LOC_{w["feature"]}_NAME">\n      <Text>{escape(w["name"])}</Text>\n    </Replace>\n' for w in named)
@@ -154,7 +155,7 @@ def build(proj):
     <Replace Type="{size_type}" Kind="KIND_MAPSIZE"/>
   </Types>
   <Maps>
-    <Row MapSizeType="{size_type}" Name="{size_label}" Description="{size_label}" DefaultPlayers="{players['default']}" PlayersLandmass1="{players['homeland']}" PlayersLandmass2="{players['distant']}" GridWidth="{proj.width}" GridHeight="{proj.height}" NumNaturalWonders="{s['naturalWonders']}" OceanWidth="4" LakeSizeCutoff="10" LakeGenerationFrequency="25" Continents="2" StartSectorRows="{rows}" StartSectorCols="{cols}"/>
+    <Row MapSizeType="{size_type}" Name="{size_label}" Description="{size_label}" DefaultPlayers="{players['default']}" PlayersLandmass1="{players['homeland']}" PlayersLandmass2="{players['distant']}" GridWidth="{proj.width}" GridHeight="{proj.height}" NumNaturalWonders="{s['naturalWonders']}" OceanWidth="4" LakeSizeCutoff="{s.get('lakeSizeCutoff', 250)}" LakeGenerationFrequency="25" Continents="2" StartSectorRows="{rows}" StartSectorCols="{cols}"/>
   </Maps>
 </Database>
 """

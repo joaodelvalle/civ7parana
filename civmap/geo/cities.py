@@ -45,4 +45,20 @@ FOREIGN = [
     ("Puerto Iguazú", -54.57, -25.60), ("Eldorado (AR)", -54.62, -26.40),
     ("Bernardo de Irigoyen", -53.65, -26.25), ("San Pedro (AR)", -54.11, -26.62),
     ("Montecarlo", -54.76, -26.57), ("Wanda", -54.56, -25.97),
+    # Paraguay (Alto Paraná, Canindeyú, Itapúa) — approximate town centres
+    ("Juan E. O'Leary", -55.38, -25.42), ("Itakyry", -55.13, -24.95), ("Yguazú", -55.00, -25.45),
+    ("Juan León Mallorquín", -55.25, -25.38), ("Los Cedrales", -54.73, -25.65),
+    ("Santa Rosa del Monday", -54.90, -25.80), ("Domingo Martínez de Irala", -54.70, -25.90),
+    ("Ñacunday", -54.77, -26.03), ("San Alberto", -54.95, -24.97), ("Minga Porá", -54.95, -24.88),
+    ("Mbaracayú", -54.70, -24.95), ("Tavapy", -55.40, -25.70), ("Iruña", -55.15, -26.15),
+    ("La Paloma", -54.87, -24.12), ("Nueva Esperanza", -54.85, -24.53), ("Corpus Christi", -54.95, -24.08),
+    ("Ypejhú", -55.46, -23.91), ("Itanará", -55.22, -23.98), ("Puente Kyhá", -54.90, -24.03),
+    ("Natalio", -55.12, -26.73), ("María Auxiliadora", -55.27, -26.53), ("Capitán Meza", -55.35, -27.02),
+    ("Tomás Romero Pereira", -55.27, -26.50), ("Edelira", -55.35, -26.83), ("Itapúa Poty", -55.33, -26.60),
+    # Argentina (Misiones)
+    ("Puerto Esperanza", -54.62, -26.02), ("Puerto Libertad", -54.58, -25.92), ("Puerto Piray", -54.71, -26.47),
+    ("San Antonio (AR)", -53.73, -26.06), ("Comandante Andresito", -54.04, -25.67), ("Dos de Mayo", -54.65, -27.02),
+    ("Aristóbulo del Valle", -54.90, -27.10), ("Jardín América", -55.23, -27.04), ("Puerto Rico (AR)", -55.02, -26.80),
+    ("Capioví", -55.06, -26.93), ("San Vicente (AR)", -54.49, -26.99), ("Pozo Azul", -54.33, -26.26),
+    ("Colonia Delicia", -54.53, -26.20), ("Garuhapé", -54.90, -26.82), ("Campo Viera", -55.03, -27.33),
 ]

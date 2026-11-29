@@ -39,13 +39,19 @@ ISLANDS = {
     "Ilha do Mel (Encantadas)": [(-48.32, -25.57)],
 }
 
-# Natural wonders: (game feature, display name, lon, lat, search radius in hexes)
+# Natural wonders. features = game wonders to try in order; prepare = terrain/biome the
+# game requires (from YnAMP's notes), applied around the spot only if the first try fails.
 WONDERS = [
-    ("FEATURE_IGUAZU_FALLS", "Cataratas do Iguaçu", -54.44, -25.69, 3),
-    ("FEATURE_ZHANGJIAJIE", "Vila Velha", -50.03, -25.24, 3),
-    ("FEATURE_GRAND_CANYON", "Cânion Guartelá", -50.32, -24.56, 3),
-    ("FEATURE_TORRES_DEL_PAINE", "Pico Paraná", -48.81, -25.25, 2),
-    ("FEATURE_REDWOOD_FOREST", "Floresta das Araucárias", -51.33, -26.42, 3),
+    {"features": ["FEATURE_IGUAZU_FALLS"], "name": "Cataratas do Iguaçu", "lon": -54.44, "lat": -25.69,
+     "radius": 3, "prepare": {"terrain": "TERRAIN_HILL", "biome": "BIOME_TROPICAL", "ring": 0}},
+    {"features": ["FEATURE_ZHANGJIAJIE"], "name": "Vila Velha", "lon": -50.03, "lat": -25.24,
+     "radius": 3, "prepare": {"terrain": "TERRAIN_HILL", "biome": "BIOME_GRASSLAND", "ring": 1}},
+    {"features": ["FEATURE_GRAND_CANYON"], "name": "Cânion Guartelá", "lon": -50.32, "lat": -24.56,
+     "radius": 4, "prepare": {"terrain": "TERRAIN_FLAT", "biome": "BIOME_DESERT", "ring": 1}},
+    {"features": ["FEATURE_MACHAPUCHARE", "FEATURE_TORRES_DEL_PAINE"], "name": "Pico Paraná", "lon": -48.81, "lat": -25.25,
+     "radius": 3, "prepare": {"terrain": "TERRAIN_MOUNTAIN", "biome": "BIOME_TROPICAL", "ring": 1}},
+    {"features": ["FEATURE_REDWOOD_FOREST"], "name": "Floresta das Araucárias", "lon": -51.33, "lat": -26.42,
+     "radius": 3, "prepare": {"terrain": "TERRAIN_FLAT", "biome": "BIOME_GRASSLAND", "ring": 1}},
 ]
 
 # Land areas where the dominant vegetation is known: (name, lon/lat polygon)

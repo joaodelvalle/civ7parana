@@ -40,6 +40,9 @@ g.GameplayMap = {
   getTerrainType: (x, y) => terrain[idx(x, y)],
   getResourceType: (x, y) => (idx(x, y) in resources ? resources[idx(x, y)] : -1),
   isCliffCrossing: () => false,
+  getElevation: () => 300,
+  getBiomeType: (x, y) => biome[idx(x, y)],
+  getFeatureType: (x, y) => (idx(x, y) in features ? features[idx(x, y)] : -1),
   getPlotDistance: (x1, y1, x2, y2) => { // hex distance, odd rows shifted east
     const toCube = (x, y) => { const q = x - (y - (y & 1)) / 2; return [q, y, -q - y]; };
     const a = toCube(x1, y1), b = toCube(x2, y2);
@@ -61,7 +64,8 @@ Object.assign(g.TerrainBuilder, {
   getRandomNumber: (n) => Math.floor(Math.random() * n),
 });
 const lookupTable = (prefix) => ({ lookup: (t) => (typeof t === "string" && t.startsWith(prefix) ? { $index: t.length } : null) });
-g.GameInfo.Features = lookupTable("FEATURE_");
+g.GameInfo.Features = Object.assign(["FOREST","RAINFOREST","MANGROVE","MARSH","SAVANNA_WOODLAND","TAIGA","REEF","IGUAZU_FALLS","ZHANGJIAJIE","GRAND_CANYON","TORRES_DEL_PAINE","REDWOOD_FOREST"].map((n, i) => ({ FeatureType: "FEATURE_" + n, $index: i })),
+  { lookup(t) { return this.find((r) => r.FeatureType === t) || null; } });
 g.GameInfo.Resources = lookupTable("RESOURCE_");
 g.ResourceTypes = { NO_RESOURCE: -1 };
 g.ResourceBuilder = { canHaveResource: () => true, setResourceType: (x, y, r) => { resources[idx(x, y)] = r; } };

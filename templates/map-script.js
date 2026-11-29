@@ -22,9 +22,17 @@ const MAP = {{MAP_JSON}};
 const TERRAIN_ROWS = {{TERRAIN_ROWS}};
 const REGION_ROWS = {{REGION_ROWS}};
 const FEATURE_ROWS = {{FEATURE_ROWS}};
-const FEATURE_TYPES = {
-    "F": "FEATURE_FOREST", "R": "FEATURE_RAINFOREST", "M": "FEATURE_MANGROVE",
-    "W": "FEATURE_MARSH", "S": "FEATURE_SAVANNA_WOODLAND", "T": "FEATURE_TAIGA",
+// Each features.txt char lists acceptable game features, best first; the first
+// one that exists in this game version and is legal on the tile is used.
+const FEATURE_CANDIDATES = {
+    "F": ["FOREST", "SAVANNA_WOODLAND", "RAINFOREST", "TAIGA"],
+    "R": ["RAINFOREST", "FOREST"],
+    "M": ["MANGROVE", "MARSH"],
+    "W": ["MARSH", "WATERING_HOLE", "MANGROVE", "BOG", "OASIS"],
+    "S": ["SAVANNA_WOODLAND", "FOREST"],
+    "T": ["TAIGA", "FOREST"],
+    "L": ["LOTUS", "REEF"],
+    "C": ["REEF"],
 };
 
 // Terrain/biome indices come from the base game's map-globals.
@@ -112,11 +120,12 @@ function paintBiomes(iWidth, iHeight) {
     const marine = globals.g_MarineBiome;
     for (let y = 0; y < iHeight; y++) {
         for (let x = 0; x < iWidth; x++) {
-            if (GameplayMap.isWater(x, y)) {
+            const ch = charAt(x, y);
+            const isRiver = GameplayMap.getTerrainType(x, y) === T.navRiver;
+            if (GameplayMap.isWater(x, y) && !isRiver) {
                 TerrainBuilder.setBiomeType(x, y, marine);
                 continue;
             }
-            const ch = charAt(x, y);
             let biome = (TILE[ch] || TILE["p"])[1];
             if (biome < 0) biome = neighborBiome(x, y, iWidth, iHeight);
             TerrainBuilder.setBiomeType(x, y, biome);
@@ -232,14 +241,16 @@ function neighborsOf(x, y) {
 
 function checkCliffPockets() {
     if (typeof GameplayMap.isCliffCrossing !== "function") { log("isCliffCrossing not available; skipping cliff check"); return; }
-    const passable = (x, y) => !GameplayMap.isWater(x, y) && !GameplayMap.isImpassable(x, y);
+    // navigable rivers count as passable (units cross them); lakes and sea don't
+    const passable = (x, y) => (!GameplayMap.isWater(x, y) || GameplayMap.getTerrainType(x, y) === T.navRiver)
+        && !GameplayMap.isImpassable(x, y);
     const seen = new Set();
     const sizes = [];
     let cliffEdges = 0;
     for (let y = 0; y < MAP.height; y++) for (let x = 0; x < MAP.width; x++) {
         const id = y * MAP.width + x;
         if (seen.has(id) || !passable(x, y)) continue;
-        let n = 0;
+        let n = 0, touchesWater = false;
         const q = [[x, y]];
         seen.add(id);
         while (q.length) {
@@ -247,6 +258,7 @@ function checkCliffPockets() {
             n++;
             for (const [nx, ny] of neighborsOf(cx, cy)) {
                 const nid = ny * MAP.width + nx;
+                if (GameplayMap.isWater(nx, ny) && GameplayMap.getTerrainType(nx, ny) !== T.navRiver) touchesWater = true;
                 if (seen.has(nid) || !passable(nx, ny)) continue;
                 const dir = directionTo(cx, cy, nx, ny);
                 let cliff = false;
@@ -256,12 +268,12 @@ function checkCliffPockets() {
                 q.push([nx, ny]);
             }
         }
-        sizes.push(n);
+        sizes.push(touchesWater ? n : -n);   // negative = landlocked
     }
-    sizes.sort((a, b) => b - a);
-    const small = sizes.filter((s) => s < 30);
-    log("cliff check: " + cliffEdges + " cliff edges; land areas " + sizes.slice(0, 6).join(",") +
-        (small.length ? "; WARNING " + small.length + " small pockets (" + small.slice(0, 10).join(",") + ")" : "; no pockets"));
+    sizes.sort((a, b) => Math.abs(b) - Math.abs(a));
+    const small = sizes.filter((s) => s < 0 && -s < 30).map((s) => -s);
+    log("cliff check: " + cliffEdges + " cliff edges; land areas " + sizes.slice(0, 6).map(Math.abs).join(",") +
+        (small.length ? "; WARNING " + small.length + " landlocked pockets (" + small.slice(0, 10).join(",") + ")" : "; no landlocked pockets"));
 }
 
 function countTerrain(t) {
@@ -271,55 +283,109 @@ function countTerrain(t) {
 }
 
 // Features from features.txt, checked against the game's own placement rules.
+const NO_FEATURE = (typeof FeatureTypes !== "undefined" && FeatureTypes.NO_FEATURE !== undefined) ? FeatureTypes.NO_FEATURE : -1;
+
 function paintFeatures() {
     if (!FEATURE_ROWS.length) return;
+    const all = [];
+    for (const f of GameInfo.Features) all.push(f.FeatureType);
+    log("features in this game: " + all.join(","));
     const idx = {};
-    for (const k in FEATURE_TYPES) {
-        const row = GameInfo.Features.lookup(FEATURE_TYPES[k]);
-        idx[k] = row ? row.$index : -1;
+    for (const k in FEATURE_CANDIDATES) {
+        idx[k] = [];
+        for (const name of FEATURE_CANDIDATES[k]) {
+            const row = GameInfo.Features.lookup("FEATURE_" + name);
+            if (row) idx[k].push(row.$index);
+        }
     }
     let ok = 0, rejected = 0;
+    const per = {};
     for (let y = 0; y < MAP.height; y++) {
         const line = FEATURE_ROWS[MAP.height - 1 - y];
         for (let x = 0; x < MAP.width; x++) {
             const ch = line[x];
-            if (!(ch in idx) || idx[ch] < 0) continue;
-            const param = { Feature: idx[ch], Direction: -1, Elevation: 0 };
-            if (TerrainBuilder.canHaveFeatureParam(x, y, param)) { TerrainBuilder.setFeatureType(x, y, param); ok++; }
-            else rejected++;
+            if (!idx[ch] || !idx[ch].length) continue;
+            if (GameplayMap.getFeatureType(x, y) !== NO_FEATURE) continue;   // keep wonders
+            let placed = false;
+            for (const f of idx[ch]) {
+                const param = { Feature: f, Direction: -1, Elevation: 0 };
+                if (TerrainBuilder.canHaveFeatureParam(x, y, param)) {
+                    TerrainBuilder.setFeatureType(x, y, param);
+                    placed = true;
+                    break;
+                }
+            }
+            if (placed) { ok++; per[ch] = (per[ch] || 0) + 1; } else rejected++;
         }
     }
-    log("features painted: " + ok + " (rejected by game rules: " + rejected + ")");
+    log("features painted: " + ok + " " + JSON.stringify(per) + " (rejected by game rules: " + rejected + ")");
 }
 
 // Natural wonders at real places: try the spot, then nearby tiles, all directions.
+// If none fits, "prepare" rewrites terrain/biome around a candidate to what the
+// wonder needs and tries again (reverting when it still fails).
+function tryWonderAt(row, x, y) {
+    const elev = GameplayMap.getElevation ? GameplayMap.getElevation(x, y) : 0;
+    for (let dir = -1; dir < 6; dir++) {
+        const param = { Feature: row.$index, Direction: dir, Elevation: elev };
+        if (!TerrainBuilder.canHaveFeatureParam(x, y, param)) continue;
+        TerrainBuilder.setFeatureType(x, y, param);
+        if (GameplayMap.getFeatureType(x, y) === row.$index) return dir;
+    }
+    return null;
+}
+
 function placeWonders() {
     let placed = 0;
+    const tIdx = { TERRAIN_HILL: T.hill, TERRAIN_FLAT: T.flat, TERRAIN_MOUNTAIN: T.mountain };
+    const bIdx = { BIOME_TROPICAL: B.tropical, BIOME_GRASSLAND: B.grass, BIOME_PLAINS: B.plains,
+                   BIOME_DESERT: B.desert, BIOME_TUNDRA: B.tundra };
     for (const w of MAP.wonders) {
-        const row = GameInfo.Features.lookup(w.feature);
-        if (!row) { log("wonder " + w.feature + " not in this game"); continue; }
+        const rows = (w.features || [w.feature]).map((f) => GameInfo.Features.lookup(f)).filter((r) => r);
+        if (!rows.length) { log("wonder " + w.name + ": none of " + w.features + " exist in this game"); continue; }
         const [ax, ay] = w.at;
-        const cands = [];
         const rad = w.radius || 3;
+        const cands = [];
         for (let y = ay - rad; y <= ay + rad; y++) for (let x = ax - rad; x <= ax + rad; x++) {
             if (x < 0 || y < 0 || x >= MAP.width || y >= MAP.height) continue;
             const d = GameplayMap.getPlotDistance(ax, ay, x, y);
             if (d <= rad) cands.push([d, x, y]);
         }
         cands.sort((a, b) => a[0] - b[0]);
-        let done = false;
-        for (const [d, x, y] of cands) {
-            for (let dir = -1; dir < 6 && !done; dir++) {
-                const param = { Feature: row.$index, Direction: dir, Elevation: 0 };
-                if (TerrainBuilder.canHaveFeatureParam(x, y, param)) {
-                    TerrainBuilder.setFeatureType(x, y, param);
-                    log("wonder " + w.feature + " placed at " + x + "," + y + " (dist " + d + ", dir " + dir + ")");
-                    done = true;
-                }
+        let done = null;
+        for (const row of rows) {
+            for (const [d, x, y] of cands) {
+                const dir = tryWonderAt(row, x, y);
+                if (dir !== null) { done = [row, x, y, d, dir, "as is"]; break; }
             }
             if (done) break;
         }
-        if (done) placed++; else log("wonder " + w.feature + " could not be placed near " + ax + "," + ay);
+        if (!done && w.prepare) {
+            const tt = tIdx[w.prepare.terrain], bb = bIdx[w.prepare.biome];
+            outer:
+            for (const row of rows) {
+                for (const [d, x, y] of cands.slice(0, 19)) {
+                    if (GameplayMap.isWater(x, y)) continue;
+                    const tiles = [[x, y]].concat(w.prepare.ring ? neighborsOf(x, y) : []);
+                    const saved = tiles.map(([tx, ty]) => [tx, ty, GameplayMap.getTerrainType(tx, ty), GameplayMap.getBiomeType(tx, ty)]);
+                    for (const [tx, ty] of tiles) {
+                        if (GameplayMap.isWater(tx, ty) || GameplayMap.getTerrainType(tx, ty) === T.navRiver) continue;
+                        if (tt !== undefined) TerrainBuilder.setTerrainType(tx, ty, tt);
+                        if (bb !== undefined) TerrainBuilder.setBiomeType(tx, ty, bb);
+                    }
+                    const dir = tryWonderAt(row, x, y);
+                    if (dir !== null) { done = [row, x, y, d, dir, "prepared"]; break outer; }
+                    for (const [tx, ty, ot, ob] of saved) { TerrainBuilder.setTerrainType(tx, ty, ot); TerrainBuilder.setBiomeType(tx, ty, ob); }
+                }
+            }
+        }
+        if (done) {
+            placed++;
+            log("wonder " + w.name + " = " + done[0].FeatureType + " at " + done[1] + "," + done[2] +
+                " (dist " + done[3] + ", dir " + done[4] + ", " + done[5] + ")");
+        } else {
+            log("wonder " + w.name + " could not be placed near " + ax + "," + ay);
+        }
     }
     return placed;
 }
@@ -454,7 +520,7 @@ async function generateMap() {
     }
     const opt = MAP.options;
 
-    paintTerrain(iWidth, iHeight);
+    step("paintTerrain", () => paintTerrain(iWidth, iHeight));
     step("validateAndFixTerrain#1", () => TerrainBuilder.validateAndFixTerrain());
     step("recalculateAreas#1", () => AreaBuilder.recalculateAreas());
     step("stampContinents#1", () => TerrainBuilder.stampContinents());
