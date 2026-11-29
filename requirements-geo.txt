@@ -1,0 +1,4 @@
+shapely>=2
+h5py>=3
+pyshp>=2
+pytest>=8

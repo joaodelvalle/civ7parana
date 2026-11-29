@@ -1,0 +1,21 @@
+[project]
+name = "civ7-map-builder"
+version = "0.6.0"
+description = "Build, preview and install custom Civilization VII maps (including a real-geography Paraná map)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["pillow>=10", "numpy>=1.24"]
+
+[project.optional-dependencies]
+geo = ["shapely>=2", "h5py>=3", "pyshp>=2"]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["civmap", "civmap.geo", "civmap.generators"]
+
+[tool.setuptools.package-data]
+civmap = ["templates/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

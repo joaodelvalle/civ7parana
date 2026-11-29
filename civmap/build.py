@@ -7,7 +7,7 @@ from xml.sax.saxutils import escape, quoteattr
 
 from .project import BUILD_DIR, ROOT
 
-TEMPLATE = ROOT / "templates" / "map-script.js"
+TEMPLATE = Path(__file__).resolve().parent / "templates" / "map-script.js"
 
 
 def build(proj):
@@ -87,7 +87,7 @@ def build(proj):
     </ActionGroup>"""
     if proj.cities:
         (out / "ui").mkdir()
-        names_js = (ROOT / "templates" / "city-names.js").read_text(encoding="utf-8")
+        names_js = (TEMPLATE.parent / "city-names.js").read_text(encoding="utf-8")
         cities = [{"name": c["name"], "x": c["hex"][0], "y": H - 1 - c["hex"][1]} for c in proj.cities]
         names_js = (names_js.replace("{{CITIES}}", json.dumps(cities, ensure_ascii=False))
                     .replace("{{WIDTH}}", str(proj.width)).replace("{{HEIGHT}}", str(proj.height)))

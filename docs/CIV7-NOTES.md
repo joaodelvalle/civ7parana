@@ -1,0 +1,31 @@
+# Notas sobre a engine do Civ VII (aprendidas testando)
+
+Versão do jogo nos testes: 1.5.x, com DLCs (inclusive as maravilhas de montanha).
+
+## Mod e carregamento
+- O jogo lê os mods **só ao iniciar**. A cada nova versão: fechar o jogo, abrir e criar um jogo novo. Um save antigo mantém o mapa antigo.
+- Textos que trocam nomes de coisas do jogo (por exemplo `LOC_FEATURE_*_NAME`) precisam carregar **depois** das DLCs (`<LoadOrder>5000</LoadOrder>` num ActionGroup próprio). Caso contrário a DLC tenta inserir o mesmo texto, dá `UNIQUE constraint failed: LocalizedText` e o jogo desativa **todos** os mods ("Content configuration validation failed").
+- Um tamanho de mapa próprio = `Types` + `Maps` (data/maps.xml, escopo game) + `MapSizes` + `SupportedValuesByMap` (config.xml, escopo shell).
+- `LakeSizeCutoff` define até que tamanho uma água interna conta como lago. No Paraná usamos 250, para as represas serem lagos (água doce, lótus).
+
+## Rios navegáveis e elevação ⚠️
+- Pintar rio navegável funciona: `TERRAIN_NAVIGABLE_RIVER` no terreno + `TerrainBuilder.setRiverInfo(x, y, direção, RiverTypes.RIVER_NAVIGABLE)`. O jogo confirma o tipo pelo `GameplayMap.getRiverType`.
+- **Pintar elevação própria (`TerrainBuilder.setElevation`) estragou os rios em todas as tentativas:**
+  - v1: água em 0 e terra com a altitude real → penhascos profundos ao longo dos rios.
+  - v3: água no nível do vale → trechos de rio aparecem como leito seco e o jogo vê dezenas de "penhascos" entre hexes de água.
+  - v4/v5: água em 0 e terra subindo devagar → ainda 87–91 "penhascos" entre hexes de água, mesmo **sem** `generateCliffsFromElevation`.
+  - O jogo arredonda os valores em degraus (por exemplo 91 → 128) e altera a altitude de alguns hexes de rio.
+- v6: não enviamos elevação (`paintElevation: false`) e deixamos `TerrainBuilder.buildElevation()` do jogo calcular. O relevo aparece pelas colinas e montanhas.
+- `TerrainBuilder.defineNamedRivers` não existe na 1.5 (o script chama só se existir).
+
+## Penhascos
+- `generateCliffsFromElevation()` cria penhascos onde há desnível, e eles bloqueiam a passagem, inclusive de barcos entre hexes de água. Por isso ficam desligados (`cliffs: false`).
+
+## Maravilhas naturais
+- Use `canHaveFeatureParam` + `setFeatureType({Feature, Direction, Elevation})` e confira depois com `getFeatureType`.
+- Cataratas (Iguazu, Gullfoss) quase nunca aceitam posição fixa: precisam de colina tropical/tundra + rio + uma geometria de penhasco que o script não controla. Zhangjiajie e Grand Canyon entram depois que o terreno em volta é ajustado ("prepare"). O Grand Canyon não aceita rio vizinho.
+
+## Outros
+- Regiões: terra natal = `LANDMASS_REGION_WEST`, Distant Lands = `LANDMASS_REGION_EAST` (`TerrainBuilder.setLandmassRegionId`). Os recursos dependem disso desde a 1.3.
+- Revelar o mapa: `WorldBuilder.MapPlots.setAllRevealed(playerId, true)` num UI script (veja `mods/revelar-mapa`).
+- Logs: `%LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VII\Logs` (`Scripting.log`, `Modding.log`, `Database.log`).

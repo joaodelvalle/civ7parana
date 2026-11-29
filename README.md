@@ -1,90 +1,67 @@
 # civ7-map-builder
 
-Kit pequeno para criar mapas próprios do **Civilization VII (PC)**. Ele gera uma prévia em PNG e instala o mapa como mod na pasta do jogo.
+Kit para criar mapas próprios do **Civilization VII (PC)**: gera um preview em PNG, empacota o mapa como mod e instala na pasta do jogo. Inclui um mapa do **Paraná** feito com dados geográficos reais: relevo, rios, represas, baías, biomas e cidades.
 
+![Preview do Paraná](docs/img/parana-preview.png)
+
+## Começando (Windows)
+
+```bat
+pip install -r requirements.txt
+civmap list                      :: mapas disponíveis
+civmap preview parana            :: build\parana-preview.png
+civmap deploy parana             :: instala em %LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VII\Mods
 ```
-maps/<nome>/terrain.txt  ──►  preview (PNG)
-        │
-        └──►  build  ──►  build/<mod-id>/  ──►  deploy  ──►  %LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VII\Mods
-```
 
-## Instalação (Windows)
-
-1. Python 3.10+ (python.org, marque "Add to PATH").
-2. Nesta pasta, rode: `pip install -r requirements.txt`
-3. Opcional: Node.js 18+, para rodar o teste do script fora do jogo.
+No jogo: **Conteúdo adicional → Mods**, ative o mapa. Depois crie um jogo (Antiguidade) e escolha o mapa e o tamanho.
+O Civ só lê os mods ao iniciar, então **feche e abra o jogo** a cada nova versão.
 
 ## Comandos
 
 | Comando | O que faz |
 |---|---|
-| `python civmap.py new "Ilha Teste" --distant` | Cria um mapa procedural em `maps/ilha-teste/` |
-| `python civmap.py from-image "Parana" mapa.png --width 80 --height 50` | Cria um mapa a partir de uma imagem |
-| `python civmap.py preview ilha-teste` | Gera `build/ilha-teste-preview.png` |
-| `python civmap.py check ilha-teste` | Valida o mapa |
-| `python civmap.py build ilha-teste` | Gera a pasta do mod em `build/` |
-| `python civmap.py deploy ilha-teste` | Gera e copia para a pasta Mods do jogo |
-| `python civmap.py pack ilha-teste` | Gera um `.zip` para compartilhar |
-| `python civmap.py logs` | Mostra as linhas `[civmap]` do `Scripting.log` |
-| `node tests/run-mock.mjs build/<mod-id>/maps/<nome>-map.js 4` | Roda o script num motor simulado |
+| `civmap new "Nome" [--distant]` | mapa procedural novo em `maps/<nome>/` |
+| `civmap from-image "Nome" img.png` | mapa a partir de uma imagem |
+| `civmap generate parana` | regera o Paraná a partir dos dados geográficos (precisa de `data/raw/`, veja [docs/DATA.md](docs/DATA.md)) |
+| `civmap check <nome>` | valida: tamanho, passagens, espaço para cidades, navegação dos rios |
+| `civmap preview <nome>` | gera o PNG |
+| `civmap build <nome>` | gera o mod em `build/<mod-id>/` |
+| `civmap deploy <nome>` | build e instalação no jogo |
+| `civmap pack <nome>` | build em `.zip` para compartilhar |
+| `civmap test [nome]` | roda o map script num motor simulado (precisa de Node 18+) |
+| `civmap logs` | linhas `[civmap]` do log do jogo |
+| `python -m pytest` | testes do lado Python |
 
-## Formato do mapa
+Fora do Windows, use `python civmap.py …` no lugar de `civmap …`.
 
-Cada mapa é uma pasta em `maps/<nome>/` com três arquivos.
+## Estrutura
 
-**`terrain.txt`**: um caractere por hexágono, com o **norte no topo**.
+```
+civmap/              código (CLI em civmap.py)
+  templates/         map script e script de nomes de cidade (JS que roda no jogo)
+  geo/               geração a partir de dados reais (grade hexagonal, relevo, rios, Paraná)
+  generators/        mapas procedurais e a partir de imagem
+maps/<nome>/         cada mapa: terrain.txt, region.txt, features.txt, rivers.json, cities.json, map.json
+mods/                mods auxiliares (revelar-mapa, para testes)
+data/                dados geográficos públicos já recortados (data/raw/ fica fora do git)
+tests/               pytest + motor simulado em Node (tests/js)
+docs/                arquitetura, dados, notas sobre a engine do Civ VII, imagens
+```
 
-| Char | Tile | | Char | Tile |
-|---|---|---|---|---|
-| `~` | oceano | | `^` | montanha |
-| `.` | costa (dentro da terra vira lago) | | | |
-| `g` / `G` | pradaria / colinas de pradaria | | `p` / `P` | planície / colinas |
-| `d` / `D` | deserto / colinas | | `j` / `J` | tropical / colinas |
-| `t` / `T` | tundra / colinas | | | |
+Mais detalhes:
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): como um mapa vira mod e o que o script faz no jogo
+- [docs/FORMAT.md](docs/FORMAT.md): formato dos arquivos de mapa
+- [docs/CIV7-NOTES.md](docs/CIV7-NOTES.md): o que aprendemos sobre a engine (rios, elevação, penhascos, textos)
+- [docs/DATA.md](docs/DATA.md): fontes de dados e licenças
+- [CHANGELOG.md](CHANGELOG.md)
 
-**`region.txt`** (opcional): mesmo tamanho do `terrain.txt`. `H` marca a terra natal, onde os jogadores começam, e `D` marca as Distant Lands. Sem esse arquivo, toda a terra é terra natal.
+## Mapa do Paraná
 
-**`map.json`**: nome, jogadores (`players.homeland` / `players.distant`), latitudes, opções (rios, recursos, features…) e `starts`.
-`starts` é opcional e define inícios fixos como `[coluna, linha]` do `terrain.txt`. O primeiro é o jogador 0, que normalmente é você.
-
-## Como funciona no jogo
-
-O build gera um mod com:
-
-- `.modinfo`
-- `config/config.xml`: registra o mapa e um tamanho próprio na tela de criação de jogo
-- `data/maps.xml`: o tamanho do mapa (grid, jogadores, maravilhas)
-- `maps/<nome>-map.js`: o map script
-
-O script pinta o terreno e os biomas do `terrain.txt`. Depois chama os geradores do próprio jogo (`base-standard`): elevação, rios, features, maravilhas naturais, recursos, posições iniciais e descobertas. Por isso o mapa joga como um mapa oficial. Ele também marca Terra Natal e Distant Lands com `setLandmassRegionId`, que é o que o sistema de recursos usa desde o patch 1.3.
-
-Cada fase roda protegida. Se algo falhar, aparece `[civmap] FAILED <fase>` no `Scripting.log`, em vez de o jogo travar em silêncio. Use `python civmap.py logs` para ver.
-
-## Primeiro teste no jogo
-
-1. `python civmap.py deploy ilha-teste`
-2. Abra o Civ VII. Vá em **Conteúdo adicional → Mods** e confirme que "Ilha Teste" está ativado.
-3. **Criar jogo**: escolha Antiguidade, Tipo de mapa "Ilha Teste", tamanho "60 x 40" e 4 jogadores.
-4. Jogue alguns turnos. Confira se aparecem rios, recursos e descobertas, e se a IA se move.
-5. Se der problema: `python civmap.py logs`. Os arquivos `Modding.log` e `Scripting.log` ficam em `%LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VII\Logs`.
-
-> O mapa só aparece para jogos que começam na Antiguidade, assim como os mapas fixos do Civ7Map. Ele continua normalmente nas eras seguintes.
-
-## Limitações conhecidas
-
-- A integração com a API do jogo foi escrita a partir do YnAMP (v1.0.14, validado no Civ7 1.3.2) e dos exports do Civ7Map (1.5.1). Ela **ainda não foi rodada no jogo real**. O mock (`tests/run-mock.mjs`) só garante que não há erro de JavaScript e que a grade, as regiões e os inícios estão coerentes.
-- Os rios são gerados pelo jogo a partir da elevação, então não ficam nos lugares reais. Pintar rios é o próximo passo.
-- Features (florestas etc.) e recursos são aleatórios. Dá para fixar depois.
-
-## Decisões
-
-- O projeto não usa o [civ7-modding-tools](https://github.com/mateicanavra/civ7-modding-tools). É um monorepo grande (Bun, Nx, TypeScript) e pesado demais para o que precisamos aqui. Ele continua sendo uma boa referência.
-- O formato `.Civ7Map` (SQLite do WorldBuilder, usado pelo Civ7Map) é uma alternativa. O map script em JS é mais simples e mais fácil de depurar.
-- O formato texto (`terrain.txt`) foi escolhido de propósito: você ou o Claude Code conseguem editar à mão e ver o diff no git.
-
-## Próximos passos
-
-- [ ] Validar o primeiro mapa no jogo
-- [ ] Gerador "Paraná": DEM real (Copernicus/SRTM) mais contorno do estado, convertidos para a grade
-- [ ] Rios pintados (`setRiverInfo`) e nomes de rios
-- [ ] Features e recursos fixos
+| | |
+|---|---|
+| Tamanho | 112 × 92 hexes (~7,3 km por hex), contínuo leste-oeste |
+| Jogadores | 6 por padrão (4 no Paraná e 2 nas Distant Lands), de 4 a 8 |
+| Rios navegáveis | Paraná, Paranapanema, Iguaçu (desde a Serra do Mar), Ivaí, Tibagi, Piquiri, Cinzas, Itararé, Pirapó, Chopim, Ivinheima, Ribeira |
+| Represas e baías | Itaipu, Porto Primavera, Capivara, Chavantes, as do Iguaçu; baías de Paranaguá, Guaratuba e Babitonga |
+| Maravilhas | Cataratas do Iguaçu, Vila Velha, Cânion Guartelá, Pico Paraná, Floresta das Araucárias (com nomes reais) |
+| Cidades | cidade fundada recebe o nome do município real mais próximo (854 nomes) |

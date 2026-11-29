@@ -8,6 +8,8 @@
   python civmap.py build <nome>            -> build/<mod-id>/ (the mod folder)
   python civmap.py deploy <nome>           -> build + copy into Civ VII's Mods folder
   python civmap.py pack <nome>             -> build + zip, to share
+  python civmap.py generate parana         -> rebuild maps/parana/ from geodata (needs data/raw/)
+  python civmap.py test [nome]             -> build + run the map script in the fake engine (Node)
   python civmap.py logs                    -> [civmap] lines from the last game log
   python civmap.py list
 """
@@ -116,6 +118,35 @@ def cmd_logs(a):
     print("\n".join(hits[-a.lines:]) or "(nenhuma linha [civmap] no log)")
 
 
+def cmd_generate(a):
+    if a.name != "parana":
+        sys.exit("Só existe gerador geográfico para 'parana' por enquanto.")
+    from civmap.geo import parana
+    proj = parana.build()
+    _preview(proj)
+
+
+def cmd_test(a):
+    import subprocess
+    from pathlib import Path
+    names = [a.name] if a.name else [p.name for p in sorted(MAPS_DIR.iterdir()) if (p / "map.json").exists()]
+    runner = Path(__file__).resolve().parent / "tests" / "js" / "run-mock.mjs"
+    failed = []
+    for name in names:
+        proj = MapProject.load(name)
+        out = builder.build(proj)
+        script = out / "maps" / f"{proj.key}-map.js"
+        for players in (4, 6, 8):
+            r = subprocess.run(["node", str(runner), str(script), str(players)], capture_output=True, text=True)
+            ok = r.returncode == 0 and "MOCK RUN OK" in r.stdout
+            print(f"{'OK ' if ok else 'ERRO'} {name} ({players} jogadores)")
+            if not ok:
+                failed.append(name)
+                print(r.stdout[-2000:], r.stderr[-2000:])
+    if failed:
+        sys.exit(1)
+
+
 def cmd_list(a):
     for p in sorted(MAPS_DIR.iterdir()):
         if (p / "map.json").exists():
@@ -149,6 +180,14 @@ def main():
         s = sub.add_parser(name)
         s.add_argument("name")
         s.set_defaults(fn=fn)
+
+    s = sub.add_parser("generate", help="gera um mapa a partir de dados geográficos")
+    s.add_argument("name")
+    s.set_defaults(fn=cmd_generate)
+
+    s = sub.add_parser("test", help="testa o map script no motor simulado")
+    s.add_argument("name", nargs="?")
+    s.set_defaults(fn=cmd_test)
 
     s = sub.add_parser("logs")
     s.add_argument("--lines", type=int, default=80)
