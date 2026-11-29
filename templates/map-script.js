@@ -246,16 +246,19 @@ function checkCliffPockets() {
         && !GameplayMap.isImpassable(x, y);
     const seen = new Set();
     const sizes = [];
+    const pockets = [];
     let cliffEdges = 0;
     for (let y = 0; y < MAP.height; y++) for (let x = 0; x < MAP.width; x++) {
         const id = y * MAP.width + x;
         if (seen.has(id) || !passable(x, y)) continue;
         let n = 0, touchesWater = false;
+        const tiles = [];
         const q = [[x, y]];
         seen.add(id);
         while (q.length) {
             const [cx, cy] = q.pop();
             n++;
+            tiles.push([cx, cy]);
             for (const [nx, ny] of neighborsOf(cx, cy)) {
                 const nid = ny * MAP.width + nx;
                 if (GameplayMap.isWater(nx, ny) && GameplayMap.getTerrainType(nx, ny) !== T.navRiver) touchesWater = true;
@@ -269,11 +272,38 @@ function checkCliffPockets() {
             }
         }
         sizes.push(touchesWater ? n : -n);   // negative = landlocked
+        if (!touchesWater && n < 30) pockets.push(tiles);
     }
     sizes.sort((a, b) => Math.abs(b) - Math.abs(a));
     const small = sizes.filter((s) => s < 0 && -s < 30).map((s) => -s);
     log("cliff check: " + cliffEdges + " cliff edges; land areas " + sizes.slice(0, 6).map(Math.abs).join(",") +
         (small.length ? "; WARNING " + small.length + " landlocked pockets (" + small.slice(0, 10).join(",") + ")" : "; no landlocked pockets"));
+    return pockets;
+}
+
+// If cliffs trapped some land, level those tiles with their surroundings and
+// rebuild the cliffs (up to 3 rounds). Logs what is left.
+function fixCliffPockets() {
+    let pockets = checkCliffPockets() || [];
+    for (let round = 0; round < 3 && pockets.length; round++) {
+        const elev = MAP.elevation.slice();
+        for (const tiles of pockets) {
+            for (const [x, y] of tiles) {
+                const ns = neighborsOf(x, y).map(([nx, ny]) => elev[ny * MAP.width + nx]);
+                const avg = ns.reduce((a, b) => a + b, 0) / Math.max(1, ns.length);
+                elev[y * MAP.width + x] = Math.round(avg);
+                for (const [nx, ny] of neighborsOf(x, y)) {       // soften the rim too
+                    const i = ny * MAP.width + nx;
+                    elev[i] = Math.round((elev[i] + avg) / 2);
+                }
+            }
+        }
+        MAP.elevation = elev;
+        TerrainBuilder.setElevation(elev);
+        TerrainBuilder.generateCliffsFromElevation();
+        log("cliff fix round " + (round + 1) + ": leveled " + pockets.length + " pockets");
+        pockets = checkCliffPockets() || [];
+    }
 }
 
 function countTerrain(t) {
@@ -360,13 +390,20 @@ function placeWonders() {
             }
             if (done) break;
         }
-        if (!done && w.prepare) {
-            const tt = tIdx[w.prepare.terrain], bb = bIdx[w.prepare.biome];
+        const variants = !w.prepare ? [] : (Array.isArray(w.prepare) ? w.prepare : [w.prepare]);
+        for (const prep of variants) {
+            if (done) break;
+            const tt = tIdx[prep.terrain], bb = bIdx[prep.biome];
             outer:
             for (const row of rows) {
-                for (const [d, x, y] of cands.slice(0, 19)) {
+                for (const [d, x, y] of cands.slice(0, 40)) {
                     if (GameplayMap.isWater(x, y)) continue;
-                    const tiles = [[x, y]].concat(w.prepare.ring ? neighborsOf(x, y) : []);
+                    let tiles = [[x, y]];
+                    for (let ring = 0; ring < (prep.ring || 0); ring++) {
+                        const more = [];
+                        for (const [tx, ty] of tiles) for (const n of neighborsOf(tx, ty)) more.push(n);
+                        tiles = tiles.concat(more);
+                    }
                     const saved = tiles.map(([tx, ty]) => [tx, ty, GameplayMap.getTerrainType(tx, ty), GameplayMap.getBiomeType(tx, ty)]);
                     for (const [tx, ty] of tiles) {
                         if (GameplayMap.isWater(tx, ty) || GameplayMap.getTerrainType(tx, ty) === T.navRiver) continue;
@@ -374,7 +411,7 @@ function placeWonders() {
                         if (bb !== undefined) TerrainBuilder.setBiomeType(tx, ty, bb);
                     }
                     const dir = tryWonderAt(row, x, y);
-                    if (dir !== null) { done = [row, x, y, d, dir, "prepared"]; break outer; }
+                    if (dir !== null) { done = [row, x, y, d, dir, "prepared " + prep.terrain + "/" + prep.biome]; break outer; }
                     for (const [tx, ty, ot, ob] of saved) { TerrainBuilder.setTerrainType(tx, ty, ot); TerrainBuilder.setBiomeType(tx, ty, ob); }
                 }
             }
@@ -531,7 +568,7 @@ async function generateMap() {
         step("setElevation", () => TerrainBuilder.setElevation(MAP.elevation));
         if (opt.cliffs) {
             step("generateCliffsFromElevation", () => TerrainBuilder.generateCliffsFromElevation());
-            step("checkCliffPockets", () => checkCliffPockets());
+            step("fixCliffPockets", () => fixCliffPockets());
         }
     }
     if (opt.autoHills) step("addHills", () => addHills(iWidth, iHeight));
@@ -546,7 +583,8 @@ async function generateMap() {
         step("modelRivers", () => TerrainBuilder.modelRivers(5, 15, globals.g_NavigableRiverTerrain));
         step("validateAndFixTerrain#2b", () => TerrainBuilder.validateAndFixTerrain());
     }
-    if (MAP.rivers.length || opt.rivers) step("defineNamedRivers", () => TerrainBuilder.defineNamedRivers());
+    if ((MAP.rivers.length || opt.rivers) && typeof TerrainBuilder.defineNamedRivers === "function")
+        step("defineNamedRivers", () => TerrainBuilder.defineNamedRivers());
     step("paintBiomes", () => paintBiomes(iWidth, iHeight));
     step("stampContinents#2", () => TerrainBuilder.stampContinents());
     const fixedWonders = MAP.wonders.length ? (step("placeWonders", () => placeWonders()) || 0) : 0;

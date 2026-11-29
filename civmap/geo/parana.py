@@ -18,7 +18,10 @@ from . import sources
 from .grid import HexGrid
 
 GRID = HexGrid(cols=112, rows=92, hex_km=7.3, lon_west=-55.55, lat_south=-27.25)
-EXAGGERATION = 1.25
+EXAGGERATION = 1.1
+FRAME = False         # True = impassable mountain frame beyond STRIP hexes
+WRAP_X = True         # east-west wrap: Paraguay meets the Atlantic across the seam
+OUTSIDE_FEATURES = 0.6  # vegetation density outside Paraná (relative)
 STRIP = 9            # playable hexes of neighbouring land beyond Paraná
 HOME = "BR-PR"
 RIVER_NAMES_NE = ["Paraná", "Paranapanema", "Ivaí", "Ribeira", "Tietê", "Ivinheima"]
@@ -63,8 +66,8 @@ def zones(grid, cells):
             v["zone"] = "lake"
         elif v["admin"] == HOME:
             v["zone"] = "home"
-        elif dist.get(k, 99) <= STRIP:
-            v["zone"] = "strip"
+        elif not FRAME or dist.get(k, 99) <= STRIP:
+            v["zone"] = "strip"          # neighbouring land, playable (Distant Lands)
         else:
             v["zone"] = "frame"
         v["distHome"] = dist.get(k, 99)
@@ -287,6 +290,21 @@ def build(dramatic=True, parana_width=2):
     for rp in river_paths:
         if rp["kind"] == "navigable":
             nav.update(rp["path"])
+    # make sure every navigable river mouth touches other navigable water
+    for rp in river_paths:
+        if rp["kind"] != "navigable" or rp["name"] == "Paraná":
+            continue
+        end = rp["path"][-1]
+        if any(water(n) or (n in nav and n not in rp["path"]) for n in g.neighbors(*end)):
+            continue
+        targets = {k for k in nav if k not in rp["path"]} | {k for k in cells if water(k)}
+        best = min(targets, key=lambda t: g.distance(end, t))
+        if g.distance(end, best) <= 4:
+            cur = end
+            while g.distance(cur, best) > 1:
+                cur = min(g.neighbors(*cur), key=lambda n: g.distance(n, best))
+                rp["path"].append(cur)
+                nav.add(cur)
     # Paraná wider: add the neighbour on the far (west) side of each river tile
     if parana_width >= 2:
         for rp in river_paths:
@@ -399,6 +417,8 @@ def build(dramatic=True, parana_width=2):
         if k not in hills and k not in feats and any(n in nav for n in g.neighbors(*k)) \
                 and mean[k] < 400 and rnd.random() < 0.18:
             feats[k] = "W"                                                 # várzeas
+        if v["zone"] != "home" and k in feats and rnd.random() > OUTSIDE_FEATURES:
+            del feats[k]                                                   # a bit poorer outside Paraná
 
     # lotus on reservoirs and natural lakes (not on the widened Paraná channel)
     for k, v in cells.items():
@@ -425,6 +445,8 @@ def build(dramatic=True, parana_width=2):
     def tile(c, y):
         k = (c, y)
         z = cells[k]["zone"]
+        if WRAP_X and c == 0 and not water(k) and cells[(g.cols - 1, y)]["zone"] == "sea":
+            return "."                                                     # beach at the wrap seam
         if water(k):
             near_land = any(not water(n) for n in g.neighbors(c, y))
             if z == "lake":
@@ -458,7 +480,7 @@ def build(dramatic=True, parana_width=2):
     settings.update({
         "name": "Paraná", "description": "O estado do Paraná com relevo, rios, represas e cidades reais.",
         "latitude": {"top": round(g.bounds()[3], 1), "bottom": round(g.bounds()[1], 1)},
-        "wrapX": False, "naturalWonders": 8,
+        "wrapX": WRAP_X, "naturalWonders": 8,
     })
     settings["options"].update({"rivers": False, "features": False, "lakes": False, "autoHills": False})
     settings.setdefault("players", {}).update({"default": 6, "min": 4, "max": 8})
@@ -505,26 +527,17 @@ def build(dramatic=True, parana_width=2):
     settings["resourceHints"] = [{"resource": r, "count": n, "hexes": zone_hexes(z)}
                                  for r, z, n in PF.RESOURCE_HINTS]
 
-    # real elevation for the 3D map (exaggerated), 0 on water and navigable rivers
-    elev_rows = []
-    for row in range(g.rows):
-        y = g.rows - 1 - row
-        line = []
-        for c in range(g.cols):
-            k = (c, y)
-            if water(k) or k in nav:
-                line.append(0)
-            else:
-                e = max(0.0, relief[k]["mean"])
-                line.append(int(min(2000, e * EXAGGERATION)))
-        elev_rows.append(line)
     settings.pop("elevation", None)
-    ramps = _add_ramps(g, elev_rows)
-    print(f"Rampas nas escarpas: {ramps}")
+    base = {tuple(txt(k)): relief[k]["mean"] for k in cells}
 
     rivers_out = [{"name": r["name"], "kind": r["kind"], "path": [txt(k) for k in r["path"]]} for r in river_paths]
+    no_river = set()
+    for w in PF.WONDERS:
+        if w.get("clearRivers"):
+            hw = g.to_hex(w["lon"], w["lat"])
+            no_river |= {k for k in cells if g.distance(k, hw) <= w["clearRivers"]}
     rivers_out += [{"name": "", "kind": "minor", "path": [txt(k) for k in m if k not in mountains]}
-                   for m in minor if not any(k in mountains for k in m)]
+                   for m in minor if not any(k in mountains or k in no_river for k in m)]
     cities = build_cities(g)
     cities_out = [{"name": c["name"], "hex": [c["hex"][0], g.rows - 1 - c["hex"][1]]} for c in cities]
 
@@ -533,7 +546,12 @@ def build(dramatic=True, parana_width=2):
     proj.validate()
     from .. import checks
     checks.fix_pockets(proj)
-    proj.elevation = elev_rows
+    from .. import elevation as elev
+    elev.build(proj, {tuple(k): v for k, v in base.items()}, exaggeration=EXAGGERATION)
+    for name, a_, b_ in PF.PASSES:
+        elev.carve(proj, tuple(txt(g.to_hex(*a_))), tuple(txt(g.to_hex(*b_))), name)
+    elev.open_pockets(proj)
+    proj.validate()
     proj.save()
 
     layers = path / "layers"

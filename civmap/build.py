@@ -54,7 +54,7 @@ def build(proj):
     ui_items = ""
     text_group = ""
     named = [dict(w, feature=f) for w in s.get("wonders", []) if w.get("name")
-             for f in w.get("features", [w.get("feature")])]
+             for f in w.get("features", [w.get("feature")])[:1]]   # only the real one; fallbacks keep their names
     if named:
         (out / "text").mkdir()
         en = "".join(f'    <Replace Tag="LOC_{w["feature"]}_NAME">\n      <Text>{escape(w["name"])}</Text>\n    </Replace>\n' for w in named)

@@ -42,16 +42,21 @@ ISLANDS = {
 # Natural wonders. features = game wonders to try in order; prepare = terrain/biome the
 # game requires (from YnAMP's notes), applied around the spot only if the first try fails.
 WONDERS = [
-    {"features": ["FEATURE_IGUAZU_FALLS"], "name": "Cataratas do Iguaçu", "lon": -54.44, "lat": -25.69,
-     "radius": 3, "prepare": {"terrain": "TERRAIN_HILL", "biome": "BIOME_TROPICAL", "ring": 0}},
-    {"features": ["FEATURE_ZHANGJIAJIE"], "name": "Vila Velha", "lon": -50.03, "lat": -25.24,
-     "radius": 3, "prepare": {"terrain": "TERRAIN_HILL", "biome": "BIOME_GRASSLAND", "ring": 1}},
-    {"features": ["FEATURE_GRAND_CANYON"], "name": "Cânion Guartelá", "lon": -50.32, "lat": -24.56,
-     "radius": 4, "prepare": {"terrain": "TERRAIN_FLAT", "biome": "BIOME_DESERT", "ring": 1}},
+    {"features": ["FEATURE_IGUAZU_FALLS", "FEATURE_NACHI_FALLS", "FEATURE_GULLFOSS"], "name": "Cataratas do Iguaçu",
+     "lon": -54.44, "lat": -25.69, "radius": 6,
+     "prepare": [{"terrain": "TERRAIN_HILL", "biome": "BIOME_TROPICAL", "ring": 0},
+                 {"terrain": "TERRAIN_HILL", "biome": "BIOME_TROPICAL", "ring": 1}]},
+    {"features": ["FEATURE_ZHANGJIAJIE"], "name": "Vila Velha", "lon": -50.03, "lat": -25.24, "radius": 5,
+     "prepare": [{"terrain": "TERRAIN_HILL", "biome": "BIOME_GRASSLAND", "ring": 1},
+                 {"terrain": "TERRAIN_MOUNTAIN", "biome": "BIOME_GRASSLAND", "ring": 1},
+                 {"terrain": "TERRAIN_HILL", "biome": "BIOME_TROPICAL", "ring": 1},
+                 {"terrain": "TERRAIN_FLAT", "biome": "BIOME_PLAINS", "ring": 1}]},
+    {"features": ["FEATURE_GRAND_CANYON"], "name": "Cânion Guartelá", "lon": -50.32, "lat": -24.56, "radius": 6,
+     "prepare": [{"terrain": "TERRAIN_FLAT", "biome": "BIOME_DESERT", "ring": 2}], "clearRivers": 3},
     {"features": ["FEATURE_MACHAPUCHARE", "FEATURE_TORRES_DEL_PAINE"], "name": "Pico Paraná", "lon": -48.81, "lat": -25.25,
-     "radius": 3, "prepare": {"terrain": "TERRAIN_MOUNTAIN", "biome": "BIOME_TROPICAL", "ring": 1}},
+     "radius": 3, "prepare": [{"terrain": "TERRAIN_MOUNTAIN", "biome": "BIOME_TROPICAL", "ring": 1}]},
     {"features": ["FEATURE_REDWOOD_FOREST"], "name": "Floresta das Araucárias", "lon": -51.33, "lat": -26.42,
-     "radius": 3, "prepare": {"terrain": "TERRAIN_FLAT", "biome": "BIOME_GRASSLAND", "ring": 1}},
+     "radius": 3, "prepare": [{"terrain": "TERRAIN_FLAT", "biome": "BIOME_GRASSLAND", "ring": 1}]},
 ]
 
 # Land areas where the dominant vegetation is known: (name, lon/lat polygon)
@@ -77,4 +82,20 @@ RESOURCE_HINTS = [
     ("RESOURCE_HIDES", "campos", 3),
     ("RESOURCE_COAL", "carvao", 2),
     ("RESOURCE_TEA", "araucaria", 2),
+]
+
+# Roads over the Serra do Mar and other escarpments: (name, from lon/lat, to lon/lat).
+# Each becomes a guaranteed walkable pass (no mountains, no cliffs).
+PASSES = [
+    ("Estrada da Graciosa", (-48.71, -25.43), (-49.08, -25.37)),
+    ("BR-277 Paranaguá–Curitiba", (-48.60, -25.52), (-49.15, -25.53)),
+    ("Morretes", (-48.83, -25.47), (-49.05, -25.45)),
+    ("BR-376 Guaratuba", (-48.62, -25.88), (-49.20, -25.93)),
+    ("Garuva", (-48.85, -26.03), (-49.20, -26.05)),
+    ("Serra Dona Francisca (SC)", (-48.85, -26.30), (-49.38, -26.25)),
+    ("Guaraqueçaba", (-48.40, -25.30), (-49.05, -25.30)),
+    ("Vale do Ribeira", (-49.26, -24.82), (-49.31, -25.19)),
+    ("Escarpa Devoniana (BR-277)", (-49.80, -25.40), (-50.10, -25.12)),
+    ("Escarpa Devoniana (Castro)", (-49.75, -24.85), (-50.05, -24.78)),
+    ("Serra da Esperança", (-51.10, -25.45), (-51.45, -25.40)),
 ]

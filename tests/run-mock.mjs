@@ -55,7 +55,8 @@ g.StartPositioner = { setStartPosition: (p, id) => { starts[id] = p; }, getStart
 const features = {}, resources = {}, riverInfo = {};
 let elevationSet = 0;
 Object.assign(g.TerrainBuilder, {
-  canHaveFeatureParam: () => true,
+  // MOCK_STRICT=1: wonders only fit on hills (exercises the "prepare" fallback)
+  canHaveFeatureParam: (x, y, p) => !(process.env.MOCK_STRICT && p.Feature >= 7 && terrain[idx(x, y)] !== 3),
   setFeatureType: (x, y, p) => { features[idx(x, y)] = p.Feature; },
   setRiverInfo: (x, y, dir, type) => { if (dir === undefined || type === undefined) throw new Error("bad river args"); riverInfo[idx(x, y)] = [dir, type]; },
   setCustomRiverName: () => {},
