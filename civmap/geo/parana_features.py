@@ -1,0 +1,74 @@
+"""Hand-curated geography of Paraná that public datasets don't carry at this
+scale: bays, reservoirs, islands, natural wonders, parks and resource regions.
+Coordinates are lon, lat (WGS84). Everything here is editable."""
+
+# Bays and estuaries, drawn as polylines and widened (km) into water.
+BAYS = {
+    "Baía de Paranaguá": ([(-48.72, -25.45), (-48.60, -25.48), (-48.48, -25.50), (-48.36, -25.52), (-48.30, -25.55)], 6.5),
+    "Baía das Laranjeiras": ([(-48.45, -25.50), (-48.40, -25.38), (-48.33, -25.30)], 5.5),
+    "Baía de Antonina": ([(-48.72, -25.45), (-48.68, -25.42)], 4.0),
+    "Baía de Guaratuba": ([(-48.76, -25.86), (-48.66, -25.87), (-48.57, -25.87)], 5.0),
+    "Baía da Babitonga": ([(-48.82, -26.22), (-48.72, -26.20), (-48.62, -26.18), (-48.66, -26.28)], 5.5),
+    "Baía de Guaraqueçaba": ([(-48.33, -25.30), (-48.30, -25.25), (-48.20, -25.22)], 4.5),
+}
+
+# Reservoirs: stretch of a named river around a point, widened (km).
+RESERVOIRS = {
+    "Itaipu": ("Paraná", [(-54.35, -24.75), (-54.45, -25.05), (-54.55, -25.35)], 8.0),
+    "Porto Primavera": ("Paraná", [(-53.15, -22.45), (-53.05, -22.15)], 6.0),
+    "Rosana": ("Paranapanema", [(-52.85, -22.60), (-52.55, -22.55)], 5.0),
+    "Taquaruçu": ("Paranapanema", [(-52.05, -22.55), (-51.80, -22.62)], 4.5),
+    "Capivara": ("Paranapanema", [(-51.40, -22.65), (-51.00, -22.78), (-50.75, -22.85)], 6.0),
+    "Chavantes": ("Paranapanema", [(-49.85, -23.10), (-49.62, -23.15), (-49.50, -23.25)], 6.0),
+    "Foz do Areia": ("Iguaçu", [(-51.75, -26.02), (-51.50, -26.00)], 5.0),
+    "Segredo": ("Iguaçu", [(-52.10, -25.85), (-51.95, -25.92)], 4.5),
+    "Salto Santiago": ("Iguaçu", [(-52.70, -25.60), (-52.45, -25.70)], 5.0),
+    "Salto Osório": ("Iguaçu", [(-53.05, -25.55), (-52.85, -25.58)], 4.0),
+    "Salto Caxias": ("Iguaçu", [(-53.55, -25.55), (-53.30, -25.55)], 4.5),
+    "Mauá": ("Tibagi", [(-50.72, -24.07), (-50.68, -24.00)], 3.5),
+}
+
+# Islands that are too thin for the coarse coastline: polylines forced to land.
+ISLANDS = {
+    "Ilha do Mel": [(-48.34, -25.52), (-48.32, -25.57)],
+    "Ilha das Peças": [(-48.38, -25.44), (-48.35, -25.42)],
+    "Superagui": [(-48.28, -25.42), (-48.18, -25.34), (-48.12, -25.30)],
+    "Ilha do Cardoso": [(-48.05, -25.18), (-47.97, -25.08)],
+    "Ilha Comprida": [(-47.88, -24.98), (-47.72, -24.88), (-47.55, -24.77), (-47.43, -24.70)],
+    "Ilha de São Francisco": [(-48.63, -26.22), (-48.55, -26.28), (-48.58, -26.33)],
+    "Ilha do Mel (Encantadas)": [(-48.32, -25.57)],
+}
+
+# Natural wonders: (game feature, display name, lon, lat, search radius in hexes)
+WONDERS = [
+    ("FEATURE_IGUAZU_FALLS", "Cataratas do Iguaçu", -54.44, -25.69, 3),
+    ("FEATURE_ZHANGJIAJIE", "Vila Velha", -50.03, -25.24, 3),
+    ("FEATURE_GRAND_CANYON", "Cânion Guartelá", -50.32, -24.56, 3),
+    ("FEATURE_TORRES_DEL_PAINE", "Pico Paraná", -48.81, -25.25, 2),
+    ("FEATURE_REDWOOD_FOREST", "Floresta das Araucárias", -51.33, -26.42, 3),
+]
+
+# Land areas where the dominant vegetation is known: (name, lon/lat polygon)
+CAMPOS_GERAIS = [(-50.55, -24.20), (-49.55, -24.10), (-49.45, -25.10), (-50.10, -25.55), (-50.60, -25.20)]
+CERRADO = [(-49.95, -24.45), (-49.35, -24.05), (-49.25, -24.35), (-49.80, -24.65)]
+IGUACU_PARK = [(-54.50, -25.35), (-53.70, -25.20), (-53.40, -25.45), (-54.10, -25.70), (-54.50, -25.65)]
+
+# Resource hints: resource -> (where, how many). "where" is a zone name handled in parana.py.
+RESOURCE_HINTS = [
+    ("RESOURCE_HORSES", "campos", 5),
+    ("RESOURCE_WOOL", "campos", 4),
+    ("RESOURCE_FISH", "litoral_agua", 8),
+    ("RESOURCE_PEARLS", "baias", 2),
+    ("RESOURCE_COTTON", "norte", 4),
+    ("RESOURCE_COFFEE", "norte", 4),
+    ("RESOURCE_SUGAR", "noroeste", 3),
+    ("RESOURCE_WINE", "sudoeste", 2),
+    ("RESOURCE_SALT", "litoral", 1),
+    ("RESOURCE_IRON", "planalto", 3),
+    ("RESOURCE_GOLD", "serra", 2),
+    ("RESOURCE_MARBLE", "planalto", 2),
+    ("RESOURCE_FURS", "araucaria", 2),
+    ("RESOURCE_HIDES", "campos", 3),
+    ("RESOURCE_COAL", "carvao", 2),
+    ("RESOURCE_TEA", "araucaria", 2),
+]

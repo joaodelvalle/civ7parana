@@ -21,18 +21,23 @@ const MAP = {{MAP_JSON}};
 // Rows are stored north-first (as in terrain.txt); Civ VII's y=0 is the south edge.
 const TERRAIN_ROWS = {{TERRAIN_ROWS}};
 const REGION_ROWS = {{REGION_ROWS}};
+const FEATURE_ROWS = {{FEATURE_ROWS}};
+const FEATURE_TYPES = {
+    "F": "FEATURE_FOREST", "R": "FEATURE_RAINFOREST", "M": "FEATURE_MANGROVE",
+    "W": "FEATURE_MARSH", "S": "FEATURE_SAVANNA_WOODLAND", "T": "FEATURE_TAIGA",
+};
 
 // Terrain/biome indices come from the base game's map-globals.
 const T = {
     ocean: globals.g_OceanTerrain, coast: globals.g_CoastTerrain, mountain: globals.g_MountainTerrain,
-    flat: globals.g_FlatTerrain, hill: globals.g_HillTerrain,
+    flat: globals.g_FlatTerrain, hill: globals.g_HillTerrain, navRiver: globals.g_NavigableRiverTerrain,
 };
 const B = {
     marine: globals.g_MarineBiome, grass: globals.g_GrasslandBiome, plains: globals.g_PlainsBiome,
     desert: globals.g_DesertBiome, tropical: globals.g_TropicalBiome, tundra: globals.g_TundraBiome,
 };
 const TILE = {
-    "~": [T.ocean, B.marine], ".": [T.coast, B.marine], "^": [T.mountain, -1],
+    "~": [T.ocean, B.marine], ".": [T.coast, B.marine], "^": [T.mountain, -1], "=": [T.navRiver, -1],
     "g": [T.flat, B.grass],    "G": [T.hill, B.grass],
     "p": [T.flat, B.plains],   "P": [T.hill, B.plains],
     "d": [T.flat, B.desert],   "D": [T.hill, B.desert],
@@ -61,13 +66,15 @@ function charAt(x, y) {
     return row ? row[x] : "~";
 }
 
+// "H" homeland, "D" distant lands, "-" frame/none
 function regionAt(x, y) {
     if (!REGION_ROWS.length) return "H";
     const ch = REGION_ROWS[MAP.height - 1 - y][x];
-    return ch === "D" ? "D" : "H";
+    return ch === "D" || ch === "H" ? ch : "-";
 }
 
-function isLand(ch) { return ch !== "~" && ch !== "."; }
+function isLand(ch) { return ch !== "~" && ch !== "." && ch !== "="; }
+function isWaterChar(ch) { return ch === "~" || ch === "."; }
 
 function regionConst(name, fallback) {
     try {
@@ -95,7 +102,7 @@ function paintTerrain(iWidth, iHeight) {
             const ch = charAt(x, y);
             const [terrain] = TILE[ch] || TILE["~"];
             TerrainBuilder.setTerrainType(x, y, terrain);
-            TerrainBuilder.setPlotTag(x, y, isLand(ch) ? PlotTags.PLOT_TAG_NONE : PlotTags.PLOT_TAG_WATER);
+            TerrainBuilder.setPlotTag(x, y, isWaterChar(ch) ? PlotTags.PLOT_TAG_WATER : PlotTags.PLOT_TAG_NONE);
         }
     }
 }
@@ -111,14 +118,14 @@ function paintBiomes(iWidth, iHeight) {
             }
             const ch = charAt(x, y);
             let biome = (TILE[ch] || TILE["p"])[1];
-            if (biome < 0) biome = mountainBiome(x, y, iWidth, iHeight);
+            if (biome < 0) biome = neighborBiome(x, y, iWidth, iHeight);
             TerrainBuilder.setBiomeType(x, y, biome);
         }
     }
 }
 
-// Mountains take the most common biome around them.
-function mountainBiome(x, y, iWidth, iHeight) {
+// Mountains and river tiles take the most common biome around them.
+function neighborBiome(x, y, iWidth, iHeight) {
     const votes = {};
     for (let dy = -2; dy <= 2; dy++) {
         for (let dx = -2; dx <= 2; dx++) {
@@ -143,7 +150,9 @@ function stampRegions(iWidth, iHeight) {
     for (let y = 0; y < iHeight; y++) {
         for (let x = 0; x < iWidth; x++) {
             if (GameplayMap.isWater(x, y)) continue;
-            if (regionAt(x, y) === "D") {
+            const reg = regionAt(x, y);
+            if (reg === "-") { TerrainBuilder.setLandmassRegionId(x, y, DEF); continue; }
+            if (reg === "D") {
                 TerrainBuilder.setLandmassRegionId(x, y, DIST);
                 TerrainBuilder.addPlotTag(x, y, PlotTags.PLOT_TAG_EAST_LANDMASS);
                 dist.push([x, y]);
@@ -177,6 +186,166 @@ function stampRegions(iWidth, iHeight) {
         }
     }
     log("regions: homeland=" + home.length + " distant=" + dist.length);
+}
+
+// ---------------------------------------------------------------------------
+// Painted rivers (from rivers.json). Each step points to the next tile downstream.
+function directionTo(x, y, nx, ny) {
+    const D = DirectionTypes;
+    const odd = (y % 2) === 1;
+    if (ny === y) return nx > x ? D.DIRECTION_EAST : D.DIRECTION_WEST;
+    const north = ny > y;                      // game y grows to the north
+    const right = odd ? nx > x : nx >= x;      // odd rows are shifted east
+    if (north) return right ? D.DIRECTION_NORTHEAST : D.DIRECTION_NORTHWEST;
+    return right ? D.DIRECTION_SOUTHEAST : D.DIRECTION_SOUTHWEST;
+}
+
+function paintRivers() {
+    let ok = 0, bad = 0;
+    for (const r of MAP.rivers) {
+        const type = r.kind === "navigable" ? RiverTypes.RIVER_NAVIGABLE : RiverTypes.RIVER_MINOR;
+        const p = r.path;
+        for (let i = 0; i < p.length; i++) {
+            const [x, y] = p[i];
+            const nxt = p[i + 1] || p[i];
+            const prev = p[i - 1] || p[i];
+            const dir = (i + 1 < p.length) ? directionTo(x, y, nxt[0], nxt[1]) : directionTo(prev[0], prev[1], x, y);
+            try { TerrainBuilder.setRiverInfo(x, y, dir, type); ok++; } catch (e) { bad++; }
+        }
+        try { if (TerrainBuilder.setCustomRiverName && p.length) TerrainBuilder.setCustomRiverName(p[0][0], p[0][1], r.name); } catch (e) { /* optional */ }
+    }
+    log("rivers painted: " + ok + " tiles, " + bad + " failed, " + MAP.rivers.length + " rivers");
+}
+
+// Diagnostic: is passable land still connected once cliffs exist?
+function neighborsOf(x, y) {
+    const odd = (y % 2) === 1;
+    const d = odd ? [[-1, 0], [1, 0], [0, 1], [1, 1], [0, -1], [1, -1]]
+                  : [[-1, 0], [1, 0], [-1, 1], [0, 1], [-1, -1], [0, -1]];
+    const out = [];
+    for (const [dx, dy] of d) {
+        const nx = x + dx, ny = y + dy;
+        if (nx >= 0 && ny >= 0 && nx < MAP.width && ny < MAP.height) out.push([nx, ny]);
+    }
+    return out;
+}
+
+function checkCliffPockets() {
+    if (typeof GameplayMap.isCliffCrossing !== "function") { log("isCliffCrossing not available; skipping cliff check"); return; }
+    const passable = (x, y) => !GameplayMap.isWater(x, y) && !GameplayMap.isImpassable(x, y);
+    const seen = new Set();
+    const sizes = [];
+    let cliffEdges = 0;
+    for (let y = 0; y < MAP.height; y++) for (let x = 0; x < MAP.width; x++) {
+        const id = y * MAP.width + x;
+        if (seen.has(id) || !passable(x, y)) continue;
+        let n = 0;
+        const q = [[x, y]];
+        seen.add(id);
+        while (q.length) {
+            const [cx, cy] = q.pop();
+            n++;
+            for (const [nx, ny] of neighborsOf(cx, cy)) {
+                const nid = ny * MAP.width + nx;
+                if (seen.has(nid) || !passable(nx, ny)) continue;
+                const dir = directionTo(cx, cy, nx, ny);
+                let cliff = false;
+                try { cliff = GameplayMap.isCliffCrossing(cx, cy, dir); } catch (e) { cliff = false; }
+                if (cliff) { cliffEdges++; continue; }
+                seen.add(nid);
+                q.push([nx, ny]);
+            }
+        }
+        sizes.push(n);
+    }
+    sizes.sort((a, b) => b - a);
+    const small = sizes.filter((s) => s < 30);
+    log("cliff check: " + cliffEdges + " cliff edges; land areas " + sizes.slice(0, 6).join(",") +
+        (small.length ? "; WARNING " + small.length + " small pockets (" + small.slice(0, 10).join(",") + ")" : "; no pockets"));
+}
+
+function countTerrain(t) {
+    let n = 0;
+    for (let y = 0; y < MAP.height; y++) for (let x = 0; x < MAP.width; x++) if (GameplayMap.getTerrainType(x, y) === t) n++;
+    return n;
+}
+
+// Features from features.txt, checked against the game's own placement rules.
+function paintFeatures() {
+    if (!FEATURE_ROWS.length) return;
+    const idx = {};
+    for (const k in FEATURE_TYPES) {
+        const row = GameInfo.Features.lookup(FEATURE_TYPES[k]);
+        idx[k] = row ? row.$index : -1;
+    }
+    let ok = 0, rejected = 0;
+    for (let y = 0; y < MAP.height; y++) {
+        const line = FEATURE_ROWS[MAP.height - 1 - y];
+        for (let x = 0; x < MAP.width; x++) {
+            const ch = line[x];
+            if (!(ch in idx) || idx[ch] < 0) continue;
+            const param = { Feature: idx[ch], Direction: -1, Elevation: 0 };
+            if (TerrainBuilder.canHaveFeatureParam(x, y, param)) { TerrainBuilder.setFeatureType(x, y, param); ok++; }
+            else rejected++;
+        }
+    }
+    log("features painted: " + ok + " (rejected by game rules: " + rejected + ")");
+}
+
+// Natural wonders at real places: try the spot, then nearby tiles, all directions.
+function placeWonders() {
+    let placed = 0;
+    for (const w of MAP.wonders) {
+        const row = GameInfo.Features.lookup(w.feature);
+        if (!row) { log("wonder " + w.feature + " not in this game"); continue; }
+        const [ax, ay] = w.at;
+        const cands = [];
+        const rad = w.radius || 3;
+        for (let y = ay - rad; y <= ay + rad; y++) for (let x = ax - rad; x <= ax + rad; x++) {
+            if (x < 0 || y < 0 || x >= MAP.width || y >= MAP.height) continue;
+            const d = GameplayMap.getPlotDistance(ax, ay, x, y);
+            if (d <= rad) cands.push([d, x, y]);
+        }
+        cands.sort((a, b) => a[0] - b[0]);
+        let done = false;
+        for (const [d, x, y] of cands) {
+            for (let dir = -1; dir < 6 && !done; dir++) {
+                const param = { Feature: row.$index, Direction: dir, Elevation: 0 };
+                if (TerrainBuilder.canHaveFeatureParam(x, y, param)) {
+                    TerrainBuilder.setFeatureType(x, y, param);
+                    log("wonder " + w.feature + " placed at " + x + "," + y + " (dist " + d + ", dir " + dir + ")");
+                    done = true;
+                }
+            }
+            if (done) break;
+        }
+        if (done) placed++; else log("wonder " + w.feature + " could not be placed near " + ax + "," + ay);
+    }
+    return placed;
+}
+
+// Region-plausible resources on top of the game's own random ones.
+function placeResourceHints() {
+    for (const h of MAP.resourceHints) {
+        const row = GameInfo.Resources.lookup(h.resource);
+        if (!row) { log("resource " + h.resource + " not in this game"); continue; }
+        let placed = 0;
+        const hexes = h.hexes.slice();
+        for (let i = hexes.length - 1; i > 0; i--) {
+            const j = TerrainBuilder.getRandomNumber(i + 1, "civmap resource shuffle");
+            [hexes[i], hexes[j]] = [hexes[j], hexes[i]];
+        }
+        for (const [x, y] of hexes) {
+            if (placed >= h.count) break;
+            if (GameplayMap.getResourceType(x, y) !== ResourceTypes.NO_RESOURCE) continue;
+            let can = false;
+            try { can = ResourceBuilder.canHaveResource(x, y, row.$index, false); } catch (e) { can = false; }
+            if (!can) continue;
+            ResourceBuilder.setResourceType(x, y, row.$index);
+            placed++;
+        }
+        log("resource " + h.resource + ": " + placed + "/" + h.count);
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -233,7 +402,9 @@ function assignStarts(iWidth, iHeight, mapInfo) {
     for (let y = 0; y < iHeight; y++) {
         for (let x = 0; x < iWidth; x++) {
             if (!settlable(x, y)) continue;
-            (regionAt(x, y) === "D" ? dist : home).push([x, y]);
+            const reg = regionAt(x, y);
+            if (reg === "-") continue;
+            (reg === "D" ? dist : home).push([x, y]);
         }
     }
     let nHome = mapInfo.PlayersLandmass1, nDist = mapInfo.PlayersLandmass2;
@@ -290,17 +461,33 @@ async function generateMap() {
     if (opt.lakes) step("generateLakes", () => generateLakes(iWidth, iHeight, mapInfo.LakeGenerationFrequency));
     step("recalculateAreas#2", () => AreaBuilder.recalculateAreas());
     step("buildElevation", () => TerrainBuilder.buildElevation());
+    if (MAP.elevation.length === MAP.width * MAP.height) {
+        step("setElevation", () => TerrainBuilder.setElevation(MAP.elevation));
+        if (opt.cliffs) {
+            step("generateCliffsFromElevation", () => TerrainBuilder.generateCliffsFromElevation());
+            step("checkCliffPockets", () => checkCliffPockets());
+        }
+    }
     if (opt.autoHills) step("addHills", () => addHills(iWidth, iHeight));
     step("buildRainfallMap", () => buildRainfallMap(iWidth, iHeight));
+    if (MAP.rivers.length) {
+        log("navigable river tiles before painting: " + countTerrain(T.navRiver));
+        step("paintRivers", () => paintRivers());
+        step("validateAndFixTerrain#2", () => TerrainBuilder.validateAndFixTerrain());
+        log("navigable river tiles after validate: " + countTerrain(T.navRiver));
+    }
     if (opt.rivers) {
         step("modelRivers", () => TerrainBuilder.modelRivers(5, 15, globals.g_NavigableRiverTerrain));
-        step("validateAndFixTerrain#2", () => TerrainBuilder.validateAndFixTerrain());
-        step("defineNamedRivers", () => TerrainBuilder.defineNamedRivers());
+        step("validateAndFixTerrain#2b", () => TerrainBuilder.validateAndFixTerrain());
     }
+    if (MAP.rivers.length || opt.rivers) step("defineNamedRivers", () => TerrainBuilder.defineNamedRivers());
     step("paintBiomes", () => paintBiomes(iWidth, iHeight));
     step("stampContinents#2", () => TerrainBuilder.stampContinents());
-    step("addNaturalWonders", () => addNaturalWonders(iWidth, iHeight, mapInfo.NumNaturalWonders));
+    const fixedWonders = MAP.wonders.length ? (step("placeWonders", () => placeWonders()) || 0) : 0;
+    const randomWonders = Math.max(0, mapInfo.NumNaturalWonders - fixedWonders);
+    if (randomWonders > 0) step("addNaturalWonders", () => addNaturalWonders(iWidth, iHeight, randomWonders));
     step("addFloodplains", () => TerrainBuilder.addFloodplains(4, 10));
+    if (FEATURE_ROWS.length) step("paintFeatures", () => paintFeatures());
     if (opt.features) step("addFeatures", () => addFeatures(iWidth, iHeight));
     step("validateAndFixTerrain#3", () => TerrainBuilder.validateAndFixTerrain());
     step("recalculateAreas#3", () => AreaBuilder.recalculateAreas());
@@ -308,6 +495,7 @@ async function generateMap() {
     if (opt.snow) step("generateSnow", () => generateSnow(iWidth, iHeight));
     step("stampRegions", () => stampRegions(iWidth, iHeight));
     if (opt.resources) step("generateResources", () => generateResources(iWidth, iHeight));
+    if (MAP.resourceHints.length) step("placeResourceHints", () => placeResourceHints());
     const startPositions = step("assignStarts", () => assignStarts(iWidth, iHeight, mapInfo)) || [];
     if (opt.discoveries) {
         const majorStarts = Players.getAliveMajorIds().map((id) => startPositions[id]).filter((p) => p >= 0).slice(0, 10);
@@ -315,6 +503,7 @@ async function generateMap() {
     }
     step("FertilityBuilder.recalculate", () => FertilityBuilder.recalculate());
     step("assignAdvancedStartRegions", () => assignAdvancedStartRegions());
+    if (MAP.rivers.length) log("navigable river tiles at the end: " + countTerrain(T.navRiver));
     log("generateMap done");
 }
 

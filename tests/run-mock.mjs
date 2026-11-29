@@ -38,6 +38,8 @@ g.GameplayMap = {
   isWater: (x, y) => terrain[idx(x, y)] <= 1,
   isImpassable: (x, y) => terrain[idx(x, y)] === 2,
   getTerrainType: (x, y) => terrain[idx(x, y)],
+  getResourceType: (x, y) => (idx(x, y) in resources ? resources[idx(x, y)] : -1),
+  isCliffCrossing: () => false,
   getPlotDistance: (x1, y1, x2, y2) => { // hex distance, odd rows shifted east
     const toCube = (x, y) => { const q = x - (y - (y & 1)) / 2; return [q, y, -q - y]; };
     const a = toCube(x1, y1), b = toCube(x2, y2);
@@ -47,6 +49,24 @@ g.GameplayMap = {
 g.GameInfo = { Maps: { lookup: () => ({ PlayersLandmass1: 3, PlayersLandmass2: 1, NumNaturalWonders: 4, LakeGenerationFrequency: 25 }) } };
 g.Players = { getAliveMajorIds: () => Array.from({ length: nPlayers }, (_, i) => i) };
 g.StartPositioner = { setStartPosition: (p, id) => { starts[id] = p; }, getStartPosition: (id) => (id in starts ? starts[id] : -1) };
+const features = {}, resources = {}, riverInfo = {};
+let elevationSet = 0;
+Object.assign(g.TerrainBuilder, {
+  canHaveFeatureParam: () => true,
+  setFeatureType: (x, y, p) => { features[idx(x, y)] = p.Feature; },
+  setRiverInfo: (x, y, dir, type) => { if (dir === undefined || type === undefined) throw new Error("bad river args"); riverInfo[idx(x, y)] = [dir, type]; },
+  setCustomRiverName: () => {},
+  setElevation: (a) => { if (a.length !== W * H) throw new Error("elevation size " + a.length); elevationSet = a.length; },
+  generateCliffsFromElevation: rec("generateCliffsFromElevation"),
+  getRandomNumber: (n) => Math.floor(Math.random() * n),
+});
+const lookupTable = (prefix) => ({ lookup: (t) => (typeof t === "string" && t.startsWith(prefix) ? { $index: t.length } : null) });
+g.GameInfo.Features = lookupTable("FEATURE_");
+g.GameInfo.Resources = lookupTable("RESOURCE_");
+g.ResourceTypes = { NO_RESOURCE: -1 };
+g.ResourceBuilder = { canHaveResource: () => true, setResourceType: (x, y, r) => { resources[idx(x, y)] = r; } };
+g.DirectionTypes = { DIRECTION_NORTHEAST: 0, DIRECTION_EAST: 1, DIRECTION_SOUTHEAST: 2, DIRECTION_SOUTHWEST: 3, DIRECTION_WEST: 4, DIRECTION_NORTHWEST: 5 };
+g.RiverTypes = { RIVER_MINOR: 1, RIVER_NAVIGABLE: 2 };
 const handlers = {};
 g.engine = { on: (ev, fn) => { handlers[ev] = fn; }, call: (name, p) => { calls.push(name); } };
 
@@ -71,6 +91,14 @@ for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
   if (terrain[i] > 1) { land++; if (region[i] === 1) home++; if (region[i] === 2) dist++; if (biome[i] < 0) badBiome++; }
 }
 if (badBiome) errors.push(`${badBiome} land tiles without biome`);
+// river directions must point to the next tile of the same river
+for (const r of MAP.rivers || []) {
+  for (let i = 0; i + 1 < r.path.length; i++) {
+    const [x, y] = r.path[i], [nx, ny] = r.path[i + 1];
+    if (g.GameplayMap.getPlotDistance(x, y, nx, ny) !== 1) { errors.push(`river ${r.name} gap at ${x},${y}`); break; }
+  }
+}
+console.log(`features=${Object.keys(features).length} resources(hints)=${Object.keys(resources).length} riverTiles=${Object.keys(riverInfo).length} elevation=${elevationSet}`);
 const startIds = Object.keys(starts);
 if (startIds.length !== nPlayers) errors.push(`starts for ${startIds.length}/${nPlayers} players`);
 for (const id of startIds) {

@@ -1,0 +1,5707 @@
+[
+{
+"name": "Curitiba",
+"hex": [
+86,
+61
+]
+},
+{
+"name": "Londrina",
+"hex": [
+61,
+25
+]
+},
+{
+"name": "Maringá",
+"hex": [
+49,
+24
+]
+},
+{
+"name": "Ponta Grossa",
+"hex": [
+76,
+55
+]
+},
+{
+"name": "Cascavel",
+"hex": [
+31,
+53
+]
+},
+{
+"name": "São José dos Pinhais",
+"hex": [
+88,
+64
+]
+},
+{
+"name": "Foz do Iguaçu",
+"hex": [
+13,
+60
+]
+},
+{
+"name": "Colombo",
+"hex": [
+87,
+58
+]
+},
+{
+"name": "Guarapuava",
+"hex": [
+56,
+59
+]
+},
+{
+"name": "Araucária",
+"hex": [
+84,
+63
+]
+},
+{
+"name": "Toledo",
+"hex": [
+24,
+47
+]
+},
+{
+"name": "Fazenda Rio Grande",
+"hex": [
+85,
+64
+]
+},
+{
+"name": "Paranaguá",
+"hex": [
+95,
+62
+]
+},
+{
+"name": "Campo Largo",
+"hex": [
+80,
+57
+]
+},
+{
+"name": "Apucarana",
+"hex": [
+57,
+27
+]
+},
+{
+"name": "Pinhais",
+"hex": [
+88,
+59
+]
+},
+{
+"name": "Arapongas",
+"hex": [
+56,
+25
+]
+},
+{
+"name": "Almirante Tamandaré",
+"hex": [
+85,
+57
+]
+},
+{
+"name": "Piraquara",
+"hex": [
+89,
+60
+]
+},
+{
+"name": "Umuarama",
+"hex": [
+30,
+29
+]
+},
+{
+"name": "Cambé",
+"hex": [
+59,
+21
+]
+},
+{
+"name": "Campo Mourão",
+"hex": [
+43,
+36
+]
+},
+{
+"name": "Francisco Beltrão",
+"hex": [
+33,
+71
+]
+},
+{
+"name": "Sarandi",
+"hex": [
+50,
+25
+]
+},
+{
+"name": "Paranavaí",
+"hex": [
+42,
+15
+]
+},
+{
+"name": "Pato Branco",
+"hex": [
+39,
+72
+]
+},
+{
+"name": "Cianorte",
+"hex": [
+39,
+30
+]
+},
+{
+"name": "Telêmaco Borba",
+"hex": [
+69,
+39
+]
+},
+{
+"name": "Castro",
+"hex": [
+78,
+49
+]
+},
+{
+"name": "Rolândia",
+"hex": [
+56,
+22
+]
+},
+{
+"name": "Irati",
+"hex": [
+65,
+61
+]
+},
+{
+"name": "União da Vitória",
+"hex": [
+60,
+72
+]
+},
+{
+"name": "Marechal Cândido Rondon",
+"hex": [
+19,
+45
+]
+},
+{
+"name": "Ibiporã",
+"hex": [
+62,
+21
+]
+},
+{
+"name": "Prudentópolis",
+"hex": [
+61,
+54
+]
+},
+{
+"name": "Palmas",
+"hex": [
+51,
+77
+]
+},
+{
+"name": "Cornélio Procópio",
+"hex": [
+67,
+20
+]
+},
+{
+"name": "Medianeira",
+"hex": [
+20,
+57
+]
+},
+{
+"name": "Lapa",
+"hex": [
+77,
+66
+]
+},
+{
+"name": "São Mateus do Sul",
+"hex": [
+70,
+68
+]
+},
+{
+"name": "Santo Antônio da Platina",
+"hex": [
+75,
+22
+]
+},
+{
+"name": "Dois Vizinhos",
+"hex": [
+34,
+65
+]
+},
+{
+"name": "Jacarezinho",
+"hex": [
+76,
+20
+]
+},
+{
+"name": "Matinhos",
+"hex": [
+96,
+66
+]
+},
+{
+"name": "Guaratuba",
+"hex": [
+93,
+66
+]
+},
+{
+"name": "Jaguariaíva",
+"hex": [
+79,
+41
+]
+},
+{
+"name": "Quedas do Iguaçu",
+"hex": [
+35,
+60
+]
+},
+{
+"name": "Mandaguari",
+"hex": [
+53,
+25
+]
+},
+{
+"name": "Assis Chateaubriand",
+"hex": [
+26,
+42
+]
+},
+{
+"name": "Palmeira",
+"hex": [
+74,
+60
+]
+},
+{
+"name": "Ivaiporã",
+"hex": [
+54,
+39
+]
+},
+{
+"name": "Laranjeiras do Sul",
+"hex": [
+44,
+57
+]
+},
+{
+"name": "Imbituva",
+"hex": [
+67,
+56
+]
+},
+{
+"name": "Guaíra",
+"hex": [
+17,
+38
+]
+},
+{
+"name": "Pitanga",
+"hex": [
+51,
+46
+]
+},
+{
+"name": "Rio Negro",
+"hex": [
+81,
+71
+]
+},
+{
+"name": "Bandeirantes",
+"hex": [
+71,
+20
+]
+},
+{
+"name": "Pontal do Paraná",
+"hex": [
+97,
+63
+]
+},
+{
+"name": "Ibaiti",
+"hex": [
+72,
+31
+]
+},
+{
+"name": "Goioerê",
+"hex": [
+34,
+37
+]
+},
+{
+"name": "Arapoti",
+"hex": [
+77,
+36
+]
+},
+{
+"name": "Nova Esperança",
+"hex": [
+46,
+20
+]
+},
+{
+"name": "Reserva",
+"hex": [
+63,
+45
+]
+},
+{
+"name": "Santa Helena",
+"hex": [
+16,
+50
+]
+},
+{
+"name": "Loanda",
+"hex": [
+33,
+16
+]
+},
+{
+"name": "Coronel Vivida",
+"hex": [
+41,
+69
+]
+},
+{
+"name": "Jandaia do Sul",
+"hex": [
+52,
+28
+]
+},
+{
+"name": "Siqueira Campos",
+"hex": [
+78,
+28
+]
+},
+{
+"name": "Wenceslau Braz",
+"hex": [
+78,
+32
+]
+},
+{
+"name": "Tibagi",
+"hex": [
+69,
+46
+]
+},
+{
+"name": "Antonina",
+"hex": [
+94,
+57
+]
+},
+{
+"name": "Capanema",
+"hex": [
+25,
+63
+]
+},
+{
+"name": "Realeza",
+"hex": [
+27,
+64
+]
+},
+{
+"name": "Terra Rica",
+"hex": [
+38,
+12
+]
+},
+{
+"name": "Sertanópolis",
+"hex": [
+61,
+18
+]
+},
+{
+"name": "Morretes",
+"hex": [
+92,
+61
+]
+},
+{
+"name": "General Carneiro",
+"hex": [
+56,
+78
+]
+},
+{
+"name": "Mallet",
+"hex": [
+64,
+68
+]
+},
+{
+"name": "Rebouças",
+"hex": [
+68,
+64
+]
+},
+{
+"name": "Porecatu",
+"hex": [
+56,
+12
+]
+},
+{
+"name": "Paranacity",
+"hex": [
+46,
+14
+]
+},
+{
+"name": "Guaraqueçaba",
+"hex": [
+98,
+56
+]
+},
+{
+"name": "Ourinhos",
+"hex": [
+78,
+16
+]
+},
+{
+"name": "Assis",
+"hex": [
+70,
+10
+]
+},
+{
+"name": "Itapeva",
+"hex": [
+92,
+33
+]
+},
+{
+"name": "Avaré",
+"hex": [
+91,
+18
+]
+},
+{
+"name": "Botucatu",
+"hex": [
+98,
+14
+]
+},
+{
+"name": "Registro",
+"hex": [
+107,
+43
+]
+},
+{
+"name": "Itararé",
+"hex": [
+85,
+36
+]
+},
+{
+"name": "Capão Bonito",
+"hex": [
+100,
+35
+]
+},
+{
+"name": "Iguape",
+"hex": [
+111,
+45
+]
+},
+{
+"name": "Cananéia",
+"hex": [
+102,
+56
+]
+},
+{
+"name": "Santa Cruz do Rio Pardo",
+"hex": [
+83,
+13
+]
+},
+{
+"name": "Piraju",
+"hex": [
+85,
+20
+]
+},
+{
+"name": "Teodoro Sampaio",
+"hex": [
+44,
+7
+]
+},
+{
+"name": "Apiaí",
+"hex": [
+93,
+42
+]
+},
+{
+"name": "Eldorado",
+"hex": [
+101,
+43
+]
+},
+{
+"name": "Joinville",
+"hex": [
+91,
+74
+]
+},
+{
+"name": "Blumenau",
+"hex": [
+88,
+85
+]
+},
+{
+"name": "Chapecó",
+"hex": [
+40,
+89
+]
+},
+{
+"name": "Itajaí",
+"hex": [
+93,
+86
+]
+},
+{
+"name": "Jaraguá do Sul",
+"hex": [
+88,
+77
+]
+},
+{
+"name": "Brusque",
+"hex": [
+91,
+90
+]
+},
+{
+"name": "São Bento do Sul",
+"hex": [
+85,
+75
+]
+},
+{
+"name": "Caçador",
+"hex": [
+62,
+83
+]
+},
+{
+"name": "Concórdia",
+"hex": [
+48,
+91
+]
+},
+{
+"name": "Canoinhas",
+"hex": [
+68,
+75
+]
+},
+{
+"name": "Mafra",
+"hex": [
+79,
+74
+]
+},
+{
+"name": "Xanxerê",
+"hex": [
+43,
+85
+]
+},
+{
+"name": "Porto União",
+"hex": [
+62,
+76
+]
+},
+{
+"name": "São Miguel do Oeste",
+"hex": [
+27,
+82
+]
+},
+{
+"name": "Joaçaba",
+"hex": [
+54,
+90
+]
+},
+{
+"name": "São Francisco do Sul",
+"hex": [
+95,
+75
+]
+},
+{
+"name": "Rio Negrinho",
+"hex": [
+81,
+78
+]
+},
+{
+"name": "Itapoá",
+"hex": [
+95,
+71
+]
+},
+{
+"name": "Dionísio Cerqueira",
+"hex": [
+27,
+76
+]
+},
+{
+"name": "Dourados",
+"hex": [
+13,
+2
+]
+},
+{
+"name": "Naviraí",
+"hex": [
+21,
+19
+]
+},
+{
+"name": "Nova Andradina",
+"hex": [
+29,
+1
+]
+},
+{
+"name": "Ivinhema",
+"hex": [
+23,
+6
+]
+},
+{
+"name": "Mundo Novo",
+"hex": [
+17,
+33
+]
+},
+{
+"name": "Itaquiraí",
+"hex": [
+19,
+24
+]
+},
+{
+"name": "Iguatemi",
+"hex": [
+13,
+24
+]
+},
+{
+"name": "Sete Quedas",
+"hex": [
+5,
+32
+]
+},
+{
+"name": "Ciudad del Este",
+"hex": [
+12,
+61
+]
+},
+{
+"name": "Hernandarias",
+"hex": [
+12,
+59
+]
+},
+{
+"name": "Presidente Franco",
+"hex": [
+12,
+62
+]
+},
+{
+"name": "Salto del Guairá",
+"hex": [
+16,
+36
+]
+},
+{
+"name": "Minga Guazú",
+"hex": [
+9,
+60
+]
+},
+{
+"name": "Santa Rita",
+"hex": [
+5,
+66
+]
+},
+{
+"name": "Katueté",
+"hex": [
+11,
+39
+]
+},
+{
+"name": "Naranjal",
+"hex": [
+5,
+69
+]
+},
+{
+"name": "Puerto Iguazú",
+"hex": [
+13,
+63
+]
+},
+{
+"name": "Eldorado (AR)",
+"hex": [
+12,
+77
+]
+},
+{
+"name": "Bernardo de Irigoyen",
+"hex": [
+25,
+74
+]
+},
+{
+"name": "San Pedro (AR)",
+"hex": [
+19,
+80
+]
+},
+{
+"name": "Montecarlo",
+"hex": [
+10,
+80
+]
+},
+{
+"name": "Wanda",
+"hex": [
+13,
+69
+]
+},
+{
+"name": "Abatiá",
+"hex": [
+71,
+22
+]
+},
+{
+"name": "Adrianópolis",
+"hex": [
+92,
+48
+]
+},
+{
+"name": "Agudos do Sul",
+"hex": [
+85,
+70
+]
+},
+{
+"name": "Altamira do Paraná",
+"hex": [
+39,
+49
+]
+},
+{
+"name": "Alto Paraná",
+"hex": [
+44,
+18
+]
+},
+{
+"name": "Alto Paraíso",
+"hex": [
+23,
+26
+]
+},
+{
+"name": "Alto Piquiri",
+"hex": [
+29,
+36
+]
+},
+{
+"name": "Altônia",
+"hex": [
+22,
+33
+]
+},
+{
+"name": "Alvorada do Sul",
+"hex": [
+59,
+14
+]
+},
+{
+"name": "Amaporã",
+"hex": [
+37,
+19
+]
+},
+{
+"name": "Ampére",
+"hex": [
+27,
+68
+]
+},
+{
+"name": "Anahy",
+"hex": [
+32,
+46
+]
+},
+{
+"name": "Andirá",
+"hex": [
+72,
+17
+]
+},
+{
+"name": "Antônio Olinto",
+"hex": [
+75,
+69
+]
+},
+{
+"name": "Arapuã",
+"hex": [
+50,
+40
+]
+},
+{
+"name": "Araruna",
+"hex": [
+41,
+33
+]
+},
+{
+"name": "Ariranha do Ivaí",
+"hex": [
+55,
+41
+]
+},
+{
+"name": "Assaí",
+"hex": [
+64,
+24
+]
+},
+{
+"name": "Astorga",
+"hex": [
+53,
+21
+]
+},
+{
+"name": "Atalaia",
+"hex": [
+47,
+19
+]
+},
+{
+"name": "Balsa Nova",
+"hex": [
+80,
+61
+]
+},
+{
+"name": "Barbosa Ferraz",
+"hex": [
+48,
+36
+]
+},
+{
+"name": "Barra do Jacaré",
+"hex": [
+74,
+19
+]
+},
+{
+"name": "Barracão",
+"hex": [
+27,
+74
+]
+},
+{
+"name": "Bela Vista da Caroba",
+"hex": [
+26,
+67
+]
+},
+{
+"name": "Bela Vista do Paraíso",
+"hex": [
+59,
+17
+]
+},
+{
+"name": "Bituruna",
+"hex": [
+55,
+72
+]
+},
+{
+"name": "Boa Esperança",
+"hex": [
+38,
+39
+]
+},
+{
+"name": "Boa Esperança do Iguaçu",
+"hex": [
+31,
+63
+]
+},
+{
+"name": "Boa Ventura de São Roque",
+"hex": [
+55,
+49
+]
+},
+{
+"name": "Boa Vista da Aparecida",
+"hex": [
+28,
+60
+]
+},
+{
+"name": "Bocaiúva do Sul",
+"hex": [
+90,
+54
+]
+},
+{
+"name": "Bom Jesus do Sul",
+"hex": [
+27,
+72
+]
+},
+{
+"name": "Bom Sucesso",
+"hex": [
+51,
+29
+]
+},
+{
+"name": "Bom Sucesso do Sul",
+"hex": [
+37,
+71
+]
+},
+{
+"name": "Borrazópolis",
+"hex": [
+54,
+33
+]
+},
+{
+"name": "Braganey",
+"hex": [
+33,
+48
+]
+},
+{
+"name": "Brasilândia do Sul",
+"hex": [
+27,
+37
+]
+},
+{
+"name": "Cafeara",
+"hex": [
+52,
+13
+]
+},
+{
+"name": "Cafelândia",
+"hex": [
+29,
+46
+]
+},
+{
+"name": "Cafezal do Sul",
+"hex": [
+27,
+33
+]
+},
+{
+"name": "Califórnia",
+"hex": [
+58,
+29
+]
+},
+{
+"name": "Cambará",
+"hex": [
+75,
+17
+]
+},
+{
+"name": "Cambira",
+"hex": [
+54,
+28
+]
+},
+{
+"name": "Campina Grande do Sul",
+"hex": [
+92,
+55
+]
+},
+{
+"name": "Campina da Lagoa",
+"hex": [
+38,
+45
+]
+},
+{
+"name": "Campina do Simão",
+"hex": [
+51,
+54
+]
+},
+{
+"name": "Campo Bonito",
+"hex": [
+34,
+50
+]
+},
+{
+"name": "Campo Magro",
+"hex": [
+84,
+57
+]
+},
+{
+"name": "Campo do Tenente",
+"hex": [
+81,
+69
+]
+},
+{
+"name": "Candói",
+"hex": [
+48,
+61
+]
+},
+{
+"name": "Cantagalo",
+"hex": [
+47,
+57
+]
+},
+{
+"name": "Capitão Leônidas Marques",
+"hex": [
+26,
+60
+]
+},
+{
+"name": "Carambeí",
+"hex": [
+73,
+50
+]
+},
+{
+"name": "Carlópolis",
+"hex": [
+80,
+25
+]
+},
+{
+"name": "Catanduvas",
+"hex": [
+32,
+56
+]
+},
+{
+"name": "Centenário do Sul",
+"hex": [
+55,
+13
+]
+},
+{
+"name": "Cerro Azul",
+"hex": [
+86,
+50
+]
+},
+{
+"name": "Chopinzinho",
+"hex": [
+42,
+66
+]
+},
+{
+"name": "Cidade Gaúcha",
+"hex": [
+35,
+24
+]
+},
+{
+"name": "Clevelândia",
+"hex": [
+44,
+75
+]
+},
+{
+"name": "Colorado",
+"hex": [
+48,
+14
+]
+},
+{
+"name": "Congonhinhas",
+"hex": [
+69,
+28
+]
+},
+{
+"name": "Conselheiro Mairinck",
+"hex": [
+74,
+27
+]
+},
+{
+"name": "Contenda",
+"hex": [
+82,
+64
+]
+},
+{
+"name": "Corbélia",
+"hex": [
+31,
+48
+]
+},
+{
+"name": "Coronel Domingos Soares",
+"hex": [
+50,
+73
+]
+},
+{
+"name": "Corumbataí do Sul",
+"hex": [
+47,
+37
+]
+},
+{
+"name": "Cruz Machado",
+"hex": [
+59,
+68
+]
+},
+{
+"name": "Cruzeiro do Iguaçu",
+"hex": [
+33,
+63
+]
+},
+{
+"name": "Cruzeiro do Oeste",
+"hex": [
+33,
+30
+]
+},
+{
+"name": "Cruzeiro do Sul",
+"hex": [
+46,
+16
+]
+},
+{
+"name": "Cruzmaltina",
+"hex": [
+56,
+35
+]
+},
+{
+"name": "Curiúva",
+"hex": [
+70,
+34
+]
+},
+{
+"name": "Cândido de Abreu",
+"hex": [
+58,
+46
+]
+},
+{
+"name": "Céu Azul",
+"hex": [
+24,
+57
+]
+},
+{
+"name": "Diamante D'Oeste",
+"hex": [
+20,
+51
+]
+},
+{
+"name": "Diamante do Norte",
+"hex": [
+36,
+11
+]
+},
+{
+"name": "Diamante do Sul",
+"hex": [
+38,
+52
+]
+},
+{
+"name": "Douradina",
+"hex": [
+31,
+23
+]
+},
+{
+"name": "Doutor Camargo",
+"hex": [
+45,
+27
+]
+},
+{
+"name": "Doutor Ulysses",
+"hex": [
+84,
+45
+]
+},
+{
+"name": "Engenheiro Beltrão",
+"hex": [
+44,
+30
+]
+},
+{
+"name": "Entre Rios do Oeste",
+"hex": [
+18,
+47
+]
+},
+{
+"name": "Enéas Marques",
+"hex": [
+33,
+67
+]
+},
+{
+"name": "Esperança Nova",
+"hex": [
+23,
+30
+]
+},
+{
+"name": "Espigão Alto do Iguaçu",
+"hex": [
+38,
+59
+]
+},
+{
+"name": "Farol",
+"hex": [
+40,
+37
+]
+},
+{
+"name": "Faxinal",
+"hex": [
+59,
+35
+]
+},
+{
+"name": "Fernandes Pinheiro",
+"hex": [
+69,
+61
+]
+},
+{
+"name": "Figueira",
+"hex": [
+70,
+32
+]
+},
+{
+"name": "Flor da Serra do Sul",
+"hex": [
+31,
+74
+]
+},
+{
+"name": "Floraí",
+"hex": [
+44,
+23
+]
+},
+{
+"name": "Floresta",
+"hex": [
+47,
+28
+]
+},
+{
+"name": "Florestópolis",
+"hex": [
+57,
+15
+]
+},
+{
+"name": "Flórida",
+"hex": [
+49,
+19
+]
+},
+{
+"name": "Formosa do Oeste",
+"hex": [
+30,
+40
+]
+},
+{
+"name": "Foz do Jordão",
+"hex": [
+47,
+64
+]
+},
+{
+"name": "Francisco Alves",
+"hex": [
+22,
+36
+]
+},
+{
+"name": "Fênix",
+"hex": [
+48,
+33
+]
+},
+{
+"name": "Godoy Moreira",
+"hex": [
+50,
+37
+]
+},
+{
+"name": "Goioxim",
+"hex": [
+48,
+54
+]
+},
+{
+"name": "Grandes Rios",
+"hex": [
+56,
+38
+]
+},
+{
+"name": "Guairaçá",
+"hex": [
+38,
+16
+]
+},
+{
+"name": "Guamiranga",
+"hex": [
+65,
+55
+]
+},
+{
+"name": "Guapirama",
+"hex": [
+75,
+25
+]
+},
+{
+"name": "Guaporema",
+"hex": [
+37,
+23
+]
+},
+{
+"name": "Guaraci",
+"hex": [
+53,
+16
+]
+},
+{
+"name": "Guaraniaçu",
+"hex": [
+37,
+53
+]
+},
+{
+"name": "Honório Serpa",
+"hex": [
+43,
+72
+]
+},
+{
+"name": "Ibema",
+"hex": [
+34,
+55
+]
+},
+{
+"name": "Icaraíma",
+"hex": [
+26,
+24
+]
+},
+{
+"name": "Iguaraçu",
+"hex": [
+51,
+21
+]
+},
+{
+"name": "Iguatu",
+"hex": [
+33,
+46
+]
+},
+{
+"name": "Imbaú",
+"hex": [
+65,
+42
+]
+},
+{
+"name": "Inajá",
+"hex": [
+45,
+12
+]
+},
+{
+"name": "Indianópolis",
+"hex": [
+39,
+25
+]
+},
+{
+"name": "Inácio Martins",
+"hex": [
+60,
+63
+]
+},
+{
+"name": "Ipiranga",
+"hex": [
+68,
+52
+]
+},
+{
+"name": "Iporã",
+"hex": [
+25,
+36
+]
+},
+{
+"name": "Iracema do Oeste",
+"hex": [
+29,
+42
+]
+},
+{
+"name": "Iretama",
+"hex": [
+47,
+41
+]
+},
+{
+"name": "Itaguajé",
+"hex": [
+49,
+11
+]
+},
+{
+"name": "Itaipulândia",
+"hex": [
+16,
+55
+]
+},
+{
+"name": "Itambaracá",
+"hex": [
+70,
+17
+]
+},
+{
+"name": "Itambé",
+"hex": [
+48,
+30
+]
+},
+{
+"name": "Itapejara d'Oeste",
+"hex": [
+37,
+69
+]
+},
+{
+"name": "Itaperuçu",
+"hex": [
+82,
+54
+]
+},
+{
+"name": "Itaúna do Sul",
+"hex": [
+36,
+12
+]
+},
+{
+"name": "Ivatuba",
+"hex": [
+46,
+27
+]
+},
+{
+"name": "Ivaté",
+"hex": [
+29,
+24
+]
+},
+{
+"name": "Ivaí",
+"hex": [
+64,
+52
+]
+},
+{
+"name": "Jaboti",
+"hex": [
+75,
+30
+]
+},
+{
+"name": "Jaguapitã",
+"hex": [
+53,
+18
+]
+},
+{
+"name": "Janiópolis",
+"hex": [
+38,
+37
+]
+},
+{
+"name": "Japira",
+"hex": [
+74,
+29
+]
+},
+{
+"name": "Japurá",
+"hex": [
+41,
+25
+]
+},
+{
+"name": "Jardim Alegre",
+"hex": [
+51,
+38
+]
+},
+{
+"name": "Jardim Olinda",
+"hex": [
+47,
+10
+]
+},
+{
+"name": "Jataizinho",
+"hex": [
+63,
+21
+]
+},
+{
+"name": "Jesuítas",
+"hex": [
+28,
+42
+]
+},
+{
+"name": "Joaquim Távora",
+"hex": [
+77,
+24
+]
+},
+{
+"name": "Jundiaí do Sul",
+"hex": [
+73,
+25
+]
+},
+{
+"name": "Juranda",
+"hex": [
+36,
+42
+]
+},
+{
+"name": "Jussara",
+"hex": [
+42,
+28
+]
+},
+{
+"name": "Kaloré",
+"hex": [
+53,
+32
+]
+},
+{
+"name": "Laranjal",
+"hex": [
+41,
+50
+]
+},
+{
+"name": "Leópolis",
+"hex": [
+66,
+18
+]
+},
+{
+"name": "Lidianópolis",
+"hex": [
+53,
+36
+]
+},
+{
+"name": "Lindoeste",
+"hex": [
+27,
+56
+]
+},
+{
+"name": "Lobato",
+"hex": [
+49,
+17
+]
+},
+{
+"name": "Luiziana",
+"hex": [
+44,
+41
+]
+},
+{
+"name": "Lunardelli",
+"hex": [
+51,
+36
+]
+},
+{
+"name": "Lupionópolis",
+"hex": [
+53,
+12
+]
+},
+{
+"name": "Mamborê",
+"hex": [
+41,
+41
+]
+},
+{
+"name": "Mandaguaçu",
+"hex": [
+47,
+22
+]
+},
+{
+"name": "Mandirituba",
+"hex": [
+85,
+66
+]
+},
+{
+"name": "Manfrinópolis",
+"hex": [
+30,
+71
+]
+},
+{
+"name": "Mangueirinha",
+"hex": [
+45,
+70
+]
+},
+{
+"name": "Manoel Ribas",
+"hex": [
+54,
+43
+]
+},
+{
+"name": "Maria Helena",
+"hex": [
+32,
+27
+]
+},
+{
+"name": "Marialva",
+"hex": [
+51,
+26
+]
+},
+{
+"name": "Marilena",
+"hex": [
+33,
+12
+]
+},
+{
+"name": "Mariluz",
+"hex": [
+32,
+35
+]
+},
+{
+"name": "Marilândia do Sul",
+"hex": [
+58,
+30
+]
+},
+{
+"name": "Maripá",
+"hex": [
+24,
+43
+]
+},
+{
+"name": "Mariópolis",
+"hex": [
+40,
+75
+]
+},
+{
+"name": "Marmeleiro",
+"hex": [
+33,
+74
+]
+},
+{
+"name": "Marquinho",
+"hex": [
+45,
+54
+]
+},
+{
+"name": "Marumbi",
+"hex": [
+53,
+30
+]
+},
+{
+"name": "Matelândia",
+"hex": [
+22,
+58
+]
+},
+{
+"name": "Mato Rico",
+"hex": [
+46,
+47
+]
+},
+{
+"name": "Mauá da Serra",
+"hex": [
+61,
+33
+]
+},
+{
+"name": "Mercedes",
+"hex": [
+18,
+42
+]
+},
+{
+"name": "Mirador",
+"hex": [
+38,
+20
+]
+},
+{
+"name": "Miraselva",
+"hex": [
+56,
+17
+]
+},
+{
+"name": "Missal",
+"hex": [
+17,
+54
+]
+},
+{
+"name": "Moreira Sales",
+"hex": [
+35,
+35
+]
+},
+{
+"name": "Munhoz de Melo",
+"hex": [
+52,
+19
+]
+},
+{
+"name": "Nossa Senhora das Graças",
+"hex": [
+51,
+16
+]
+},
+{
+"name": "Nova Aliança do Ivaí",
+"hex": [
+40,
+20
+]
+},
+{
+"name": "Nova América da Colina",
+"hex": [
+66,
+23
+]
+},
+{
+"name": "Nova Aurora",
+"hex": [
+31,
+43
+]
+},
+{
+"name": "Nova Cantu",
+"hex": [
+41,
+45
+]
+},
+{
+"name": "Nova Esperança do Sudoeste",
+"hex": [
+31,
+68
+]
+},
+{
+"name": "Nova Fátima",
+"hex": [
+68,
+24
+]
+},
+{
+"name": "Nova Laranjeiras",
+"hex": [
+41,
+55
+]
+},
+{
+"name": "Nova Londrina",
+"hex": [
+35,
+13
+]
+},
+{
+"name": "Nova Olímpia",
+"hex": [
+33,
+24
+]
+},
+{
+"name": "Nova Prata do Iguaçu",
+"hex": [
+29,
+62
+]
+},
+{
+"name": "Nova Santa Bárbara",
+"hex": [
+66,
+27
+]
+},
+{
+"name": "Nova Santa Rosa",
+"hex": [
+21,
+42
+]
+},
+{
+"name": "Nova Tebas",
+"hex": [
+49,
+42
+]
+},
+{
+"name": "Novo Itacolomi",
+"hex": [
+55,
+31
+]
+},
+{
+"name": "Ortigueira",
+"hex": [
+62,
+36
+]
+},
+{
+"name": "Ourizona",
+"hex": [
+45,
+25
+]
+},
+{
+"name": "Ouro Verde do Oeste",
+"hex": [
+22,
+48
+]
+},
+{
+"name": "Paiçandu",
+"hex": [
+47,
+25
+]
+},
+{
+"name": "Palmital",
+"hex": [
+45,
+50
+]
+},
+{
+"name": "Palotina",
+"hex": [
+23,
+40
+]
+},
+{
+"name": "Paranapoema",
+"hex": [
+47,
+11
+]
+},
+{
+"name": "Paraíso do Norte",
+"hex": [
+40,
+21
+]
+},
+{
+"name": "Pato Bragado",
+"hex": [
+17,
+46
+]
+},
+{
+"name": "Paula Freitas",
+"hex": [
+64,
+72
+]
+},
+{
+"name": "Paulo Frontin",
+"hex": [
+66,
+71
+]
+},
+{
+"name": "Peabiru",
+"hex": [
+44,
+33
+]
+},
+{
+"name": "Perobal",
+"hex": [
+30,
+34
+]
+},
+{
+"name": "Pinhal de São Bento",
+"hex": [
+28,
+70
+]
+},
+{
+"name": "Pinhalão",
+"hex": [
+74,
+32
+]
+},
+{
+"name": "Pinhão",
+"hex": [
+54,
+66
+]
+},
+{
+"name": "Piraí do Sul",
+"hex": [
+76,
+42
+]
+},
+{
+"name": "Pitangueiras",
+"hex": [
+54,
+20
+]
+},
+{
+"name": "Piên",
+"hex": [
+84,
+71
+]
+},
+{
+"name": "Planaltina do Paraná",
+"hex": [
+35,
+19
+]
+},
+{
+"name": "Planalto",
+"hex": [
+25,
+65
+]
+},
+{
+"name": "Porto Amazonas",
+"hex": [
+78,
+61
+]
+},
+{
+"name": "Porto Barreiro",
+"hex": [
+43,
+62
+]
+},
+{
+"name": "Porto Rico",
+"hex": [
+30,
+14
+]
+},
+{
+"name": "Porto Vitória",
+"hex": [
+59,
+74
+]
+},
+{
+"name": "Prado Ferreira",
+"hex": [
+57,
+17
+]
+},
+{
+"name": "Pranchita",
+"hex": [
+25,
+69
+]
+},
+{
+"name": "Presidente Castelo Branco",
+"hex": [
+46,
+22
+]
+},
+{
+"name": "Primeiro de Maio",
+"hex": [
+61,
+14
+]
+},
+{
+"name": "Pérola",
+"hex": [
+25,
+31
+]
+},
+{
+"name": "Pérola d'Oeste",
+"hex": [
+24,
+67
+]
+},
+{
+"name": "Quarto Centenário",
+"hex": [
+32,
+40
+]
+},
+{
+"name": "Quatiguá",
+"hex": [
+76,
+27
+]
+},
+{
+"name": "Quatro Barras",
+"hex": [
+90,
+59
+]
+},
+{
+"name": "Quatro Pontes",
+"hex": [
+21,
+44
+]
+},
+{
+"name": "Querência do Norte",
+"hex": [
+27,
+18
+]
+},
+{
+"name": "Quinta do Sol",
+"hex": [
+47,
+31
+]
+},
+{
+"name": "Quitandinha",
+"hex": [
+82,
+68
+]
+},
+{
+"name": "Ramilândia",
+"hex": [
+19,
+54
+]
+},
+{
+"name": "Rancho Alegre",
+"hex": [
+63,
+18
+]
+},
+{
+"name": "Rancho Alegre D'Oeste",
+"hex": [
+36,
+39
+]
+},
+{
+"name": "Renascença",
+"hex": [
+35,
+73
+]
+},
+{
+"name": "Reserva do Iguaçu",
+"hex": [
+49,
+67
+]
+},
+{
+"name": "Ribeirão Claro",
+"hex": [
+79,
+22
+]
+},
+{
+"name": "Ribeirão do Pinhal",
+"hex": [
+71,
+24
+]
+},
+{
+"name": "Rio Azul",
+"hex": [
+65,
+65
+]
+},
+{
+"name": "Rio Bom",
+"hex": [
+56,
+31
+]
+},
+{
+"name": "Rio Bonito do Iguaçu",
+"hex": [
+40,
+62
+]
+},
+{
+"name": "Rio Branco do Ivaí",
+"hex": [
+58,
+41
+]
+},
+{
+"name": "Rio Branco do Sul",
+"hex": [
+85,
+53
+]
+},
+{
+"name": "Roncador",
+"hex": [
+44,
+44
+]
+},
+{
+"name": "Rondon",
+"hex": [
+37,
+25
+]
+},
+{
+"name": "Rosário do Ivaí",
+"hex": [
+59,
+40
+]
+},
+{
+"name": "Sabáudia",
+"hex": [
+54,
+23
+]
+},
+{
+"name": "Salgado Filho",
+"hex": [
+29,
+72
+]
+},
+{
+"name": "Salto do Itararé",
+"hex": [
+80,
+28
+]
+},
+{
+"name": "Salto do Lontra",
+"hex": [
+31,
+66
+]
+},
+{
+"name": "Santa Amélia",
+"hex": [
+70,
+22
+]
+},
+{
+"name": "Santa Cecília do Pavão",
+"hex": [
+65,
+27
+]
+},
+{
+"name": "Santa Cruz de Monte Castelo",
+"hex": [
+29,
+18
+]
+},
+{
+"name": "Santa Fé",
+"hex": [
+50,
+18
+]
+},
+{
+"name": "Santa Inês",
+"hex": [
+49,
+12
+]
+},
+{
+"name": "Santa Isabel do Ivaí",
+"hex": [
+31,
+19
+]
+},
+{
+"name": "Santa Izabel do Oeste",
+"hex": [
+28,
+66
+]
+},
+{
+"name": "Santa Lúcia",
+"hex": [
+27,
+59
+]
+},
+{
+"name": "Santa Maria do Oeste",
+"hex": [
+49,
+50
+]
+},
+{
+"name": "Santa Mariana",
+"hex": [
+68,
+18
+]
+},
+{
+"name": "Santa Mônica",
+"hex": [
+33,
+19
+]
+},
+{
+"name": "Santa Tereza do Oeste",
+"hex": [
+26,
+52
+]
+},
+{
+"name": "Santa Terezinha de Itaipu",
+"hex": [
+15,
+60
+]
+},
+{
+"name": "Santana do Itararé",
+"hex": [
+81,
+30
+]
+},
+{
+"name": "Santo Antônio do Caiuá",
+"hex": [
+43,
+12
+]
+},
+{
+"name": "Santo Antônio do Paraíso",
+"hex": [
+67,
+27
+]
+},
+{
+"name": "Santo Antônio do Sudoeste",
+"hex": [
+26,
+71
+]
+},
+{
+"name": "Santo Inácio",
+"hex": [
+51,
+12
+]
+},
+{
+"name": "Sapopema",
+"hex": [
+67,
+32
+]
+},
+{
+"name": "Saudade do Iguaçu",
+"hex": [
+40,
+64
+]
+},
+{
+"name": "Sengés",
+"hex": [
+84,
+39
+]
+},
+{
+"name": "Serranópolis do Iguaçu",
+"hex": [
+20,
+60
+]
+},
+{
+"name": "Sertaneja",
+"hex": [
+63,
+16
+]
+},
+{
+"name": "Sulina",
+"hex": [
+38,
+64
+]
+},
+{
+"name": "São Carlos do Ivaí",
+"hex": [
+42,
+23
+]
+},
+{
+"name": "São Jerônimo da Serra",
+"hex": [
+66,
+29
+]
+},
+{
+"name": "São Jorge d'Oeste",
+"hex": [
+35,
+64
+]
+},
+{
+"name": "São Jorge do Ivaí",
+"hex": [
+44,
+25
+]
+},
+{
+"name": "São Jorge do Patrocínio",
+"hex": [
+21,
+30
+]
+},
+{
+"name": "São José da Boa Vista",
+"hex": [
+81,
+33
+]
+},
+{
+"name": "São José das Palmeiras",
+"hex": [
+19,
+49
+]
+},
+{
+"name": "São João",
+"hex": [
+38,
+65
+]
+},
+{
+"name": "São João do Caiuá",
+"hex": [
+44,
+14
+]
+},
+{
+"name": "São João do Ivaí",
+"hex": [
+51,
+35
+]
+},
+{
+"name": "São João do Triunfo",
+"hex": [
+71,
+64
+]
+},
+{
+"name": "São Manoel do Paraná",
+"hex": [
+40,
+24
+]
+},
+{
+"name": "São Miguel do Iguaçu",
+"hex": [
+17,
+59
+]
+},
+{
+"name": "São Pedro do Iguaçu",
+"hex": [
+21,
+50
+]
+},
+{
+"name": "São Pedro do Ivaí",
+"hex": [
+50,
+31
+]
+},
+{
+"name": "São Pedro do Paraná",
+"hex": [
+32,
+13
+]
+},
+{
+"name": "São Sebastião da Amoreira",
+"hex": [
+66,
+25
+]
+},
+{
+"name": "São Tomé",
+"hex": [
+40,
+26
+]
+},
+{
+"name": "Tamarana",
+"hex": [
+62,
+31
+]
+},
+{
+"name": "Tamboara",
+"hex": [
+42,
+21
+]
+},
+{
+"name": "Tapejara",
+"hex": [
+36,
+28
+]
+},
+{
+"name": "Tapira",
+"hex": [
+33,
+23
+]
+},
+{
+"name": "Teixeira Soares",
+"hex": [
+70,
+58
+]
+},
+{
+"name": "Terra Boa",
+"hex": [
+43,
+29
+]
+},
+{
+"name": "Terra Roxa",
+"hex": [
+20,
+38
+]
+},
+{
+"name": "Tijucas do Sul",
+"hex": [
+88,
+68
+]
+},
+{
+"name": "Tomazina",
+"hex": [
+77,
+29
+]
+},
+{
+"name": "Três Barras do Paraná",
+"hex": [
+31,
+60
+]
+},
+{
+"name": "Tunas do Paraná",
+"hex": [
+92,
+51
+]
+},
+{
+"name": "Tuneiras do Oeste",
+"hex": [
+36,
+32
+]
+},
+{
+"name": "Tupãssi",
+"hex": [
+27,
+46
+]
+},
+{
+"name": "Turvo",
+"hex": [
+56,
+51
+]
+},
+{
+"name": "Ubiratã",
+"hex": [
+34,
+43
+]
+},
+{
+"name": "Uniflor",
+"hex": [
+46,
+18
+]
+},
+{
+"name": "Uraí",
+"hex": [
+65,
+21
+]
+},
+{
+"name": "Ventania",
+"hex": [
+72,
+38
+]
+},
+{
+"name": "Vera Cruz do Oeste",
+"hex": [
+22,
+52
+]
+},
+{
+"name": "Verê",
+"hex": [
+36,
+67
+]
+},
+{
+"name": "Virmond",
+"hex": [
+45,
+60
+]
+},
+{
+"name": "Vitorino",
+"hex": [
+37,
+74
+]
+},
+{
+"name": "Xambrê",
+"hex": [
+26,
+30
+]
+},
+{
+"name": "Ângulo",
+"hex": [
+49,
+20
+]
+},
+{
+"name": "Agudos",
+"hex": [
+89,
+9
+]
+},
+{
+"name": "Alambari",
+"hex": [
+105,
+26
+]
+},
+{
+"name": "Alvinlândia",
+"hex": [
+80,
+7
+]
+},
+{
+"name": "Analândia",
+"hex": [
+108,
+2
+]
+},
+{
+"name": "Angatuba",
+"hex": [
+97,
+25
+]
+},
+{
+"name": "Anhembi",
+"hex": [
+102,
+13
+]
+},
+{
+"name": "Anhumas",
+"hex": [
+56,
+6
+]
+},
+{
+"name": "Arandu",
+"hex": [
+89,
+20
+]
+},
+{
+"name": "Araçoiaba da Serra",
+"hex": [
+108,
+26
+]
+},
+{
+"name": "Arealva",
+"hex": [
+90,
+1
+]
+},
+{
+"name": "Areiópolis",
+"hex": [
+94,
+10
+]
+},
+{
+"name": "Avaí",
+"hex": [
+86,
+3
+]
+},
+{
+"name": "Bariri",
+"hex": [
+93,
+0
+]
+},
+{
+"name": "Barra Bonita",
+"hex": [
+96,
+8
+]
+},
+{
+"name": "Barra do Chapéu",
+"hex": [
+88,
+42
+]
+},
+{
+"name": "Barra do Turvo",
+"hex": [
+97,
+50
+]
+},
+{
+"name": "Barão de Antonina",
+"hex": [
+82,
+27
+]
+},
+{
+"name": "Bauru",
+"hex": [
+88,
+3
+]
+},
+{
+"name": "Bernardino de Campos",
+"hex": [
+83,
+17
+]
+},
+{
+"name": "Bocaina",
+"hex": [
+97,
+1
+]
+},
+{
+"name": "Bofete",
+"hex": [
+100,
+19
+]
+},
+{
+"name": "Boituva",
+"hex": [
+108,
+22
+]
+},
+{
+"name": "Bom Sucesso de Itararé",
+"hex": [
+87,
+40
+]
+},
+{
+"name": "Boracéia",
+"hex": [
+92,
+2
+]
+},
+{
+"name": "Borebi",
+"hex": [
+90,
+11
+]
+},
+{
+"name": "Borá",
+"hex": [
+69,
+4
+]
+},
+{
+"name": "Brotas",
+"hex": [
+102,
+4
+]
+},
+{
+"name": "Buri",
+"hex": [
+95,
+30
+]
+},
+{
+"name": "Cabrália Paulista",
+"hex": [
+85,
+8
+]
+},
+{
+"name": "Cajati",
+"hex": [
+101,
+48
+]
+},
+{
+"name": "Campina do Monte Alegre",
+"hex": [
+97,
+28
+]
+},
+{
+"name": "Campos Novos Paulista",
+"hex": [
+76,
+11
+]
+},
+{
+"name": "Canitar",
+"hex": [
+79,
+17
+]
+},
+{
+"name": "Capela do Alto",
+"hex": [
+108,
+25
+]
+},
+{
+"name": "Capivari",
+"hex": [
+111,
+17
+]
+},
+{
+"name": "Cerqueira César",
+"hex": [
+87,
+18
+]
+},
+{
+"name": "Cerquilho",
+"hex": [
+107,
+20
+]
+},
+{
+"name": "Cesário Lange",
+"hex": [
+105,
+21
+]
+},
+{
+"name": "Charqueada",
+"hex": [
+107,
+9
+]
+},
+{
+"name": "Chavantes",
+"hex": [
+79,
+18
+]
+},
+{
+"name": "Conchas",
+"hex": [
+103,
+16
+]
+},
+{
+"name": "Cordeirópolis",
+"hex": [
+111,
+8
+]
+},
+{
+"name": "Coronel Macedo",
+"hex": [
+85,
+28
+]
+},
+{
+"name": "Corumbataí",
+"hex": [
+109,
+4
+]
+},
+{
+"name": "Cruzália",
+"hex": [
+65,
+12
+]
+},
+{
+"name": "Cândido Mota",
+"hex": [
+70,
+14
+]
+},
+{
+"name": "Dois Córregos",
+"hex": [
+99,
+6
+]
+},
+{
+"name": "Dourado",
+"hex": [
+99,
+2
+]
+},
+{
+"name": "Duartina",
+"hex": [
+84,
+6
+]
+},
+{
+"name": "Echaporã",
+"hex": [
+73,
+7
+]
+},
+{
+"name": "Espírito Santo do Turvo",
+"hex": [
+84,
+11
+]
+},
+{
+"name": "Estrela do Norte",
+"hex": [
+53,
+8
+]
+},
+{
+"name": "Euclides da Cunha Paulista",
+"hex": [
+40,
+8
+]
+},
+{
+"name": "Fartura",
+"hex": [
+83,
+24
+]
+},
+{
+"name": "Fernão",
+"hex": [
+82,
+6
+]
+},
+{
+"name": "Florínia",
+"hex": [
+67,
+15
+]
+},
+{
+"name": "Garça",
+"hex": [
+81,
+3
+]
+},
+{
+"name": "Guapiara",
+"hex": [
+96,
+38
+]
+},
+{
+"name": "Guareí",
+"hex": [
+101,
+23
+]
+},
+{
+"name": "Gália",
+"hex": [
+82,
+5
+]
+},
+{
+"name": "Iaras",
+"hex": [
+88,
+14
+]
+},
+{
+"name": "Ibirarema",
+"hex": [
+75,
+14
+]
+},
+{
+"name": "Iepê",
+"hex": [
+61,
+10
+]
+},
+{
+"name": "Igaraçu do Tietê",
+"hex": [
+96,
+9
+]
+},
+{
+"name": "Ilha Comprida",
+"hex": [
+107,
+50
+]
+},
+{
+"name": "Indiana",
+"hex": [
+58,
+2
+]
+},
+{
+"name": "Ipaussu",
+"hex": [
+81,
+18
+]
+},
+{
+"name": "Iperó",
+"hex": [
+109,
+24
+]
+},
+{
+"name": "Ipeúna",
+"hex": [
+108,
+7
+]
+},
+{
+"name": "Iporanga",
+"hex": [
+96,
+43
+]
+},
+{
+"name": "Iracemápolis",
+"hex": [
+110,
+10
+]
+},
+{
+"name": "Itaberá",
+"hex": [
+88,
+33
+]
+},
+{
+"name": "Itapetininga",
+"hex": [
+101,
+28
+]
+},
+{
+"name": "Itapirapuã Paulista",
+"hex": [
+86,
+44
+]
+},
+{
+"name": "Itaporanga",
+"hex": [
+84,
+28
+]
+},
+{
+"name": "Itapuí",
+"hex": [
+94,
+4
+]
+},
+{
+"name": "Itatinga",
+"hex": [
+95,
+20
+]
+},
+{
+"name": "Itaí",
+"hex": [
+89,
+26
+]
+},
+{
+"name": "Itaóca",
+"hex": [
+92,
+45
+]
+},
+{
+"name": "Itirapina",
+"hex": [
+106,
+4
+]
+},
+{
+"name": "Jacupiranga",
+"hex": [
+103,
+48
+]
+},
+{
+"name": "Jaú",
+"hex": [
+96,
+5
+]
+},
+{
+"name": "João Ramalho",
+"hex": [
+65,
+4
+]
+},
+{
+"name": "Jumirim",
+"hex": [
+107,
+19
+]
+},
+{
+"name": "Juquiá",
+"hex": [
+108,
+38
+]
+},
+{
+"name": "Laranjal Paulista",
+"hex": [
+106,
+17
+]
+},
+{
+"name": "Lençóis Paulista",
+"hex": [
+93,
+11
+]
+},
+{
+"name": "Lucianópolis",
+"hex": [
+82,
+8
+]
+},
+{
+"name": "Lupércio",
+"hex": [
+79,
+7
+]
+},
+{
+"name": "Lutécia",
+"hex": [
+71,
+5
+]
+},
+{
+"name": "Macatuba",
+"hex": [
+94,
+7
+]
+},
+{
+"name": "Manduri",
+"hex": [
+85,
+18
+]
+},
+{
+"name": "Marabá Paulista",
+"hex": [
+48,
+1
+]
+},
+{
+"name": "Maracaí",
+"hex": [
+66,
+11
+]
+},
+{
+"name": "Martinópolis",
+"hex": [
+61,
+3
+]
+},
+{
+"name": "Marília",
+"hex": [
+77,
+3
+]
+},
+{
+"name": "Mineiros do Tietê",
+"hex": [
+97,
+8
+]
+},
+{
+"name": "Miracatu",
+"hex": [
+111,
+38
+]
+},
+{
+"name": "Mirante do Paranapanema",
+"hex": [
+48,
+5
+]
+},
+{
+"name": "Mombuca",
+"hex": [
+109,
+16
+]
+},
+{
+"name": "Nantes",
+"hex": [
+59,
+10
+]
+},
+{
+"name": "Narandiba",
+"hex": [
+55,
+8
+]
+},
+{
+"name": "Nova Campina",
+"hex": [
+89,
+38
+]
+},
+{
+"name": "Ocauçu",
+"hex": [
+77,
+7
+]
+},
+{
+"name": "Oriente",
+"hex": [
+74,
+2
+]
+},
+{
+"name": "Oscar Bressane",
+"hex": [
+72,
+4
+]
+},
+{
+"name": "Paraguaçu Paulista",
+"hex": [
+67,
+8
+]
+},
+{
+"name": "Paranapanema",
+"hex": [
+93,
+25
+]
+},
+{
+"name": "Pardinho",
+"hex": [
+98,
+19
+]
+},
+{
+"name": "Pariquera-Açu",
+"hex": [
+106,
+47
+]
+},
+{
+"name": "Paulistânia",
+"hex": [
+86,
+9
+]
+},
+{
+"name": "Pederneiras",
+"hex": [
+91,
+4
+]
+},
+{
+"name": "Pedrinhas Paulista",
+"hex": [
+65,
+14
+]
+},
+{
+"name": "Pereiras",
+"hex": [
+104,
+19
+]
+},
+{
+"name": "Piedade",
+"hex": [
+111,
+31
+]
+},
+{
+"name": "Pilar do Sul",
+"hex": [
+107,
+32
+]
+},
+{
+"name": "Piracicaba",
+"hex": [
+106,
+12
+]
+},
+{
+"name": "Pirapozinho",
+"hex": [
+55,
+7
+]
+},
+{
+"name": "Piratininga",
+"hex": [
+87,
+7
+]
+},
+{
+"name": "Platina",
+"hex": [
+73,
+10
+]
+},
+{
+"name": "Pompéia",
+"hex": [
+73,
+0
+]
+},
+{
+"name": "Porangaba",
+"hex": [
+102,
+20
+]
+},
+{
+"name": "Porto Feliz",
+"hex": [
+110,
+21
+]
+},
+{
+"name": "Pratânia",
+"hex": [
+94,
+14
+]
+},
+{
+"name": "Presidente Alves",
+"hex": [
+83,
+2
+]
+},
+{
+"name": "Presidente Bernardes",
+"hex": [
+54,
+1
+]
+},
+{
+"name": "Quadra",
+"hex": [
+103,
+22
+]
+},
+{
+"name": "Quatá",
+"hex": [
+67,
+4
+]
+},
+{
+"name": "Quintana",
+"hex": [
+71,
+1
+]
+},
+{
+"name": "Rafard",
+"hex": [
+109,
+18
+]
+},
+{
+"name": "Rancharia",
+"hex": [
+63,
+5
+]
+},
+{
+"name": "Regente Feijó",
+"hex": [
+58,
+3
+]
+},
+{
+"name": "Ribeira",
+"hex": [
+89,
+45
+]
+},
+{
+"name": "Ribeirão Bonito",
+"hex": [
+100,
+0
+]
+},
+{
+"name": "Ribeirão Branco",
+"hex": [
+93,
+39
+]
+},
+{
+"name": "Ribeirão Grande",
+"hex": [
+98,
+38
+]
+},
+{
+"name": "Ribeirão do Sul",
+"hex": [
+77,
+13
+]
+},
+{
+"name": "Rio Claro",
+"hex": [
+109,
+6
+]
+},
+{
+"name": "Rio das Pedras",
+"hex": [
+109,
+14
+]
+},
+{
+"name": "Riversul",
+"hex": [
+83,
+32
+]
+},
+{
+"name": "Rosana",
+"hex": [
+37,
+8
+]
+},
+{
+"name": "Saltinho",
+"hex": [
+107,
+14
+]
+},
+{
+"name": "Salto Grande",
+"hex": [
+77,
+15
+]
+},
+{
+"name": "Salto de Pirapora",
+"hex": [
+109,
+28
+]
+},
+{
+"name": "Sandovalina",
+"hex": [
+51,
+7
+]
+},
+{
+"name": "Santa Bárbara d'Oeste",
+"hex": [
+111,
+14
+]
+},
+{
+"name": "Santa Cruz da Conceição",
+"hex": [
+111,
+1
+]
+},
+{
+"name": "Santa Gertrudes",
+"hex": [
+110,
+8
+]
+},
+{
+"name": "Santa Maria da Serra",
+"hex": [
+102,
+9
+]
+},
+{
+"name": "Santo Anastácio",
+"hex": [
+52,
+0
+]
+},
+{
+"name": "Sarapuí",
+"hex": [
+106,
+28
+]
+},
+{
+"name": "Sarutaiá",
+"hex": [
+83,
+22
+]
+},
+{
+"name": "Sete Barras",
+"hex": [
+104,
+40
+]
+},
+{
+"name": "Sorocaba",
+"hex": [
+111,
+25
+]
+},
+{
+"name": "São Manuel",
+"hex": [
+96,
+12
+]
+},
+{
+"name": "São Miguel Arcanjo",
+"hex": [
+104,
+33
+]
+},
+{
+"name": "São Pedro",
+"hex": [
+105,
+9
+]
+},
+{
+"name": "São Pedro do Turvo",
+"hex": [
+79,
+12
+]
+},
+{
+"name": "Taciba",
+"hex": [
+57,
+8
+]
+},
+{
+"name": "Taguaí",
+"hex": [
+85,
+25
+]
+},
+{
+"name": "Tapiraí",
+"hex": [
+110,
+35
+]
+},
+{
+"name": "Taquarituba",
+"hex": [
+86,
+26
+]
+},
+{
+"name": "Taquarivaí",
+"hex": [
+94,
+34
+]
+},
+{
+"name": "Tarabai",
+"hex": [
+53,
+6
+]
+},
+{
+"name": "Tarumã",
+"hex": [
+68,
+13
+]
+},
+{
+"name": "Tatuí",
+"hex": [
+106,
+23
+]
+},
+{
+"name": "Tejupá",
+"hex": [
+86,
+23
+]
+},
+{
+"name": "Tietê",
+"hex": [
+107,
+18
+]
+},
+{
+"name": "Timburi",
+"hex": [
+81,
+20
+]
+},
+{
+"name": "Torre de Pedra",
+"hex": [
+101,
+21
+]
+},
+{
+"name": "Torrinha",
+"hex": [
+102,
+7
+]
+},
+{
+"name": "Trabiju",
+"hex": [
+98,
+0
+]
+},
+{
+"name": "Ubirajara",
+"hex": [
+81,
+9
+]
+},
+{
+"name": "Vera Cruz",
+"hex": [
+79,
+3
+]
+},
+{
+"name": "Votorantim",
+"hex": [
+111,
+28
+]
+},
+{
+"name": "Águas de Santa Bárbara",
+"hex": [
+86,
+15
+]
+},
+{
+"name": "Águas de São Pedro",
+"hex": [
+105,
+10
+]
+},
+{
+"name": "Álvares Machado",
+"hex": [
+55,
+1
+]
+},
+{
+"name": "Álvaro de Carvalho",
+"hex": [
+80,
+1
+]
+},
+{
+"name": "Óleo",
+"hex": [
+84,
+16
+]
+},
+{
+"name": "Abelardo Luz",
+"hex": [
+45,
+79
+]
+},
+{
+"name": "Anchieta",
+"hex": [
+30,
+79
+]
+},
+{
+"name": "Apiúna",
+"hex": [
+85,
+89
+]
+},
+{
+"name": "Arabutã",
+"hex": [
+46,
+89
+]
+},
+{
+"name": "Araquari",
+"hex": [
+93,
+77
+]
+},
+{
+"name": "Arroio Trinta",
+"hex": [
+57,
+86
+]
+},
+{
+"name": "Arvoredo",
+"hex": [
+42,
+88
+]
+},
+{
+"name": "Ascurra",
+"hex": [
+84,
+86
+]
+},
+{
+"name": "Balneário Barra do Sul",
+"hex": [
+94,
+78
+]
+},
+{
+"name": "Balneário Camboriú",
+"hex": [
+95,
+87
+]
+},
+{
+"name": "Balneário Piçarras",
+"hex": [
+94,
+83
+]
+},
+{
+"name": "Bandeirante",
+"hex": [
+26,
+83
+]
+},
+{
+"name": "Barra Velha",
+"hex": [
+94,
+81
+]
+},
+{
+"name": "Bela Vista do Toldo",
+"hex": [
+69,
+77
+]
+},
+{
+"name": "Belmonte",
+"hex": [
+26,
+84
+]
+},
+{
+"name": "Benedito Novo",
+"hex": [
+84,
+83
+]
+},
+{
+"name": "Bom Jesus",
+"hex": [
+43,
+83
+]
+},
+{
+"name": "Bom Jesus do Oeste",
+"hex": [
+33,
+82
+]
+},
+{
+"name": "Bombinhas",
+"hex": [
+96,
+90
+]
+},
+{
+"name": "Botuverá",
+"hex": [
+88,
+91
+]
+},
+{
+"name": "Caibi",
+"hex": [
+31,
+88
+]
+},
+{
+"name": "Calmon",
+"hex": [
+62,
+81
+]
+},
+{
+"name": "Camboriú",
+"hex": [
+94,
+88
+]
+},
+{
+"name": "Campo Alegre",
+"hex": [
+86,
+72
+]
+},
+{
+"name": "Campo Erê",
+"hex": [
+32,
+78
+]
+},
+{
+"name": "Canelinha",
+"hex": [
+93,
+91
+]
+},
+{
+"name": "Caxambu do Sul",
+"hex": [
+35,
+90
+]
+},
+{
+"name": "Cordilheira Alta",
+"hex": [
+40,
+87
+]
+},
+{
+"name": "Coronel Freitas",
+"hex": [
+39,
+85
+]
+},
+{
+"name": "Coronel Martins",
+"hex": [
+39,
+79
+]
+},
+{
+"name": "Corupá",
+"hex": [
+85,
+77
+]
+},
+{
+"name": "Cunha Porã",
+"hex": [
+32,
+85
+]
+},
+{
+"name": "Cunhataí",
+"hex": [
+33,
+87
+]
+},
+{
+"name": "Descanso",
+"hex": [
+28,
+85
+]
+},
+{
+"name": "Dona Emma",
+"hex": [
+79,
+87
+]
+},
+{
+"name": "Doutor Pedrinho",
+"hex": [
+82,
+82
+]
+},
+{
+"name": "Entre Rios",
+"hex": [
+40,
+82
+]
+},
+{
+"name": "Faxinal dos Guedes",
+"hex": [
+45,
+85
+]
+},
+{
+"name": "Flor do Sertão",
+"hex": [
+30,
+83
+]
+},
+{
+"name": "Formosa do Sul",
+"hex": [
+38,
+81
+]
+},
+{
+"name": "Fraiburgo",
+"hex": [
+64,
+87
+]
+},
+{
+"name": "Frei Rogério",
+"hex": [
+66,
+91
+]
+},
+{
+"name": "Galvão",
+"hex": [
+39,
+77
+]
+},
+{
+"name": "Garuva",
+"hex": [
+92,
+71
+]
+},
+{
+"name": "Gaspar",
+"hex": [
+90,
+86
+]
+},
+{
+"name": "Guabiruba",
+"hex": [
+90,
+89
+]
+},
+{
+"name": "Guaraciaba",
+"hex": [
+27,
+80
+]
+},
+{
+"name": "Guaramirim",
+"hex": [
+90,
+78
+]
+},
+{
+"name": "Guarujá do Sul",
+"hex": [
+28,
+77
+]
+},
+{
+"name": "Guatambú",
+"hex": [
+38,
+89
+]
+},
+{
+"name": "Herval d'Oeste",
+"hex": [
+56,
+90
+]
+},
+{
+"name": "Ibiam",
+"hex": [
+59,
+91
+]
+},
+{
+"name": "Ibicaré",
+"hex": [
+57,
+89
+]
+},
+{
+"name": "Ibirama",
+"hex": [
+83,
+87
+]
+},
+{
+"name": "Ilhota",
+"hex": [
+92,
+85
+]
+},
+{
+"name": "Indaial",
+"hex": [
+87,
+87
+]
+},
+{
+"name": "Iomerê",
+"hex": [
+58,
+87
+]
+},
+{
+"name": "Iporã do Oeste",
+"hex": [
+28,
+87
+]
+},
+{
+"name": "Ipuaçu",
+"hex": [
+42,
+82
+]
+},
+{
+"name": "Ipumirim",
+"hex": [
+46,
+88
+]
+},
+{
+"name": "Iraceminha",
+"hex": [
+30,
+85
+]
+},
+{
+"name": "Irani",
+"hex": [
+49,
+88
+]
+},
+{
+"name": "Irineópolis",
+"hex": [
+65,
+76
+]
+},
+{
+"name": "Itaiópolis",
+"hex": [
+78,
+79
+]
+},
+{
+"name": "Itapema",
+"hex": [
+95,
+89
+]
+},
+{
+"name": "Itapiranga",
+"hex": [
+25,
+89
+]
+},
+{
+"name": "Itá",
+"hex": [
+44,
+91
+]
+},
+{
+"name": "Jaborá",
+"hex": [
+51,
+90
+]
+},
+{
+"name": "Jardinópolis",
+"hex": [
+36,
+82
+]
+},
+{
+"name": "José Boiteux",
+"hex": [
+81,
+85
+]
+},
+{
+"name": "Jupiá",
+"hex": [
+39,
+77
+]
+},
+{
+"name": "Lajeado Grande",
+"hex": [
+41,
+85
+]
+},
+{
+"name": "Laurentino",
+"hex": [
+80,
+91
+]
+},
+{
+"name": "Lebon Régis",
+"hex": [
+66,
+85
+]
+},
+{
+"name": "Lindóia do Sul",
+"hex": [
+47,
+88
+]
+},
+{
+"name": "Lontras",
+"hex": [
+83,
+91
+]
+},
+{
+"name": "Luiz Alves",
+"hex": [
+91,
+82
+]
+},
+{
+"name": "Luzerna",
+"hex": [
+56,
+89
+]
+},
+{
+"name": "Macieira",
+"hex": [
+57,
+84
+]
+},
+{
+"name": "Major Vieira",
+"hex": [
+71,
+78
+]
+},
+{
+"name": "Maravilha",
+"hex": [
+32,
+83
+]
+},
+{
+"name": "Marema",
+"hex": [
+39,
+84
+]
+},
+{
+"name": "Massaranduba",
+"hex": [
+90,
+81
+]
+},
+{
+"name": "Matos Costa",
+"hex": [
+60,
+78
+]
+},
+{
+"name": "Mirim Doce",
+"hex": [
+73,
+90
+]
+},
+{
+"name": "Modelo",
+"hex": [
+34,
+83
+]
+},
+{
+"name": "Mondaí",
+"hex": [
+28,
+89
+]
+},
+{
+"name": "Monte Carlo",
+"hex": [
+63,
+90
+]
+},
+{
+"name": "Monte Castelo",
+"hex": [
+72,
+81
+]
+},
+{
+"name": "Navegantes",
+"hex": [
+93,
+84
+]
+},
+{
+"name": "Nova Erechim",
+"hex": [
+36,
+85
+]
+},
+{
+"name": "Nova Itaberaba",
+"hex": [
+37,
+86
+]
+},
+{
+"name": "Novo Horizonte",
+"hex": [
+37,
+78
+]
+},
+{
+"name": "Ouro Verde",
+"hex": [
+44,
+82
+]
+},
+{
+"name": "Paial",
+"hex": [
+42,
+91
+]
+},
+{
+"name": "Palma Sola",
+"hex": [
+30,
+76
+]
+},
+{
+"name": "Palmitos",
+"hex": [
+32,
+88
+]
+},
+{
+"name": "Papanduva",
+"hex": [
+74,
+79
+]
+},
+{
+"name": "Paraíso",
+"hex": [
+26,
+81
+]
+},
+{
+"name": "Passos Maia",
+"hex": [
+49,
+82
+]
+},
+{
+"name": "Penha",
+"hex": [
+94,
+84
+]
+},
+{
+"name": "Pinhalzinho",
+"hex": [
+35,
+84
+]
+},
+{
+"name": "Pinheiro Preto",
+"hex": [
+59,
+88
+]
+},
+{
+"name": "Planalto Alegre",
+"hex": [
+36,
+88
+]
+},
+{
+"name": "Pomerode",
+"hex": [
+87,
+82
+]
+},
+{
+"name": "Ponte Alta do Norte",
+"hex": [
+69,
+90
+]
+},
+{
+"name": "Ponte Serrada",
+"hex": [
+49,
+85
+]
+},
+{
+"name": "Porto Belo",
+"hex": [
+95,
+90
+]
+},
+{
+"name": "Presidente Castello Branco",
+"hex": [
+51,
+91
+]
+},
+{
+"name": "Presidente Getúlio",
+"hex": [
+81,
+88
+]
+},
+{
+"name": "Princesa",
+"hex": [
+26,
+77
+]
+},
+{
+"name": "Quilombo",
+"hex": [
+38,
+82
+]
+},
+{
+"name": "Rio das Antas",
+"hex": [
+61,
+86
+]
+},
+{
+"name": "Rio do Campo",
+"hex": [
+74,
+86
+]
+},
+{
+"name": "Rio do Oeste",
+"hex": [
+78,
+90
+]
+},
+{
+"name": "Rio do Sul",
+"hex": [
+81,
+90
+]
+},
+{
+"name": "Rio dos Cedros",
+"hex": [
+85,
+81
+]
+},
+{
+"name": "Riqueza",
+"hex": [
+30,
+87
+]
+},
+{
+"name": "Rodeio",
+"hex": [
+85,
+85
+]
+},
+{
+"name": "Romelândia",
+"hex": [
+30,
+81
+]
+},
+{
+"name": "Salete",
+"hex": [
+76,
+87
+]
+},
+{
+"name": "Salto Veloso",
+"hex": [
+56,
+85
+]
+},
+{
+"name": "Santa Cecília",
+"hex": [
+70,
+85
+]
+},
+{
+"name": "Santa Terezinha",
+"hex": [
+76,
+81
+]
+},
+{
+"name": "Santa Terezinha do Progresso",
+"hex": [
+32,
+80
+]
+},
+{
+"name": "Santiago do Sul",
+"hex": [
+39,
+81
+]
+},
+{
+"name": "Saudades",
+"hex": [
+34,
+85
+]
+},
+{
+"name": "Schroeder",
+"hex": [
+89,
+76
+]
+},
+{
+"name": "Seara",
+"hex": [
+43,
+90
+]
+},
+{
+"name": "Serra Alta",
+"hex": [
+34,
+82
+]
+},
+{
+"name": "Sul Brasil",
+"hex": [
+35,
+82
+]
+},
+{
+"name": "São Bernardino",
+"hex": [
+34,
+78
+]
+},
+{
+"name": "São Carlos",
+"hex": [
+34,
+88
+]
+},
+{
+"name": "São Domingos",
+"hex": [
+41,
+79
+]
+},
+{
+"name": "São José do Cedro",
+"hex": [
+27,
+78
+]
+},
+{
+"name": "São João do Itaperiú",
+"hex": [
+92,
+80
+]
+},
+{
+"name": "São João do Oeste",
+"hex": [
+26,
+89
+]
+},
+{
+"name": "São Lourenço do Oeste",
+"hex": [
+36,
+78
+]
+},
+{
+"name": "São Miguel da Boa Vista",
+"hex": [
+31,
+82
+]
+},
+{
+"name": "Taió",
+"hex": [
+75,
+89
+]
+},
+{
+"name": "Tangará",
+"hex": [
+61,
+90
+]
+},
+{
+"name": "Tigrinhos",
+"hex": [
+32,
+82
+]
+},
+{
+"name": "Tijucas",
+"hex": [
+94,
+91
+]
+},
+{
+"name": "Timbó",
+"hex": [
+86,
+84
+]
+},
+{
+"name": "Timbó Grande",
+"hex": [
+67,
+81
+]
+},
+{
+"name": "Treze Tílias",
+"hex": [
+55,
+86
+]
+},
+{
+"name": "Três Barras",
+"hex": [
+73,
+73
+]
+},
+{
+"name": "Tunápolis",
+"hex": [
+26,
+87
+]
+},
+{
+"name": "União do Oeste",
+"hex": [
+37,
+83
+]
+},
+{
+"name": "Vargem Bonita",
+"hex": [
+52,
+86
+]
+},
+{
+"name": "Vargeão",
+"hex": [
+46,
+84
+]
+},
+{
+"name": "Videira",
+"hex": [
+60,
+87
+]
+},
+{
+"name": "Vitor Meireles",
+"hex": [
+78,
+84
+]
+},
+{
+"name": "Witmarsum",
+"hex": [
+77,
+86
+]
+},
+{
+"name": "Xavantina",
+"hex": [
+44,
+87
+]
+},
+{
+"name": "Xaxim",
+"hex": [
+41,
+87
+]
+},
+{
+"name": "Água Doce",
+"hex": [
+54,
+84
+]
+},
+{
+"name": "Águas Frias",
+"hex": [
+36,
+84
+]
+},
+{
+"name": "Águas de Chapecó",
+"hex": [
+35,
+88
+]
+},
+{
+"name": "Amambai",
+"hex": [
+7,
+21
+]
+},
+{
+"name": "Anaurilândia",
+"hex": [
+37,
+2
+]
+},
+{
+"name": "Angélica",
+"hex": [
+22,
+0
+]
+},
+{
+"name": "Aral Moreira",
+"hex": [
+0,
+16
+]
+},
+{
+"name": "Batayporã",
+"hex": [
+32,
+6
+]
+},
+{
+"name": "Caarapó",
+"hex": [
+8,
+10
+]
+},
+{
+"name": "Coronel Sapucaia",
+"hex": [
+2,
+23
+]
+},
+{
+"name": "Deodápolis",
+"hex": [
+19,
+2
+]
+},
+{
+"name": "Fátima do Sul",
+"hex": [
+16,
+5
+]
+},
+{
+"name": "Glória de Dourados",
+"hex": [
+18,
+7
+]
+},
+{
+"name": "Itaporã",
+"hex": [
+8,
+0
+]
+},
+{
+"name": "Japorã",
+"hex": [
+14,
+31
+]
+},
+{
+"name": "Jateí",
+"hex": [
+21,
+12
+]
+},
+{
+"name": "Juti",
+"hex": [
+13,
+14
+]
+},
+{
+"name": "Laguna Carapã",
+"hex": [
+4,
+11
+]
+},
+{
+"name": "Novo Horizonte do Sul",
+"hex": [
+24,
+10
+]
+},
+{
+"name": "Paranhos",
+"hex": [
+2,
+30
+]
+},
+{
+"name": "Ponta Porã",
+"hex": [
+0,
+3
+]
+},
+{
+"name": "Tacuru",
+"hex": [
+7,
+28
+]
+},
+{
+"name": "Taquarussu",
+"hex": [
+29,
+11
+]
+},
+{
+"name": "Vicentina",
+"hex": [
+15,
+8
+]
+}
+]

@@ -9,6 +9,7 @@ the build step flips them.
 TILES = {
     "~": ("TERRAIN_OCEAN", "BIOME_MARINE"),
     ".": ("TERRAIN_COAST", "BIOME_MARINE"),   # shallow water; inside land it becomes a lake
+    "=": ("TERRAIN_NAVIGABLE_RIVER", None),   # navigable river (biome from neighbours)
     "^": ("TERRAIN_MOUNTAIN", None),          # biome taken from neighbours (default tundra/plains)
     "g": ("TERRAIN_FLAT", "BIOME_GRASSLAND"),
     "p": ("TERRAIN_FLAT", "BIOME_PLAINS"),
@@ -23,11 +24,13 @@ TILES = {
 }
 
 WATER = {"~", "."}
+RIVER = "="
 LAND = set(TILES) - WATER
 
 # Preview colours (RGB)
 COLORS = {
     "~": (28, 62, 112),
+    "=": (70, 150, 220),
     ".": (58, 120, 176),
     "^": (120, 110, 104),
     "g": (96, 160, 72),
@@ -41,11 +44,19 @@ for _c in "gpdjt":
     COLORS[_c.upper()] = (int(r * 0.72), int(g * 0.72), int(b * 0.72))
 
 NAMES_PT = {
-    "~": "oceano", ".": "costa/lago", "^": "montanha",
+    "~": "oceano", ".": "costa/lago", "^": "montanha", "=": "rio navegável",
     "g": "pradaria", "p": "planície", "d": "deserto", "j": "tropical", "t": "tundra",
     "G": "colinas (pradaria)", "P": "colinas (planície)", "D": "colinas (deserto)",
     "J": "colinas (tropical)", "T": "colinas (tundra)",
 }
+
+# features.txt: one char per hex, '.' = none / let the game decide
+FEATURES = {
+    "F": "FEATURE_FOREST", "R": "FEATURE_RAINFOREST", "M": "FEATURE_MANGROVE",
+    "W": "FEATURE_MARSH", "S": "FEATURE_SAVANNA_WOODLAND", "T": "FEATURE_TAIGA",
+}
+FEATURE_COLORS = {"F": (20, 70, 30), "R": (10, 60, 20), "M": (60, 90, 50), "W": (90, 140, 120),
+                  "S": (150, 140, 60), "T": (40, 70, 50)}
 
 # region.txt: H = homeland (where players start), D = Distant Lands, anything else = auto
 REGION_HOMELAND = "H"

@@ -18,6 +18,7 @@ from . import sources
 from .grid import HexGrid
 
 GRID = HexGrid(cols=112, rows=92, hex_km=7.3, lon_west=-55.55, lat_south=-27.25)
+EXAGGERATION = 1.25
 STRIP = 9            # playable hexes of neighbouring land beyond Paraná
 HOME = "BR-PR"
 RIVER_NAMES_NE = ["Paraná", "Paranapanema", "Ivaí", "Ribeira", "Tietê", "Ivinheima"]
@@ -70,17 +71,35 @@ def zones(grid, cells):
 
 
 def rasterize_line(grid, geom, step_km=1.5):
-    """Ordered list of hexes along a (multi)line, consecutive duplicates removed."""
+    """Ordered runs of adjacent hexes along a (multi)line. Leaving the map or a
+    jump of more than one hex starts a new run; one-hex gaps are bridged."""
     lines = list(geom.geoms) if hasattr(geom, "geoms") else [geom]
     out = []
     for ln in lines:
         seq = []
         n = max(2, int(ln.length * 111 / step_km))
+        lo0, la0, lo1, la1 = grid.bounds()
         for i in range(n + 1):
             p = ln.interpolate(i / n, normalized=True)
-            h = grid.to_hex(p.x, p.y)
-            if h and (not seq or seq[-1] != h):
-                seq.append(h)
+            h = grid.to_hex(p.x, p.y) if (lo0 <= p.x <= lo1 and la0 <= p.y <= la1) else None
+            if h is None:
+                if len(seq) > 1:
+                    out.append(seq)
+                seq = []
+                continue
+            if seq and seq[-1] == h:
+                continue
+            if seq:
+                d = grid.distance(seq[-1], h)
+                if d == 2:
+                    mid = next((m for m in grid.neighbors(*seq[-1]) if grid.distance(m, h) == 1), None)
+                    if mid:
+                        seq.append(mid)
+                elif d > 2:
+                    if len(seq) > 1:
+                        out.append(seq)
+                    seq = []
+            seq.append(h)
         if len(seq) > 1:
             out.append(seq)
     return out
@@ -125,37 +144,286 @@ def to_rows(grid, fn):
     return ["".join(fn(c, y) for c in range(grid.cols)) for y in reversed(range(grid.rows))]
 
 
-def build():
+def _hexes_near_line(grid, pts, km):
+    """All hexes whose centre lies within km of the polyline."""
+    from shapely.geometry import LineString, Point as P
+    if len(pts) == 1:
+        pts = [pts[0], (pts[0][0] + 1e-4, pts[0][1])]
+    line = LineString(pts)
+    deg = km / grid.km_per_deg_lon
+    w, s_, e, n = line.bounds
+    out = set()
+    for y in range(grid.rows):
+        for c in range(grid.cols):
+            lon, lat = grid.center(c, y)
+            if not (w - deg <= lon <= e + deg and s_ - deg <= lat <= n + deg):
+                continue
+            # distance in km with lon scaled
+            dx = (lon - line.interpolate(line.project(P(lon, lat))).x) * grid.km_per_deg_lon
+            dy = (lat - line.interpolate(line.project(P(lon, lat))).y) * 110.95
+            if (dx * dx + dy * dy) ** 0.5 <= km:
+                out.add((c, y))
+    return out
+
+
+def _in_poly(poly):
+    from shapely.geometry import Polygon, Point as P
+    pg = Polygon(poly)
+    return lambda lon, lat: pg.contains(P(lon, lat))
+
+
+CLIFF_STEP = 180      # elevation difference treated as a potential cliff
+RAMP_EVERY = 4        # keep one gentle step every N hexes along an escarpment
+
+
+def _add_ramps(g, rows):
+    """Along every steep step, smooth every RAMP_EVERY-th hex so cliffs always have gaps."""
+    H = g.rows
+
+    def get(c, y):
+        return rows[H - 1 - y][c]
+
+    def put(c, y, v):
+        rows[H - 1 - y][c] = v
+
+    steep = set()
+    for y in range(H):
+        for c in range(g.cols):
+            e = get(c, y)
+            if e <= 0:
+                continue
+            for n in g.neighbors(c, y):
+                if get(*n) > 0 and e - get(*n) > CLIFF_STEP:
+                    steep.add((c, y))
+    # walk connected escarpment hexes and soften every Nth
+    seen, ramps = set(), 0
+    for start in sorted(steep):
+        if start in seen:
+            continue
+        stack, order = [start], []
+        seen.add(start)
+        while stack:
+            k = stack.pop()
+            order.append(k)
+            for n in g.neighbors(*k):
+                if n in steep and n not in seen:
+                    seen.add(n)
+                    stack.append(n)
+        for i, k in enumerate(order):
+            if i % RAMP_EVERY == 0:
+                low = min(get(*n) for n in g.neighbors(*k) if get(*n) > 0)
+                put(*k, int((get(*k) + low) / 2))
+                ramps += 1
+    return ramps
+
+
+def build(dramatic=True, parana_width=2):
+    import random
+    from . import parana_features as PF
+    from . import rivers as hydro
+    from .relief import hex_stats
+
     g = GRID
+    rnd = random.Random(42)
     print(f"Grade {g.cols}x{g.rows}, {g.hex_km} km/hex, bounds={tuple(round(v, 2) for v in g.bounds())}")
     cells = classify(g)
     zones(g, cells)
+    relief = hex_stats(g)
 
-    rivers = {}
-    ne = sources.ne_rivers()
-    for name in RIVER_NAMES_NE:
-        if name in ne:
-            rivers[name] = rasterize_line(g, ne[name])
+    # ---------- water: bays, reservoirs, islands ----------
+    for name, (pts, km) in PF.BAYS.items():
+        for k in _hexes_near_line(g, pts, km):
+            if cells[k]["zone"] in ("home", "strip"):
+                cells[k]["zone"], cells[k]["lake"] = "sea", name
+    for name, (_, pts, km) in PF.RESERVOIRS.items():
+        for k in _hexes_near_line(g, pts, km):
+            if cells[k]["zone"] in ("home", "strip", "frame"):
+                cells[k]["zone"], cells[k]["lake"] = "lake", name
+    for k, v in cells.items():          # NE lakes get one ring wider
+        if v["zone"] == "lake" and v["lake"] in ("Represa Itaipu",):
+            for n in g.neighbors(*k):
+                if cells[n]["zone"] in ("home", "strip"):
+                    cells[n]["zone"], cells[n]["lake"] = "lake", "Itaipu"
+    for name, pts in PF.ISLANDS.items():
+        for k in _hexes_near_line(g, pts, 2.5):
+            if cells[k]["zone"] == "sea":
+                cells[k]["zone"] = "home" if cells[k]["lon"] > -48.4 or cells[k]["lat"] < -25.2 else "strip"
+                cells[k]["admin"] = cells[k]["admin"] or "island"
+                cells[k]["island"] = name
 
-    cities = build_cities(g)
-
-    # ---- terrain (placeholder relief until the DEM is in) ----
-    def is_water(k):
+    def water(k):
         return cells[k]["zone"] in ("sea", "lake")
 
+    # ---------- rivers ----------
+    named, R = hydro.named_rivers()
+    river_paths = []
+    nav = set()
+    for name, rv in named.items():
+        label = name.replace(" (alto)", "")
+        from shapely.geometry import LineString
+        segs = rasterize_line(g, LineString(rv["points"]))
+        for seq in segs:
+            cur = []
+            for k in seq:
+                if water(k):
+                    if len(cur) > 1:
+                        river_paths.append({"name": label, "kind": rv["kind"], "path": cur})
+                    cur = []
+                    continue
+                cur.append(k)
+            if len(cur) > 1:
+                river_paths.append({"name": label, "kind": rv["kind"], "path": cur})
+    for rp in river_paths:
+        if rp["name"] == "Paraná" and rp["path"]:
+            end = rp["path"][-1]
+            # continue straight to the nearest map edge so the river leaves the map
+            while 0 < end[0] < g.cols - 1 and 0 < end[1] < g.rows - 1:
+                cand = [n for n in g.neighbors(*end) if n not in rp["path"]]
+                nxt = min(cand, key=lambda n: min(n[0], n[1], g.cols - 1 - n[0], g.rows - 1 - n[1]))
+                if water(nxt):
+                    break
+                rp["path"].append(nxt)
+                end = nxt
+    for rp in river_paths:
+        if rp["kind"] == "navigable":
+            nav.update(rp["path"])
+    # Paraná wider: add the neighbour on the far (west) side of each river tile
+    if parana_width >= 2:
+        for rp in river_paths:
+            if rp["name"] != "Paraná":
+                continue
+            for c, y in rp["path"]:
+                w = (c - 1, y)
+                if w[0] >= 0 and not water(w) and cells[w]["zone"] != "home":
+                    cells[w]["zone"], cells[w]["lake"] = "lake", "Rio Paraná"
+    used_ids = set().union(*[v["ids"] for v in named.values()])
+    minor = []
+    from shapely.geometry import LineString
+    for pts in hydro.minor_rivers(R, used_ids, min_dis=15):
+        for seq in rasterize_line(g, LineString(pts)):
+            seq = [k for k in seq if not water(k) and k not in nav and cells[k]["zone"] in ("home", "strip")]
+            if len(seq) >= 3:
+                # keep only contiguous runs
+                run = [seq[0]]
+                for k in seq[1:]:
+                    if g.distance(run[-1], k) == 1:
+                        run.append(k)
+                    else:
+                        if len(run) >= 3:
+                            minor.append(run)
+                        run = [k]
+                if len(run) >= 3:
+                    minor.append(run)
+
+    # ---------- relief -> terrain ----------
+    land = [k for k, v in cells.items() if not water(k)]
+    rng = {k: relief[k]["max"] - relief[k]["min"] for k in land}
+    mx = {k: relief[k]["max"] for k in land}
+    sd = {k: relief[k]["std"] for k in land}
+    mean = {k: relief[k]["mean"] for k in land}
+
+    def rough(k):
+        return rng[k] + 2.0 * sd[k]
+
+    # macro relief: how much a hex stands above its lowest neighbour (escarpments)
+    def drop(k):
+        ds = [mean[k] - mean[n] for n in g.neighbors(*k) if n in mean]
+        return max(ds) if ds else 0
+
+    mountains, hills = set(), set()
+    for k in land:
+        if cells[k]["zone"] == "frame":
+            continue
+        if dramatic and drop(k) > 230 and mx[k] > 850:                  # Devoniana / Serra Geral / Esperança
+            mountains.add(k)
+            continue
+        if dramatic and drop(k) > 110:
+            hills.add(k)
+            continue
+        if mx[k] > 1100 and rng[k] > 480:                      # Serra do Mar, Pico Paraná
+            mountains.add(k)
+        elif dramatic and rng[k] > 430 and mx[k] > 900:         # steepest escarpment hexes
+            mountains.add(k)
+        elif rough(k) > 330 or (mean[k] > 1000 and rough(k) > 260):
+            hills.add(k)
+
+    # ---------- biomes ----------
+    campos = _in_poly(PF.CAMPOS_GERAIS)
+    cerrado = _in_poly(PF.CERRADO)
+    park = _in_poly(PF.IGUACU_PARK)
+
+    def biome(k):
+        v = cells[k]
+        lon, lat, m = v["lon"], v["lat"], mean[k]
+        coastal_side = lon > -49.05 and m < 750 and lat < -24.3          # litoral + Serra do Mar slope
+        if coastal_side or (lon > -49.4 and lat > -25.3 and m < 500):    # Vale do Ribeira
+            return "j"
+        if v["admin"] in ("PY-10", "PY-14", "PY-7", "PY-5", "AR-N") and m < 450:
+            return "j"
+        if v["admin"] in ("BR-SC",) and lon > -49.3 and m < 600:
+            return "j"
+        if park(lon, lat):
+            return "j"
+        if lat > -24.4 and m < 700:                                       # Norte / Noroeste
+            return "p"
+        if v["admin"] in ("BR-SP", "BR-MS", "PY-13", "PY-1", "PY-2"):
+            return "p"
+        return "g"                                                         # planaltos
+
+    feats = {}
+    for k in land:
+        v = cells[k]
+        if v["zone"] == "frame" or k in mountains:
+            continue
+        b = biome(k)
+        lon, lat = v["lon"], v["lat"]
+        near_sea = any(cells[n]["zone"] == "sea" for n in g.neighbors(*k))
+        if b == "j":
+            if near_sea and k not in hills and rnd.random() < 0.55 and lat > -26.0:
+                feats[k] = "M"
+            elif rnd.random() < (0.85 if park(lon, lat) else 0.62):
+                feats[k] = "R"
+        elif b == "g":
+            if campos(lon, lat):
+                if rnd.random() < 0.10:
+                    feats[k] = "F"
+            elif mean[k] > 700 and rnd.random() < 0.42:
+                feats[k] = "F"                                             # araucária
+            elif rnd.random() < 0.15:
+                feats[k] = "F"
+        elif b == "p":
+            if cerrado(lon, lat) and rnd.random() < 0.45:
+                feats[k] = "S"
+            elif rnd.random() < 0.16:
+                feats[k] = "F"
+        if k not in hills and k not in feats and any(n in nav for n in g.neighbors(*k)) \
+                and mean[k] < 400 and rnd.random() < 0.18:
+            feats[k] = "W"                                                 # várzeas
+
+    # ---------- rows ----------
     def tile(c, y):
         k = (c, y)
         z = cells[k]["zone"]
-        if z in ("sea", "lake"):
-            near_land = any(not is_water(n) for n in g.neighbors(c, y))
-            return "." if (near_land or z == "lake") else "~"
+        if water(k):
+            near_land = any(not water(n) for n in g.neighbors(c, y))
+            if z == "lake":
+                return "."
+            return "." if near_land or cells[k].get("lake") else "~"
+        if k in nav:
+            return "="
         if z == "frame":
             return "^"
-        return "p"
+        b = biome(k)
+        if k in mountains:
+            return "^"
+        return b.upper() if k in hills else b
 
     def region(c, y):
         z = cells[(c, y)]["zone"]
         return {"home": "H", "strip": "D"}.get(z, "-")
+
+    def feature(c, y):
+        return feats.get((c, y), ".")
 
     path = MAPS_DIR / "parana"
     settings = json.loads(json.dumps(DEFAULT_SETTINGS))
@@ -163,36 +431,103 @@ def build():
     if old.exists():
         settings.update(json.loads(old.read_text(encoding="utf-8")))
     settings.update({
-        "name": "Paraná", "description": "O estado do Paraná com relevo, rios e cidades reais.",
+        "name": "Paraná", "description": "O estado do Paraná com relevo, rios, represas e cidades reais.",
         "latitude": {"top": round(g.bounds()[3], 1), "bottom": round(g.bounds()[1], 1)},
-        "wrapX": False,
+        "wrapX": False, "naturalWonders": 8,
     })
-    settings.setdefault("players", {}).update({"default": 6, "homeland": 6, "distant": 0, "min": 4, "max": 8})
-    proj = MapProject("parana", path, settings, to_rows(g, tile), to_rows(g, region))
+    settings["options"].update({"rivers": False, "features": False, "lakes": False, "autoHills": False})
+    settings.setdefault("players", {}).update({"default": 6, "min": 4, "max": 8})
+    settings["players"].update({"homeland": 4, "distant": 2})
+
+    def txt(k):
+        return [k[0], g.rows - 1 - k[1]]
+
+    settings["wonders"] = []
+    for feat, label, lon, lat, rad in PF.WONDERS:
+        h = g.to_hex(lon, lat)
+        settings["wonders"].append({"feature": feat, "name": label, "at": txt(h), "radius": rad})
+
+    # resource hint zones
+    def zone_hexes(zname):
+        out = []
+        for k in land:
+            v = cells[k]
+            if v["zone"] == "frame" or k in mountains or k in nav:
+                continue
+            lon, lat = v["lon"], v["lat"]
+            b = biome(k)
+            ok = {
+                "campos": campos(lon, lat) or (b == "g" and mean[k] > 850 and feats.get(k) != "F"),
+                "litoral": b == "j" and any(cells[n]["zone"] == "sea" for n in g.neighbors(*k)),
+                "norte": b == "p" and lat > -23.8 and lon > -52.0,
+                "noroeste": b == "p" and lon < -52.0,
+                "sudoeste": b == "g" and lat < -25.4 and lon < -52.0,
+                "planalto": b == "g" and k in hills,
+                "serra": k in hills and lon > -49.6,
+                "araucaria": feats.get(k) == "F" and b == "g",
+                "carvao": -50.2 < lon < -49.9 and -24.0 < lat < -23.6,
+            }.get(zname, False)
+            if ok:
+                out.append(txt(k))
+        if zname in ("litoral_agua", "baias"):
+            for k, v in cells.items():
+                if v["zone"] == "sea" and any(not water(n) for n in g.neighbors(*k)):
+                    if zname == "litoral_agua" or v.get("lake", "") and "Baía" in str(v.get("lake")):
+                        out.append(txt(k))
+        return out
+
+    settings["resourceHints"] = [{"resource": r, "count": n, "hexes": zone_hexes(z)}
+                                 for r, z, n in PF.RESOURCE_HINTS]
+
+    # real elevation for the 3D map (exaggerated), 0 on water and navigable rivers
+    elev_rows = []
+    for row in range(g.rows):
+        y = g.rows - 1 - row
+        line = []
+        for c in range(g.cols):
+            k = (c, y)
+            if water(k) or k in nav:
+                line.append(0)
+            else:
+                e = max(0.0, relief[k]["mean"])
+                line.append(int(min(2000, e * EXAGGERATION)))
+        elev_rows.append(line)
+    settings.pop("elevation", None)
+    ramps = _add_ramps(g, elev_rows)
+    print(f"Rampas nas escarpas: {ramps}")
+
+    rivers_out = [{"name": r["name"], "kind": r["kind"], "path": [txt(k) for k in r["path"]]} for r in river_paths]
+    rivers_out += [{"name": "", "kind": "minor", "path": [txt(k) for k in m if k not in mountains]}
+                   for m in minor if not any(k in mountains for k in m)]
+    cities = build_cities(g)
+    cities_out = [{"name": c["name"], "hex": [c["hex"][0], g.rows - 1 - c["hex"][1]]} for c in cities]
+
+    proj = MapProject("parana", path, settings, to_rows(g, tile), to_rows(g, region),
+                      to_rows(g, feature), rivers_out, cities_out)
     proj.validate()
+    from .. import checks
+    checks.fix_pockets(proj)
+    proj.elevation = elev_rows
     proj.save()
 
     layers = path / "layers"
     layers.mkdir(exist_ok=True)
-
-    def key(c, y):
-        return f"{c},{g.rows - 1 - y}"   # terrain.txt col,row
-
     (layers / "hexes.json").write_text(json.dumps(
-        {key(*k): v for k, v in cells.items()}, ensure_ascii=False), encoding="utf-8")
-    (layers / "rivers.json").write_text(json.dumps(
-        {n: [[[c, g.rows - 1 - y] for c, y in seq] for seq in segs] for n, segs in rivers.items()},
-        ensure_ascii=False), encoding="utf-8")
-    (layers / "cities.json").write_text(json.dumps(
-        [dict(ci, hex=[ci["hex"][0], g.rows - 1 - ci["hex"][1]]) for ci in cities],
-        ensure_ascii=False, indent=0), encoding="utf-8")
+        {f"{k[0]},{g.rows - 1 - k[1]}": dict(v, **{kk: round(vv, 1) for kk, vv in relief[k].items()})
+         for k, v in cells.items()}, ensure_ascii=False), encoding="utf-8")
+    old_layers = [layers / "rivers.json", layers / "cities.json"]
+    for f in old_layers:
+        if f.exists():
+            f.unlink()
 
     counts = {}
     for v in cells.values():
         counts[v["zone"]] = counts.get(v["zone"], 0) + 1
+    home_land = [k for k in land if cells[k]["zone"] == "home"]
     print("Zonas:", counts)
-    print("Rios:", {n: sum(len(s) for s in segs) for n, segs in rivers.items()})
-    print("Cidades:", len(cities), "(primeiras:", ", ".join(c["name"] for c in cities[:8]), "...)")
+    print(f"Paraná: {len(home_land)} hexes de terra; montanhas {sum(k in mountains for k in home_land)}, "
+          f"colinas {sum(k in hills for k in home_land)}, rios navegáveis {len(nav)} hexes, rios menores {len(minor)}")
+    print("Features:", {f: list(feats.values()).count(f) for f in "FRMWS"})
     return proj
 
 

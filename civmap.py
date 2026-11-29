@@ -79,6 +79,8 @@ def cmd_check(a):
         print(f"  aviso: só ~{land_per_player:.0f} tiles de terra por jogador com {p['max']} jogadores")
     if p["distant"] > 0 and st["distant_land_tiles"] == 0:
         print("  aviso: players.distant > 0 mas não há Distant Lands (region.txt)")
+    from civmap import checks
+    checks.report(proj)
     return proj
 
 

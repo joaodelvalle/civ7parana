@@ -76,6 +76,20 @@ def render(proj, out_path, target_width=1600):
                     cx, cy = center(col, row)
                     d.polygon(hexagon(cx, cy, r * 0.35), outline=(255, 255, 255))
 
+    # features (small marks) and minor rivers from the project itself
+    if proj.features:
+        for row in range(h):
+            for col in range(w):
+                f = proj.features[row][col]
+                if f in legend.FEATURE_COLORS:
+                    cx, cy = center(col, row)
+                    rr = r * 0.32
+                    d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=legend.FEATURE_COLORS[f])
+    for rv in proj.rivers:
+        if rv["kind"] == "minor":
+            pts = [center(c, rr_) for c, rr_ in rv["path"]]
+            d.line(pts, fill=(120, 190, 240), width=max(1, int(r / 5)))
+
     # optional geodata overlays (maps/<key>/layers/*.json)
     layers = proj.path / "layers"
     if (layers / "rivers.json").exists():
@@ -99,9 +113,11 @@ def render(proj, out_path, target_width=1600):
                         continue
                     pts = hexagon(cx, cy, r + 0.5)
                     d.line([pts[edge[0]], pts[edge[1]]], fill=(255, 230, 90), width=max(2, int(r / 4)))
-    if (layers / "cities.json").exists():
+    cities = proj.cities
+    if not cities and (layers / "cities.json").exists():
         import json
         cities = json.loads((layers / "cities.json").read_text(encoding="utf-8"))
+    if cities:
         cfont = _font(max(10, int(r * 1.3)))
         for i, ci in enumerate(cities[:40]):
             cx, cy = center(*ci["hex"])
@@ -136,7 +152,7 @@ def render(proj, out_path, target_width=1600):
            fill="white", font=title)
     x = margin
     y = y0 + 34
-    for ch in "~.^gpdjtGP":
+    for ch in "~.=^gpdjtGPJ":
         d.rectangle([x, y, x + 16, y + 16], fill=legend.COLORS[ch])
         label = legend.NAMES_PT[ch]
         d.text((x + 22, y + 8), label, fill=(220, 220, 220), font=small, anchor="lm")

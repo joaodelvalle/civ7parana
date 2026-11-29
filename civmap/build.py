@@ -26,18 +26,57 @@ def build(proj):
     players = s["players"]
 
     # ---- map script ----
+    H = proj.height
+
+    def gxy(cr):
+        return [cr[0], H - 1 - cr[1]]       # terrain.txt [col,row] -> game [x,y]
+
     map_json = {
         "name": s["name"], "width": proj.width, "height": proj.height,
         "latitude": s["latitude"], "wrapX": bool(s["wrapX"]),
         "options": s["options"], "starts": s.get("starts", []),
+        "rivers": [{"name": r["name"], "kind": r["kind"], "path": [gxy(p) for p in r["path"]]}
+                   for r in proj.rivers],
+        "wonders": [dict(w, at=gxy(w["at"])) for w in s.get("wonders", [])],
+        "resourceHints": [dict(h, hexes=[gxy(x) for x in h["hexes"]]) for h in s.get("resourceHints", [])],
+        # elevation rows are stored north-first like terrain.txt; flatten to game index y*W+x
+        "elevation": [v for row in reversed(proj.elevation) for v in row] if proj.elevation else [],
     }
     js = TEMPLATE.read_text(encoding="utf-8")
     js = (js.replace("{{FILE_NAME}}", script_name)
             .replace("{{MAP_KEY}}", proj.key)
             .replace("{{MAP_JSON}}", json.dumps(map_json, ensure_ascii=False))
             .replace("{{TERRAIN_ROWS}}", _js_rows(proj.rows))
-            .replace("{{REGION_ROWS}}", _js_rows(proj.regions)))
+            .replace("{{REGION_ROWS}}", _js_rows(proj.regions))
+            .replace("{{FEATURE_ROWS}}", _js_rows(proj.features)))
     (out / "maps" / script_name).write_text(js, encoding="utf-8")
+
+    ui_items = ""
+    named = [w for w in s.get("wonders", []) if w.get("name")]
+    if named:
+        (out / "text").mkdir()
+        en = "".join(f'    <Replace Tag="LOC_{w["feature"]}_NAME">\n      <Text>{escape(w["name"])}</Text>\n    </Replace>\n' for w in named)
+        pt = "".join(f'    <Replace Tag="LOC_{w["feature"]}_NAME" Language="pt_BR">\n      <Text>{escape(w["name"])}</Text>\n    </Replace>\n' for w in named)
+        (out / "text" / "wonders_en.xml").write_text(
+            f'<?xml version="1.0" encoding="utf-8"?>\n<Database>\n  <EnglishText>\n{en}  </EnglishText>\n</Database>\n', encoding="utf-8")
+        (out / "text" / "wonders_pt_BR.xml").write_text(
+            f'<?xml version="1.0" encoding="utf-8"?>\n<Database>\n  <LocalizedText>\n{pt}  </LocalizedText>\n</Database>\n', encoding="utf-8")
+        ui_items += """
+        <UpdateText>
+          <Item>text/wonders_en.xml</Item>
+          <Item locale="pt_BR">text/wonders_pt_BR.xml</Item>
+        </UpdateText>"""
+    if proj.cities:
+        (out / "ui").mkdir()
+        names_js = (ROOT / "templates" / "city-names.js").read_text(encoding="utf-8")
+        cities = [{"name": c["name"], "x": c["hex"][0], "y": H - 1 - c["hex"][1]} for c in proj.cities]
+        names_js = (names_js.replace("{{CITIES}}", json.dumps(cities, ensure_ascii=False))
+                    .replace("{{WIDTH}}", str(proj.width)).replace("{{HEIGHT}}", str(proj.height)))
+        (out / "ui" / "city-names.js").write_text(names_js, encoding="utf-8")
+        ui_items += """
+        <UIScripts>
+          <Item>ui/city-names.js</Item>
+        </UIScripts>"""
 
     name = s["name"]
     desc = s["description"]
@@ -72,7 +111,7 @@ def build(proj):
       <Actions>
         <UpdateDatabase>
           <Item>data/maps.xml</Item>
-        </UpdateDatabase>
+        </UpdateDatabase>{ui_items}
       </Actions>
     </ActionGroup>
   </ActionGroups>
