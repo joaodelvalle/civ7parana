@@ -42,13 +42,22 @@ function rename(cityID) {
     const name = pickName(loc.x, loc.y);
     if (!name) { log("no real name near " + loc.x + "," + loc.y); return; }
     const before = Locale.compose(city.name);
+    // City names can't be assigned directly from UI scripts (the property is
+    // read-only); rename through the same city command the game's own rename
+    // box uses. Only the city's owner may send it, so AI cities keep theirs.
+    const args = { Name: Locale.toUpper(name) };
+    let ok = false;
     try {
-        city.name = name;
+        const res = Game.CityCommands.canStart(cityID, CityCommandTypes.NAME_CITY, args, false);
+        if (res && res.Success) {
+            Game.CityCommands.sendRequest(cityID, CityCommandTypes.NAME_CITY, args);
+            ok = true;
+        }
     } catch (e) {
         log("rename failed: " + e);
         return;
     }
-    log(before + " -> " + Locale.compose(Cities.get(cityID).name) + " at " + loc.x + "," + loc.y);
+    log((ok ? "renamed " : "kept (not ours) ") + before + " -> " + name + " at " + loc.x + "," + loc.y);
 }
 
 engine.whenReady.then(() => {
