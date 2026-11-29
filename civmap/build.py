@@ -52,6 +52,7 @@ def build(proj):
     (out / "maps" / script_name).write_text(js, encoding="utf-8")
 
     ui_items = ""
+    text_group = ""
     named = [dict(w, feature=f) for w in s.get("wonders", []) if w.get("name")
              for f in w.get("features", [w.get("feature")])]
     if named:
@@ -62,11 +63,19 @@ def build(proj):
             f'<?xml version="1.0" encoding="utf-8"?>\n<Database>\n  <EnglishText>\n{en}  </EnglishText>\n</Database>\n', encoding="utf-8")
         (out / "text" / "wonders_pt_BR.xml").write_text(
             f'<?xml version="1.0" encoding="utf-8"?>\n<Database>\n  <LocalizedText>\n{pt}  </LocalizedText>\n</Database>\n', encoding="utf-8")
-        ui_items += """
+        # loaded last so wonder DLCs insert their own text first and we only replace it
+        text_group = f"""
+    <ActionGroup id="{mod_id}-text" scope="game" criteria="always">
+      <Properties>
+        <LoadOrder>5000</LoadOrder>
+      </Properties>
+      <Actions>
         <UpdateText>
           <Item>text/wonders_en.xml</Item>
           <Item locale="pt_BR">text/wonders_pt_BR.xml</Item>
-        </UpdateText>"""
+        </UpdateText>
+      </Actions>
+    </ActionGroup>"""
     if proj.cities:
         (out / "ui").mkdir()
         names_js = (ROOT / "templates" / "city-names.js").read_text(encoding="utf-8")
@@ -114,7 +123,7 @@ def build(proj):
           <Item>data/maps.xml</Item>
         </UpdateDatabase>{ui_items}
       </Actions>
-    </ActionGroup>
+    </ActionGroup>{text_group}
   </ActionGroups>
 </Mod>
 """
