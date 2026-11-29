@@ -219,7 +219,9 @@ function paintRivers() {
             const [x, y] = p[i];
             const nxt = p[i + 1] || p[i];
             const prev = p[i - 1] || p[i];
-            const dir = (i + 1 < p.length) ? directionTo(x, y, nxt[0], nxt[1]) : directionTo(prev[0], prev[1], x, y);
+            // the last tile points into the water it drains into (lake, sea, main river)
+            const dir = (i + 1 < p.length) ? directionTo(x, y, nxt[0], nxt[1])
+                : (r.mouth ? directionTo(x, y, r.mouth[0], r.mouth[1]) : directionTo(prev[0], prev[1], x, y));
             const id = y * MAP.width + x;
             if (painted.has(id)) { kept++; continue; }
             painted.add(id);

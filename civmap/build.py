@@ -10,6 +10,27 @@ from .project import BUILD_DIR, ROOT
 TEMPLATE = Path(__file__).resolve().parent / "templates" / "map-script.js"
 
 
+def _mouth(proj, river):
+    """Water tile the river's last tile drains into (lake/sea first, else another
+    river), so the last river segment points into it instead of ending blind."""
+    from .checks import neighbors
+    path = [tuple(p) for p in river["path"]]
+    if len(path) < 2:
+        return None
+    own = set(path)
+    last = path[-1]
+    cands = [n for n in neighbors(*last, proj.width, proj.height)
+             if n not in own and proj.rows[n[1]][n[0]] in ".~="]
+    if not cands:
+        return None
+    prev = path[-2]
+    # prefer open water, then the tile most in line with the flow
+    def score(n):
+        straight = abs((n[0] - last[0]) - (last[0] - prev[0])) + abs((n[1] - last[1]) - (last[1] - prev[1]))
+        return (proj.rows[n[1]][n[0]] == "=", straight)
+    return list(min(cands, key=score))
+
+
 def build(proj):
     s = proj.settings
     mod_id = proj.mod_id
@@ -35,7 +56,8 @@ def build(proj):
         "name": s["name"], "width": proj.width, "height": proj.height,
         "latitude": s["latitude"], "wrapX": bool(s["wrapX"]),
         "options": s["options"], "starts": s.get("starts", []),
-        "rivers": [{"name": r["name"], "kind": r["kind"], "path": [gxy(p) for p in r["path"]]}
+        "rivers": [dict({"name": r["name"], "kind": r["kind"], "path": [gxy(p) for p in r["path"]]},
+                        **({"mouth": gxy(m)} if (m := _mouth(proj, r)) else {}))
                    for r in proj.rivers],
         "wonders": [dict(w, at=gxy(w["at"])) for w in s.get("wonders", [])],
         "resourceHints": [dict(h, hexes=[gxy(x) for x in h["hexes"]]) for h in s.get("resourceHints", [])],

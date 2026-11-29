@@ -109,6 +109,126 @@ def rasterize_line(grid, geom, step_km=1.5):
     return [_no_loops(s_) for s_ in out if len(_no_loops(s_)) > 1]
 
 
+def _set_water(proj, c, r):
+    for attr in ("rows", "features"):
+        rows = getattr(proj, attr)
+        rows[r] = rows[r][:c] + "." + rows[r][c + 1:]
+
+
+def _resplit_rivers(proj):
+    """River paths keep only their river tiles; a path cut by new open water
+    becomes several runs (each still flowing source -> mouth)."""
+    out = []
+    for rv in proj.rivers:
+        run = []
+        for t in rv["path"]:
+            if proj.rows[t[1]][t[0]] == "=" or rv["kind"] == "minor":
+                run.append(t)
+            else:
+                if len(run) > 1:
+                    out.append(dict(rv, path=run))
+                run = []
+        if len(run) > 1:
+            out.append(dict(rv, path=run))
+    proj.rivers = out
+
+
+def solid_parana(proj, log=print):
+    """Where the Paraná is drawn two hexes wide (river hex + open-water hex beside
+    it) the game rendered a lake, a strip of land with a thin channel and another
+    lake. Make those stretches one band of open water instead."""
+    from ..checks import neighbors
+    w, h = proj.width, proj.height
+    n = 0
+    for rv in proj.rivers:
+        if rv["kind"] != "navigable" or rv["name"] != "Paraná":
+            continue
+        for c, r in map(tuple, rv["path"]):
+            if proj.rows[r][c] == "=" and any(proj.rows[y][x] in ".~" for x, y in neighbors(c, r, w, h)):
+                _set_water(proj, c, r)
+                n += 1
+    _resplit_rivers(proj)
+    log(f"  Paraná: {n} hexes de rio viraram água aberta (faixa larga contínua)")
+
+
+def widen_junctions(proj, log=print):
+    """Where a navigable river enters or leaves a lake, open one more water hex
+    beside the junction so the river meets the lake along two hex edges, not one."""
+    from ..checks import neighbors
+    w, h = proj.width, proj.height
+    river_tiles = {tuple(t) for rv in proj.rivers for t in rv["path"]}
+    n = 0
+    for rv in proj.rivers:
+        if rv["kind"] != "navigable" or len(rv["path"]) < 2:
+            continue
+        for end in (tuple(rv["path"][0]), tuple(rv["path"][-1])):
+            water = [t for t in neighbors(*end, w, h) if proj.rows[t[1]][t[0]] in ".~"]
+            if not water:
+                continue
+            common = [t for t in neighbors(*end, w, h)
+                      if proj.rows[t[1]][t[0]] not in ".~=^" and t not in river_tiles
+                      and any(t2 in water for t2 in neighbors(*t, w, h))]
+            if common:
+                c, r = common[0]
+                _set_water(proj, c, r)
+                n += 1
+    log(f"  junções rio↔lago alargadas: {n}")
+
+
+def open_river_mouths(proj, max_len=8, log=print):
+    """A river basin whose water never reaches the sea (e.g. the Ribeira ending in
+    a lagoon one hex short of the coast) gets a short coastal channel ('.')
+    from its nearest water tile to the sea."""
+    from collections import deque
+    from ..checks import neighbors
+    from ..elevation import _water_kind
+    w, h = proj.width, proj.height
+    kind = _water_kind(proj)
+    nav = {tuple(t) for rv in proj.rivers if rv["kind"] == "navigable" for t in rv["path"]}
+    seen = set()
+    for t0 in sorted(nav):
+        if t0 in seen or t0 not in kind:
+            continue
+        comp, q = {t0}, deque([t0])
+        while q:
+            c = q.popleft()
+            for n in neighbors(*c, w, h):
+                if n in kind and n not in comp:
+                    comp.add(n)
+                    q.append(n)
+        seen |= comp
+        if any(kind[t] == "sea" for t in comp):
+            continue
+        prev = {t: None for t in comp}
+        q = deque(comp)
+        hit = None
+        while q and hit is None:
+            c = q.popleft()
+            for n in neighbors(*c, w, h):
+                if n in prev:
+                    continue
+                prev[n] = c
+                if kind.get(n) == "sea":
+                    hit = n
+                    break
+                if n not in kind:
+                    q.append(n)
+        if hit is None:
+            continue
+        chan, c = [], prev[hit]
+        while c is not None and c not in comp:
+            chan.append(c)
+            c = prev[c]
+        if len(chan) > max_len:
+            continue
+        for c, r in chan:
+            row = proj.rows[r]
+            proj.rows[r] = row[:c] + "." + row[c + 1:]
+        names = sorted({rv["name"] for rv in proj.rivers if rv["kind"] == "navigable"
+                        and any(tuple(t) in comp for t in rv["path"])})
+        log(f"  foz aberta para o mar: {', '.join(names)} ({len(chan)} hex de canal)")
+
+
 def _no_loops(seq):
     """Drop back-and-forth wiggles: when a hex repeats, cut the loop out."""
     out, pos = [], {}
@@ -566,7 +686,10 @@ def build(dramatic=True, parana_width=2):
                       to_rows(g, feature), rivers_out, cities_out)
     proj.validate()
     from .. import checks
+    solid_parana(proj)
+    widen_junctions(proj)
     checks.fix_pockets(proj)
+    open_river_mouths(proj)
     from .. import elevation as elev
     # passes first (they only turn mountains into hills), then the flowing elevation
     proj.elevation = [[0] * g.cols for _ in range(g.rows)]
