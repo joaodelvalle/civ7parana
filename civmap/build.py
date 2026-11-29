@@ -1,0 +1,138 @@
+"""Turn a map project into a Civ VII mod folder under build/<mod-id>/."""
+import json
+import shutil
+import zipfile
+from pathlib import Path
+from xml.sax.saxutils import escape, quoteattr
+
+from .project import BUILD_DIR, ROOT
+
+TEMPLATE = ROOT / "templates" / "map-script.js"
+
+
+def build(proj):
+    s = proj.settings
+    mod_id = proj.mod_id
+    out = BUILD_DIR / mod_id
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "config").mkdir(parents=True)
+    (out / "data").mkdir()
+    (out / "maps").mkdir()
+
+    script_name = f"{proj.key}-map.js"
+    script_ref = f"{{{mod_id}}}maps/{script_name}"
+    size_type = f"MAPSIZE_{proj.key.upper().replace('-', '_')}_{proj.width}X{proj.height}"
+    players = s["players"]
+
+    # ---- map script ----
+    map_json = {
+        "name": s["name"], "width": proj.width, "height": proj.height,
+        "latitude": s["latitude"], "wrapX": bool(s["wrapX"]),
+        "options": s["options"], "starts": s.get("starts", []),
+    }
+    js = TEMPLATE.read_text(encoding="utf-8")
+    js = (js.replace("{{FILE_NAME}}", script_name)
+            .replace("{{MAP_KEY}}", proj.key)
+            .replace("{{MAP_JSON}}", json.dumps(map_json, ensure_ascii=False))
+            .replace("{{TERRAIN_ROWS}}", _js_rows(proj.rows))
+            .replace("{{REGION_ROWS}}", _js_rows(proj.regions)))
+    (out / "maps" / script_name).write_text(js, encoding="utf-8")
+
+    name = s["name"]
+    desc = s["description"]
+
+    # ---- .modinfo ----
+    modinfo = f"""<?xml version="1.0" encoding="utf-8"?>
+<Mod id="{mod_id}" version="1" xmlns="ModInfo">
+  <Properties>
+    <Name>{escape(name)}</Name>
+    <Description>{escape(desc)}</Description>
+    <Authors>{escape(s['author'])}</Authors>
+    <Package>Mod</Package>
+    <AffectsSavedGames>1</AffectsSavedGames>
+  </Properties>
+  <Dependencies>
+    <Mod id="base-standard" title="LOC_MODULE_BASE_STANDARD_NAME"/>
+  </Dependencies>
+  <ActionCriteria>
+    <Criteria id="always">
+      <AlwaysMet></AlwaysMet>
+    </Criteria>
+  </ActionCriteria>
+  <ActionGroups>
+    <ActionGroup id="{mod_id}-shell" scope="shell" criteria="always">
+      <Actions>
+        <UpdateDatabase>
+          <Item>config/config.xml</Item>
+        </UpdateDatabase>
+      </Actions>
+    </ActionGroup>
+    <ActionGroup id="{mod_id}-game" scope="game" criteria="always">
+      <Actions>
+        <UpdateDatabase>
+          <Item>data/maps.xml</Item>
+        </UpdateDatabase>
+      </Actions>
+    </ActionGroup>
+  </ActionGroups>
+</Mod>
+"""
+    (out / f"{mod_id}.modinfo").write_text(modinfo, encoding="utf-8")
+
+    # ---- shell config (setup screen) ----
+    size_label = f"{proj.width} x {proj.height}"
+    config = f"""<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <Maps>
+    <Row File="{script_ref}" Name={quoteattr(name)} Description={quoteattr(desc)} SortIndex="90"/>
+  </Maps>
+  <UnsupportedValuesByAge>
+    <Row AgeType="AGE_EXPLORATION" Domain="StandardMaps" Value="{script_ref}"/>
+    <Row AgeType="AGE_MODERN" Domain="StandardMaps" Value="{script_ref}"/>
+  </UnsupportedValuesByAge>
+  <MapSizes>
+    <Row Domain="StandardMapSizes" MapSizeType="{size_type}" Name="{size_label}" Description="{size_label}" MinPlayers="{players['min']}" MaxPlayers="{players['max']}" MaxHumans="{players['max']}" DefaultPlayers="{players['default']}" SortIndex="90"/>
+    <Row Domain="DistantLandsMapSizes" MapSizeType="{size_type}" Name="{size_label}" Description="{size_label}" MinPlayers="{players['min']}" MaxPlayers="{players['max']}" MaxHumans="{players['max']}" DefaultPlayers="{players['default']}" SortIndex="90"/>
+  </MapSizes>
+  <SupportedValuesByMap>
+    <Row Map="{script_ref}" Domain="StandardMapSizes" Value="{size_type}"/>
+    <Row Map="{script_ref}" Domain="DistantLandsMapSizes" Value="{size_type}"/>
+  </SupportedValuesByMap>
+  <ParameterDependencies>
+    <Row ParameterID="MapSeaLevel" ConfigurationGroup="Map" ConfigurationKey="MapScript" Operator="NotEquals" ConfigurationValue="{script_ref}"/>
+  </ParameterDependencies>
+</Database>
+"""
+    (out / "config" / "config.xml").write_text(config, encoding="utf-8")
+
+    # ---- gameplay data (map size row) ----
+    rows = max(2, round(proj.height / 16))
+    cols = max(2, round(proj.width / 24))
+    maps_xml = f"""<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <Types>
+    <Replace Type="{size_type}" Kind="KIND_MAPSIZE"/>
+  </Types>
+  <Maps>
+    <Row MapSizeType="{size_type}" Name="{size_label}" Description="{size_label}" DefaultPlayers="{players['default']}" PlayersLandmass1="{players['homeland']}" PlayersLandmass2="{players['distant']}" GridWidth="{proj.width}" GridHeight="{proj.height}" NumNaturalWonders="{s['naturalWonders']}" OceanWidth="4" LakeSizeCutoff="10" LakeGenerationFrequency="25" Continents="2" StartSectorRows="{rows}" StartSectorCols="{cols}"/>
+  </Maps>
+</Database>
+"""
+    (out / "data" / "maps.xml").write_text(maps_xml, encoding="utf-8")
+    return out
+
+
+def pack(mod_dir):
+    zip_path = mod_dir.parent / f"{mod_dir.name}.zip"
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(mod_dir.rglob("*")):
+            if f.is_file():
+                z.write(f, Path(mod_dir.name) / f.relative_to(mod_dir))
+    return zip_path
+
+
+def _js_rows(rows):
+    if not rows:
+        return "[]"
+    return "[\n" + ",\n".join("    " + json.dumps(r) for r in rows) + "\n]"

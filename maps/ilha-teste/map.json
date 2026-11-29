@@ -1,0 +1,29 @@
+{
+  "name": "Ilha Teste",
+  "description": "Mapa customizado feito com civ7-map-builder.",
+  "author": "joao",
+  "players": {
+    "default": 4,
+    "homeland": 3,
+    "distant": 1,
+    "min": 2,
+    "max": 8
+  },
+  "latitude": {
+    "top": 60,
+    "bottom": -60
+  },
+  "wrapX": false,
+  "naturalWonders": 4,
+  "options": {
+    "autoHills": false,
+    "lakes": false,
+    "rivers": true,
+    "features": true,
+    "resources": true,
+    "snow": true,
+    "discoveries": true
+  },
+  "starts": [],
+  "seed": 7
+}
