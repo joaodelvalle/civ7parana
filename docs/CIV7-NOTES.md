@@ -30,3 +30,10 @@ Versão do jogo nos testes: 1.5.x, com DLCs (inclusive as maravilhas de montanha
 - Regiões: terra natal = `LANDMASS_REGION_WEST`, Distant Lands = `LANDMASS_REGION_EAST` (`TerrainBuilder.setLandmassRegionId`). Os recursos dependem disso desde a 1.3.
 - Revelar o mapa: `WorldBuilder.MapPlots.setAllRevealed(playerId, true)` num UI script (veja `mods/revelar-mapa`).
 - Logs: `%LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VII\Logs` (`Scripting.log`, `Modding.log`, `Database.log`).
+
+
+## Tela de escolha de mapa
+- Categoria: coluna `MapCategoryType` em `Maps` (MAP_CATEGORY_STANDARD / REGIONAL / LEGACY / UNCATEGORIZED).
+- Ícone: `core/ui-next/screens/create-game/create-game-setup-model.js` usa uma lista fixa nome → `blp:MapTypes_*.png`; mapa de mod fica com `blp:.png`. Contornado com `ui/map-icon.js` (UIScripts no escopo shell) + `ImportFiles` do PNG, servido em `fs://game/<mod-id>/icons/...`.
+- A ponte de arquivos re-encoda PNGs (md5 muda, pixels iguais): conferir PNG por pixels, não por md5.
+- A pasta do jogo e a de AppData aparecem montadas como `common--…` e `Firaxis Games--…` no shell do PC.

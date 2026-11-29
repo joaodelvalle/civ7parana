@@ -1,6 +1,12 @@
 # Changelog
 
 
+
+## 1.0 — 2026-11-29 (build e70fa08) — primeira versão jogável
+- v8: Paraná como faixa larga de água contínua; último hex de cada rio aponta para a água onde deságua; junções rio↔represa alargadas; foz do Ribeira aberta para o mar.
+- v9: ligações curtas entre represas viram água (Paranapanema e Iguaçu como cadeias contínuas).
+- Ícone do mapa na tela de escolha (estilo dos mapas oficiais) e categoria Regional.
+- Log do jogo: 0 penhascos entre águas, todos os rios navegáveis contínuos.
 ## v7 — 2026-11-29 (build a299366)
 - Elevação reescrita do zero: cada hex de água fica 3 m acima do vizinho rumo à saída (mar, costura do wrap, borda do mapa). Lagos e represas são planos. Afluentes desembocam um degrau acima do rio principal. Verificado: nenhuma água presa, maior degrau entre águas 6 m, todos os rios navegáveis descem até a foz.
 - Terra: altitude real, mas no máximo 90 m por hex acima da água e no mínimo 15 m acima dela nas margens.
