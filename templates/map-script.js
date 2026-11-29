@@ -267,6 +267,22 @@ function checkNavigation() {
             if (c < 0) lost++; else set.add(c);
         }
     }
+    // which river type does the game report on our navigable-river tiles?
+    const types = {};
+    let dry = [];
+    if (typeof GameplayMap.getRiverType === "function") {
+        for (const r of MAP.rivers) {
+            if (r.kind !== "navigable") continue;
+            for (const [x, y] of r.path) {
+                let t = "?";
+                try { t = String(GameplayMap.getRiverType(x, y)); } catch (e) { t = "err"; }
+                types[t] = (types[t] || 0) + 1;
+                if (t !== String(RiverTypes.RIVER_NAVIGABLE) && dry.length < 8) dry.push(r.name + "@" + x + "," + y);
+            }
+        }
+        log("river types on navigable paths: " + JSON.stringify(types) + " (navigable=" + RiverTypes.RIVER_NAVIGABLE +
+            ")" + (dry.length ? " not navigable e.g. " + dry.join(" ") : ""));
+    }
     const broken = Object.keys(byName).filter((k) => byName[k].size > 1);
     log("navigation check: " + Object.keys(byName).length + " navigable rivers, " + cliffs + " cliff edges between water tiles, " +
         lost + " river tiles no longer navigable" + (cliffAt.length ? " [water cliffs at " + cliffAt.join(" ") + "]" : "") + (broken.length ? "; BROKEN: " + broken.map((k) => k + "(" + byName[k].size + " parts)").join(", ") : "; all continuous"));
