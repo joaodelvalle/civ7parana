@@ -18,6 +18,17 @@ def _font(size):
     return ImageFont.load_default()
 
 
+def _edges(y_game):
+    """Neighbour offset (dcol, drow in text rows) -> hexagon vertex pair of the shared edge.
+    Vertices i are at angle 60*i-30 degrees (screen coords, y down)."""
+    odd = y_game % 2 == 1
+    if odd:
+        ne, nw, se, sw = (1, -1), (0, -1), (1, 1), (0, 1)
+    else:
+        ne, nw, se, sw = (0, -1), (-1, -1), (0, 1), (-1, 1)
+    return {(1, 0): (0, 1), se: (1, 2), sw: (2, 3), (-1, 0): (3, 4), nw: (4, 5), ne: (5, 0)}
+
+
 def render(proj, out_path, target_width=1600):
     w, h = proj.width, proj.height
     # hex "radius" so the map is about target_width wide
@@ -64,6 +75,41 @@ def render(proj, out_path, target_width=1600):
                 if proj.rows[row][col] in legend.LAND and proj.region_at(col, row) == legend.REGION_DISTANT:
                     cx, cy = center(col, row)
                     d.polygon(hexagon(cx, cy, r * 0.35), outline=(255, 255, 255))
+
+    # optional geodata overlays (maps/<key>/layers/*.json)
+    layers = proj.path / "layers"
+    if (layers / "rivers.json").exists():
+        import json
+        rivers = json.loads((layers / "rivers.json").read_text(encoding="utf-8"))
+        for name, segs in rivers.items():
+            for seg in segs:
+                pts = [center(c, row) for c, row in seg]
+                if len(pts) > 1:
+                    d.line(pts, fill=(90, 200, 255), width=max(2, int(r / 2.5)))
+    if proj.regions:
+        # outline the homeland
+        for row in range(h):
+            for col in range(w):
+                if proj.regions[row][col] != "H":
+                    continue
+                cx, cy = center(col, row)
+                for (dc, dr), edge in _edges(h - 1 - row).items():
+                    nc, nr = col + dc, row + dr
+                    if 0 <= nr < h and 0 <= nc < w and proj.regions[nr][nc] == "H":
+                        continue
+                    pts = hexagon(cx, cy, r + 0.5)
+                    d.line([pts[edge[0]], pts[edge[1]]], fill=(255, 230, 90), width=max(2, int(r / 4)))
+    if (layers / "cities.json").exists():
+        import json
+        cities = json.loads((layers / "cities.json").read_text(encoding="utf-8"))
+        cfont = _font(max(10, int(r * 1.3)))
+        for i, ci in enumerate(cities[:40]):
+            cx, cy = center(*ci["hex"])
+            rr = r * (0.55 if i >= 10 else 0.75)
+            d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=(250, 250, 250), outline=(0, 0, 0))
+            if i < 25:
+                d.text((cx + rr + 2, cy), ci["name"], fill=(255, 255, 255), font=cfont, anchor="lm",
+                       stroke_width=2, stroke_fill=(0, 0, 0))
 
     # starts
     font = _font(max(10, int(r * 1.1)))

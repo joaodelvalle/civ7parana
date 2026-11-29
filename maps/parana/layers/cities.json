@@ -1,0 +1,8152 @@
+[
+{
+"name": "Curitiba",
+"hex": [
+86,
+61
+],
+"lon": -49.2849,
+"lat": -25.4932,
+"where": "PR"
+},
+{
+"name": "Londrina",
+"hex": [
+61,
+25
+],
+"lon": -51.1179,
+"lat": -23.4734,
+"where": "PR"
+},
+{
+"name": "Maringá",
+"hex": [
+49,
+24
+],
+"lon": -51.9628,
+"lat": -23.403,
+"where": "PR"
+},
+{
+"name": "Ponta Grossa",
+"hex": [
+76,
+55
+],
+"lon": -49.9884,
+"lat": -25.1472,
+"where": "PR"
+},
+{
+"name": "Cascavel",
+"hex": [
+31,
+53
+],
+"lon": -53.302,
+"lat": -25.0554,
+"where": "PR"
+},
+{
+"name": "São José dos Pinhais",
+"hex": [
+88,
+64
+],
+"lon": -49.1084,
+"lat": -25.6498,
+"where": "PR"
+},
+{
+"name": "Foz do Iguaçu",
+"hex": [
+13,
+60
+],
+"lon": -54.5518,
+"lat": -25.4544,
+"where": "PR"
+},
+{
+"name": "Colombo",
+"hex": [
+87,
+58
+],
+"lon": -49.1913,
+"lat": -25.311,
+"where": "PR"
+},
+{
+"name": "Guarapuava",
+"hex": [
+56,
+59
+],
+"lon": -51.4521,
+"lat": -25.3868,
+"where": "PR"
+},
+{
+"name": "Araucária",
+"hex": [
+84,
+63
+],
+"lon": -49.4503,
+"lat": -25.6274,
+"where": "PR"
+},
+{
+"name": "Toledo",
+"hex": [
+24,
+47
+],
+"lon": -53.8088,
+"lat": -24.6971,
+"where": "PR"
+},
+{
+"name": "Fazenda Rio Grande",
+"hex": [
+85,
+64
+],
+"lon": -49.3011,
+"lat": -25.6807,
+"where": "PR"
+},
+{
+"name": "Paranaguá",
+"hex": [
+95,
+62
+],
+"lon": -48.5774,
+"lat": -25.5476,
+"where": "PR"
+},
+{
+"name": "Campo Largo",
+"hex": [
+80,
+57
+],
+"lon": -49.6884,
+"lat": -25.2666,
+"where": "PR"
+},
+{
+"name": "Apucarana",
+"hex": [
+57,
+27
+],
+"lon": -51.3939,
+"lat": -23.578,
+"where": "PR"
+},
+{
+"name": "Pinhais",
+"hex": [
+88,
+59
+],
+"lon": -49.1547,
+"lat": -25.4247,
+"where": "PR"
+},
+{
+"name": "Arapongas",
+"hex": [
+56,
+25
+],
+"lon": -51.4374,
+"lat": -23.4466,
+"where": "PR"
+},
+{
+"name": "Almirante Tamandaré",
+"hex": [
+85,
+57
+],
+"lon": -49.3275,
+"lat": -25.3021,
+"where": "PR"
+},
+{
+"name": "Piraquara",
+"hex": [
+89,
+60
+],
+"lon": -49.0566,
+"lat": -25.4666,
+"where": "PR"
+},
+{
+"name": "Umuarama",
+"hex": [
+30,
+29
+],
+"lon": -53.3326,
+"lat": -23.7066,
+"where": "PR"
+},
+{
+"name": "Cambé",
+"hex": [
+59,
+21
+],
+"lon": -51.2491,
+"lat": -23.2056,
+"where": "PR"
+},
+{
+"name": "Campo Mourão",
+"hex": [
+43,
+36
+],
+"lon": -52.3677,
+"lat": -24.1167,
+"where": "PR"
+},
+{
+"name": "Francisco Beltrão",
+"hex": [
+33,
+71
+],
+"lon": -53.1032,
+"lat": -26.0681,
+"where": "PR"
+},
+{
+"name": "Sarandi",
+"hex": [
+50,
+25
+],
+"lon": -51.8796,
+"lat": -23.4757,
+"where": "PR"
+},
+{
+"name": "Paranavaí",
+"hex": [
+42,
+15
+],
+"lon": -52.5084,
+"lat": -22.8791,
+"where": "PR"
+},
+{
+"name": "Pato Branco",
+"hex": [
+39,
+72
+],
+"lon": -52.6572,
+"lat": -26.1518,
+"where": "PR"
+},
+{
+"name": "Cianorte",
+"hex": [
+39,
+30
+],
+"lon": -52.6397,
+"lat": -23.7382,
+"where": "PR"
+},
+{
+"name": "Telêmaco Borba",
+"hex": [
+69,
+39
+],
+"lon": -50.5236,
+"lat": -24.2537,
+"where": "PR"
+},
+{
+"name": "Castro",
+"hex": [
+78,
+49
+],
+"lon": -49.8555,
+"lat": -24.8036,
+"where": "PR"
+},
+{
+"name": "Rolândia",
+"hex": [
+56,
+22
+],
+"lon": -51.4268,
+"lat": -23.2826,
+"where": "PR"
+},
+{
+"name": "Irati",
+"hex": [
+65,
+61
+],
+"lon": -50.8326,
+"lat": -25.4894,
+"where": "PR"
+},
+{
+"name": "União da Vitória",
+"hex": [
+60,
+72
+],
+"lon": -51.1135,
+"lat": -26.1237,
+"where": "PR"
+},
+{
+"name": "Marechal Cândido Rondon",
+"hex": [
+19,
+45
+],
+"lon": -54.1205,
+"lat": -24.5879,
+"where": "PR"
+},
+{
+"name": "Ibiporã",
+"hex": [
+62,
+21
+],
+"lon": -51.0488,
+"lat": -23.228,
+"where": "PR"
+},
+{
+"name": "Prudentópolis",
+"hex": [
+61,
+54
+],
+"lon": -51.0929,
+"lat": -25.1324,
+"where": "PR"
+},
+{
+"name": "Palmas",
+"hex": [
+51,
+77
+],
+"lon": -51.8573,
+"lat": -26.4209,
+"where": "PR"
+},
+{
+"name": "Cornélio Procópio",
+"hex": [
+67,
+20
+],
+"lon": -50.6521,
+"lat": -23.1957,
+"where": "PR"
+},
+{
+"name": "Medianeira",
+"hex": [
+20,
+57
+],
+"lon": -54.0943,
+"lat": -25.2644,
+"where": "PR"
+},
+{
+"name": "Lapa",
+"hex": [
+77,
+66
+],
+"lon": -49.8814,
+"lat": -25.8005,
+"where": "PR"
+},
+{
+"name": "São Mateus do Sul",
+"hex": [
+70,
+68
+],
+"lon": -50.4405,
+"lat": -25.9326,
+"where": "PR"
+},
+{
+"name": "Santo Antônio da Platina",
+"hex": [
+75,
+22
+],
+"lon": -50.0761,
+"lat": -23.2881,
+"where": "PR"
+},
+{
+"name": "Dois Vizinhos",
+"hex": [
+34,
+65
+],
+"lon": -53.0675,
+"lat": -25.7413,
+"where": "PR"
+},
+{
+"name": "Jacarezinho",
+"hex": [
+76,
+20
+],
+"lon": -49.9744,
+"lat": -23.1469,
+"where": "PR"
+},
+{
+"name": "Matinhos",
+"hex": [
+96,
+66
+],
+"lon": -48.5542,
+"lat": -25.7768,
+"where": "PR"
+},
+{
+"name": "Guaratuba",
+"hex": [
+93,
+66
+],
+"lon": -48.7201,
+"lat": -25.7927,
+"where": "PR"
+},
+{
+"name": "Jaguariaíva",
+"hex": [
+79,
+41
+],
+"lon": -49.7833,
+"lat": -24.3427,
+"where": "PR"
+},
+{
+"name": "Quedas do Iguaçu",
+"hex": [
+35,
+60
+],
+"lon": -52.9583,
+"lat": -25.4464,
+"where": "PR"
+},
+{
+"name": "Mandaguari",
+"hex": [
+53,
+25
+],
+"lon": -51.6869,
+"lat": -23.4873,
+"where": "PR"
+},
+{
+"name": "Assis Chateaubriand",
+"hex": [
+26,
+42
+],
+"lon": -53.5779,
+"lat": -24.4458,
+"where": "PR"
+},
+{
+"name": "Palmeira",
+"hex": [
+74,
+60
+],
+"lon": -50.1279,
+"lat": -25.4532,
+"where": "PR"
+},
+{
+"name": "Ivaiporã",
+"hex": [
+54,
+39
+],
+"lon": -51.6254,
+"lat": -24.2814,
+"where": "PR"
+},
+{
+"name": "Laranjeiras do Sul",
+"hex": [
+44,
+57
+],
+"lon": -52.338,
+"lat": -25.3095,
+"where": "PR"
+},
+{
+"name": "Imbituva",
+"hex": [
+67,
+56
+],
+"lon": -50.6529,
+"lat": -25.2258,
+"where": "PR"
+},
+{
+"name": "Guaíra",
+"hex": [
+17,
+38
+],
+"lon": -54.2456,
+"lat": -24.1924,
+"where": "PR"
+},
+{
+"name": "Pitanga",
+"hex": [
+51,
+46
+],
+"lon": -51.8002,
+"lat": -24.6773,
+"where": "PR"
+},
+{
+"name": "Rio Negro",
+"hex": [
+81,
+71
+],
+"lon": -49.6655,
+"lat": -26.0902,
+"where": "PR"
+},
+{
+"name": "Bandeirantes",
+"hex": [
+71,
+20
+],
+"lon": -50.3411,
+"lat": -23.1556,
+"where": "PR"
+},
+{
+"name": "Pontal do Paraná",
+"hex": [
+97,
+63
+],
+"lon": -48.4649,
+"lat": -25.6472,
+"where": "PR"
+},
+{
+"name": "Ibaiti",
+"hex": [
+72,
+31
+],
+"lon": -50.2893,
+"lat": -23.7891,
+"where": "PR"
+},
+{
+"name": "Goioerê",
+"hex": [
+34,
+37
+],
+"lon": -53.0695,
+"lat": -24.1714,
+"where": "PR"
+},
+{
+"name": "Arapoti",
+"hex": [
+77,
+36
+],
+"lon": -49.9346,
+"lat": -24.0719,
+"where": "PR"
+},
+{
+"name": "Nova Esperança",
+"hex": [
+46,
+20
+],
+"lon": -52.1749,
+"lat": -23.1566,
+"where": "PR"
+},
+{
+"name": "Reserva",
+"hex": [
+63,
+45
+],
+"lon": -50.9365,
+"lat": -24.5935,
+"where": "PR"
+},
+{
+"name": "Santa Helena",
+"hex": [
+16,
+50
+],
+"lon": -54.3117,
+"lat": -24.8625,
+"where": "PR"
+},
+{
+"name": "Loanda",
+"hex": [
+33,
+16
+],
+"lon": -53.0764,
+"lat": -22.9714,
+"where": "PR"
+},
+{
+"name": "Coronel Vivida",
+"hex": [
+41,
+69
+],
+"lon": -52.5602,
+"lat": -25.9935,
+"where": "PR"
+},
+{
+"name": "Jandaia do Sul",
+"hex": [
+52,
+28
+],
+"lon": -51.6912,
+"lat": -23.6265,
+"where": "PR"
+},
+{
+"name": "Siqueira Campos",
+"hex": [
+78,
+28
+],
+"lon": -49.8075,
+"lat": -23.6554,
+"where": "PR"
+},
+{
+"name": "Wenceslau Braz",
+"hex": [
+78,
+32
+],
+"lon": -49.8007,
+"lat": -23.8701,
+"where": "PR"
+},
+{
+"name": "Tibagi",
+"hex": [
+69,
+46
+],
+"lon": -50.4706,
+"lat": -24.6872,
+"where": "PR"
+},
+{
+"name": "Antonina",
+"hex": [
+94,
+57
+],
+"lon": -48.7045,
+"lat": -25.2952,
+"where": "PR"
+},
+{
+"name": "Capanema",
+"hex": [
+25,
+63
+],
+"lon": -53.7045,
+"lat": -25.606,
+"where": "PR"
+},
+{
+"name": "Realeza",
+"hex": [
+27,
+64
+],
+"lon": -53.5502,
+"lat": -25.669,
+"where": "PR"
+},
+{
+"name": "Terra Rica",
+"hex": [
+38,
+12
+],
+"lon": -52.6942,
+"lat": -22.7202,
+"where": "PR"
+},
+{
+"name": "Sertanópolis",
+"hex": [
+61,
+18
+],
+"lon": -51.0752,
+"lat": -23.0673,
+"where": "PR"
+},
+{
+"name": "Morretes",
+"hex": [
+92,
+61
+],
+"lon": -48.8293,
+"lat": -25.5081,
+"where": "PR"
+},
+{
+"name": "General Carneiro",
+"hex": [
+56,
+78
+],
+"lon": -51.3892,
+"lat": -26.4784,
+"where": "PR"
+},
+{
+"name": "Mallet",
+"hex": [
+64,
+68
+],
+"lon": -50.8408,
+"lat": -25.8963,
+"where": "PR"
+},
+{
+"name": "Rebouças",
+"hex": [
+68,
+64
+],
+"lon": -50.5789,
+"lat": -25.6685,
+"where": "PR"
+},
+{
+"name": "Porecatu",
+"hex": [
+56,
+12
+],
+"lon": -51.4155,
+"lat": -22.7448,
+"where": "PR"
+},
+{
+"name": "Paranacity",
+"hex": [
+46,
+14
+],
+"lon": -52.1569,
+"lat": -22.8317,
+"where": "PR"
+},
+{
+"name": "Guaraqueçaba",
+"hex": [
+98,
+56
+],
+"lon": -48.3862,
+"lat": -25.2357,
+"where": "PR"
+},
+{
+"name": "Ourinhos",
+"hex": [
+78,
+16
+],
+"lon": -49.8572,
+"lat": -22.9552,
+"where": "35"
+},
+{
+"name": "Assis",
+"hex": [
+70,
+10
+],
+"lon": -50.3996,
+"lat": -22.5758,
+"where": "35"
+},
+{
+"name": "Itapeva",
+"hex": [
+92,
+33
+],
+"lon": -48.882,
+"lat": -23.8962,
+"where": "35"
+},
+{
+"name": "Avaré",
+"hex": [
+91,
+18
+],
+"lon": -48.9248,
+"lat": -23.061,
+"where": "35"
+},
+{
+"name": "Botucatu",
+"hex": [
+98,
+14
+],
+"lon": -48.4006,
+"lat": -22.8387,
+"where": "35"
+},
+{
+"name": "Registro",
+"hex": [
+107,
+43
+],
+"lon": -47.7972,
+"lat": -24.4942,
+"where": "35"
+},
+{
+"name": "Itararé",
+"hex": [
+85,
+36
+],
+"lon": -49.3025,
+"lat": -24.0996,
+"where": "35"
+},
+{
+"name": "Capão Bonito",
+"hex": [
+100,
+35
+],
+"lon": -48.2988,
+"lat": -24.0518,
+"where": "35"
+},
+{
+"name": "Iguape",
+"hex": [
+111,
+45
+],
+"lon": -47.4859,
+"lat": -24.5924,
+"where": "35"
+},
+{
+"name": "Cananéia",
+"hex": [
+102,
+56
+],
+"lon": -48.1147,
+"lat": -25.2465,
+"where": "35"
+},
+{
+"name": "Santa Cruz do Rio Pardo",
+"hex": [
+83,
+13
+],
+"lon": -49.5172,
+"lat": -22.7611,
+"where": "35"
+},
+{
+"name": "Piraju",
+"hex": [
+85,
+20
+],
+"lon": -49.3503,
+"lat": -23.1939,
+"where": "35"
+},
+{
+"name": "Teodoro Sampaio",
+"hex": [
+44,
+7
+],
+"lon": -52.3348,
+"lat": -22.4225,
+"where": "35"
+},
+{
+"name": "Apiaí",
+"hex": [
+93,
+42
+],
+"lon": -48.7647,
+"lat": -24.4147,
+"where": "35"
+},
+{
+"name": "Eldorado",
+"hex": [
+101,
+43
+],
+"lon": -48.1965,
+"lat": -24.4971,
+"where": "35"
+},
+{
+"name": "Joinville",
+"hex": [
+91,
+74
+],
+"lon": -48.8891,
+"lat": -26.2616,
+"where": "42"
+},
+{
+"name": "Blumenau",
+"hex": [
+88,
+85
+],
+"lon": -49.1125,
+"lat": -26.873,
+"where": "42"
+},
+{
+"name": "Chapecó",
+"hex": [
+40,
+89
+],
+"lon": -52.5971,
+"lat": -27.1075,
+"where": "42"
+},
+{
+"name": "Itajaí",
+"hex": [
+93,
+86
+],
+"lon": -48.7362,
+"lat": -26.9669,
+"where": "42"
+},
+{
+"name": "Jaraguá do Sul",
+"hex": [
+88,
+77
+],
+"lon": -49.1291,
+"lat": -26.4322,
+"where": "42"
+},
+{
+"name": "Brusque",
+"hex": [
+91,
+90
+],
+"lon": -48.8927,
+"lat": -27.1308,
+"where": "42"
+},
+{
+"name": "São Bento do Sul",
+"hex": [
+85,
+75
+],
+"lon": -49.3325,
+"lat": -26.2964,
+"where": "42"
+},
+{
+"name": "Caçador",
+"hex": [
+62,
+83
+],
+"lon": -51.0542,
+"lat": -26.7621,
+"where": "42"
+},
+{
+"name": "Concórdia",
+"hex": [
+48,
+91
+],
+"lon": -52.0344,
+"lat": -27.2405,
+"where": "42"
+},
+{
+"name": "Canoinhas",
+"hex": [
+68,
+75
+],
+"lon": -50.6107,
+"lat": -26.3059,
+"where": "42"
+},
+{
+"name": "Mafra",
+"hex": [
+79,
+74
+],
+"lon": -49.731,
+"lat": -26.2479,
+"where": "42"
+},
+{
+"name": "Xanxerê",
+"hex": [
+43,
+85
+],
+"lon": -52.3856,
+"lat": -26.8787,
+"where": "42"
+},
+{
+"name": "Porto União",
+"hex": [
+62,
+76
+],
+"lon": -50.9697,
+"lat": -26.3932,
+"where": "42"
+},
+{
+"name": "São Miguel do Oeste",
+"hex": [
+27,
+82
+],
+"lon": -53.509,
+"lat": -26.7187,
+"where": "42"
+},
+{
+"name": "Joaçaba",
+"hex": [
+54,
+90
+],
+"lon": -51.5864,
+"lat": -27.1411,
+"where": "42"
+},
+{
+"name": "São Francisco do Sul",
+"hex": [
+95,
+75
+],
+"lon": -48.636,
+"lat": -26.2886,
+"where": "42"
+},
+{
+"name": "Rio Negrinho",
+"hex": [
+81,
+78
+],
+"lon": -49.6143,
+"lat": -26.4499,
+"where": "42"
+},
+{
+"name": "Itapoá",
+"hex": [
+95,
+71
+],
+"lon": -48.6501,
+"lat": -26.0773,
+"where": "42"
+},
+{
+"name": "Dionísio Cerqueira",
+"hex": [
+27,
+76
+],
+"lon": -53.5228,
+"lat": -26.3353,
+"where": "42"
+},
+{
+"name": "Dourados",
+"hex": [
+13,
+2
+],
+"lon": -54.5404,
+"lat": -22.1622,
+"where": "50"
+},
+{
+"name": "Naviraí",
+"hex": [
+21,
+19
+],
+"lon": -53.9706,
+"lat": -23.1007,
+"where": "50"
+},
+{
+"name": "Nova Andradina",
+"hex": [
+29,
+1
+],
+"lon": -53.4399,
+"lat": -22.0706,
+"where": "50"
+},
+{
+"name": "Ivinhema",
+"hex": [
+23,
+6
+],
+"lon": -53.8335,
+"lat": -22.3594,
+"where": "50"
+},
+{
+"name": "Mundo Novo",
+"hex": [
+17,
+33
+],
+"lon": -54.2592,
+"lat": -23.9397,
+"where": "50"
+},
+{
+"name": "Itaquiraí",
+"hex": [
+19,
+24
+],
+"lon": -54.0983,
+"lat": -23.3881,
+"where": "50"
+},
+{
+"name": "Iguatemi",
+"hex": [
+13,
+24
+],
+"lon": -54.5575,
+"lat": -23.4135,
+"where": "50"
+},
+{
+"name": "Sete Quedas",
+"hex": [
+5,
+32
+],
+"lon": -55.128,
+"lat": -23.8731,
+"where": "50"
+},
+{
+"name": "Ciudad del Este",
+"hex": [
+12,
+61
+],
+"lon": -54.61,
+"lat": -25.51,
+"where": "PY/AR"
+},
+{
+"name": "Hernandarias",
+"hex": [
+12,
+59
+],
+"lon": -54.64,
+"lat": -25.4,
+"where": "PY/AR"
+},
+{
+"name": "Presidente Franco",
+"hex": [
+12,
+62
+],
+"lon": -54.61,
+"lat": -25.56,
+"where": "PY/AR"
+},
+{
+"name": "Salto del Guairá",
+"hex": [
+16,
+36
+],
+"lon": -54.3,
+"lat": -24.06,
+"where": "PY/AR"
+},
+{
+"name": "Minga Guazú",
+"hex": [
+9,
+60
+],
+"lon": -54.81,
+"lat": -25.48,
+"where": "PY/AR"
+},
+{
+"name": "Santa Rita",
+"hex": [
+5,
+66
+],
+"lon": -55.09,
+"lat": -25.79,
+"where": "PY/AR"
+},
+{
+"name": "Katueté",
+"hex": [
+11,
+39
+],
+"lon": -54.75,
+"lat": -24.25,
+"where": "PY/AR"
+},
+{
+"name": "Naranjal",
+"hex": [
+5,
+69
+],
+"lon": -55.18,
+"lat": -25.97,
+"where": "PY/AR"
+},
+{
+"name": "Puerto Iguazú",
+"hex": [
+13,
+63
+],
+"lon": -54.57,
+"lat": -25.6,
+"where": "PY/AR"
+},
+{
+"name": "Eldorado (AR)",
+"hex": [
+12,
+77
+],
+"lon": -54.62,
+"lat": -26.4,
+"where": "PY/AR"
+},
+{
+"name": "Bernardo de Irigoyen",
+"hex": [
+25,
+74
+],
+"lon": -53.65,
+"lat": -26.25,
+"where": "PY/AR"
+},
+{
+"name": "San Pedro (AR)",
+"hex": [
+19,
+80
+],
+"lon": -54.11,
+"lat": -26.62,
+"where": "PY/AR"
+},
+{
+"name": "Montecarlo",
+"hex": [
+10,
+80
+],
+"lon": -54.76,
+"lat": -26.57,
+"where": "PY/AR"
+},
+{
+"name": "Wanda",
+"hex": [
+13,
+69
+],
+"lon": -54.56,
+"lat": -25.97,
+"where": "PY/AR"
+},
+{
+"name": "Abatiá",
+"hex": [
+71,
+22
+],
+"lon": -50.3387,
+"lat": -23.3018,
+"where": "41"
+},
+{
+"name": "Adrianópolis",
+"hex": [
+92,
+48
+],
+"lon": -48.8007,
+"lat": -24.7927,
+"where": "41"
+},
+{
+"name": "Agudos do Sul",
+"hex": [
+85,
+70
+],
+"lon": -49.3055,
+"lat": -26.0403,
+"where": "41"
+},
+{
+"name": "Altamira do Paraná",
+"hex": [
+39,
+49
+],
+"lon": -52.6713,
+"lat": -24.8242,
+"where": "41"
+},
+{
+"name": "Alto Paraná",
+"hex": [
+44,
+18
+],
+"lon": -52.3099,
+"lat": -23.0737,
+"where": "41"
+},
+{
+"name": "Alto Paraíso",
+"hex": [
+23,
+26
+],
+"lon": -53.8319,
+"lat": -23.5155,
+"where": "41"
+},
+{
+"name": "Alto Piquiri",
+"hex": [
+29,
+36
+],
+"lon": -53.3932,
+"lat": -24.0899,
+"where": "41"
+},
+{
+"name": "Altônia",
+"hex": [
+22,
+33
+],
+"lon": -53.9165,
+"lat": -23.9121,
+"where": "41"
+},
+{
+"name": "Alvorada do Sul",
+"hex": [
+59,
+14
+],
+"lon": -51.2382,
+"lat": -22.8178,
+"where": "41"
+},
+{
+"name": "Amaporã",
+"hex": [
+37,
+19
+],
+"lon": -52.8345,
+"lat": -23.1386,
+"where": "41"
+},
+{
+"name": "Ampére",
+"hex": [
+27,
+68
+],
+"lon": -53.4932,
+"lat": -25.9086,
+"where": "41"
+},
+{
+"name": "Anahy",
+"hex": [
+32,
+46
+],
+"lon": -53.1418,
+"lat": -24.6391,
+"where": "41"
+},
+{
+"name": "Andirá",
+"hex": [
+72,
+17
+],
+"lon": -50.2751,
+"lat": -23.0222,
+"where": "41"
+},
+{
+"name": "Antônio Olinto",
+"hex": [
+75,
+69
+],
+"lon": -50.1031,
+"lat": -25.9445,
+"where": "41"
+},
+{
+"name": "Arapuã",
+"hex": [
+50,
+40
+],
+"lon": -51.8437,
+"lat": -24.3277,
+"where": "41"
+},
+{
+"name": "Araruna",
+"hex": [
+41,
+33
+],
+"lon": -52.5136,
+"lat": -23.9256,
+"where": "41"
+},
+{
+"name": "Ariranha do Ivaí",
+"hex": [
+55,
+41
+],
+"lon": -51.5443,
+"lat": -24.3777,
+"where": "41"
+},
+{
+"name": "Assaí",
+"hex": [
+64,
+24
+],
+"lon": -50.8785,
+"lat": -23.4186,
+"where": "41"
+},
+{
+"name": "Astorga",
+"hex": [
+53,
+21
+],
+"lon": -51.6941,
+"lat": -23.2387,
+"where": "41"
+},
+{
+"name": "Atalaia",
+"hex": [
+47,
+19
+],
+"lon": -52.0761,
+"lat": -23.1269,
+"where": "41"
+},
+{
+"name": "Balsa Nova",
+"hex": [
+80,
+61
+],
+"lon": -49.6914,
+"lat": -25.4927,
+"where": "41"
+},
+{
+"name": "Barbosa Ferraz",
+"hex": [
+48,
+36
+],
+"lon": -52.011,
+"lat": -24.0726,
+"where": "41"
+},
+{
+"name": "Barra do Jacaré",
+"hex": [
+74,
+19
+],
+"lon": -50.147,
+"lat": -23.1072,
+"where": "41"
+},
+{
+"name": "Barracão",
+"hex": [
+27,
+74
+],
+"lon": -53.5465,
+"lat": -26.2509,
+"where": "41"
+},
+{
+"name": "Bela Vista da Caroba",
+"hex": [
+26,
+67
+],
+"lon": -53.6318,
+"lat": -25.8851,
+"where": "41"
+},
+{
+"name": "Bela Vista do Paraíso",
+"hex": [
+59,
+17
+],
+"lon": -51.2455,
+"lat": -23.006,
+"where": "41"
+},
+{
+"name": "Bituruna",
+"hex": [
+55,
+72
+],
+"lon": -51.496,
+"lat": -26.1463,
+"where": "41"
+},
+{
+"name": "Boa Esperança",
+"hex": [
+38,
+39
+],
+"lon": -52.7321,
+"lat": -24.2642,
+"where": "41"
+},
+{
+"name": "Boa Esperança do Iguaçu",
+"hex": [
+31,
+63
+],
+"lon": -53.2358,
+"lat": -25.6336,
+"where": "41"
+},
+{
+"name": "Boa Ventura de São Roque",
+"hex": [
+55,
+49
+],
+"lon": -51.5324,
+"lat": -24.83,
+"where": "41"
+},
+{
+"name": "Boa Vista da Aparecida",
+"hex": [
+28,
+60
+],
+"lon": -53.4356,
+"lat": -25.4429,
+"where": "41"
+},
+{
+"name": "Bocaiúva do Sul",
+"hex": [
+90,
+54
+],
+"lon": -48.964,
+"lat": -25.0984,
+"where": "41"
+},
+{
+"name": "Bom Jesus do Sul",
+"hex": [
+27,
+72
+],
+"lon": -53.5462,
+"lat": -26.1548,
+"where": "41"
+},
+{
+"name": "Bom Sucesso",
+"hex": [
+51,
+29
+],
+"lon": -51.8191,
+"lat": -23.7156,
+"where": "41"
+},
+{
+"name": "Bom Sucesso do Sul",
+"hex": [
+37,
+71
+],
+"lon": -52.8595,
+"lat": -26.0855,
+"where": "41"
+},
+{
+"name": "Borrazópolis",
+"hex": [
+54,
+33
+],
+"lon": -51.6074,
+"lat": -23.9527,
+"where": "41"
+},
+{
+"name": "Braganey",
+"hex": [
+33,
+48
+],
+"lon": -53.103,
+"lat": -24.7887,
+"where": "41"
+},
+{
+"name": "Brasilândia do Sul",
+"hex": [
+27,
+37
+],
+"lon": -53.5332,
+"lat": -24.1543,
+"where": "41"
+},
+{
+"name": "Cafeara",
+"hex": [
+52,
+13
+],
+"lon": -51.7286,
+"lat": -22.7918,
+"where": "41"
+},
+{
+"name": "Cafelândia",
+"hex": [
+29,
+46
+],
+"lon": -53.3705,
+"lat": -24.6895,
+"where": "41"
+},
+{
+"name": "Cafezal do Sul",
+"hex": [
+27,
+33
+],
+"lon": -53.5588,
+"lat": -23.9506,
+"where": "41"
+},
+{
+"name": "Califórnia",
+"hex": [
+58,
+29
+],
+"lon": -51.3346,
+"lat": -23.6673,
+"where": "41"
+},
+{
+"name": "Cambará",
+"hex": [
+75,
+17
+],
+"lon": -50.0836,
+"lat": -22.9925,
+"where": "41"
+},
+{
+"name": "Cambira",
+"hex": [
+54,
+28
+],
+"lon": -51.575,
+"lat": -23.6142,
+"where": "41"
+},
+{
+"name": "Campina Grande do Sul",
+"hex": [
+92,
+55
+],
+"lon": -48.8715,
+"lat": -25.1841,
+"where": "41"
+},
+{
+"name": "Campina da Lagoa",
+"hex": [
+38,
+45
+],
+"lon": -52.7903,
+"lat": -24.6179,
+"where": "41"
+},
+{
+"name": "Campina do Simão",
+"hex": [
+51,
+54
+],
+"lon": -51.7722,
+"lat": -25.1194,
+"where": "41"
+},
+{
+"name": "Campo Bonito",
+"hex": [
+34,
+50
+],
+"lon": -53.0296,
+"lat": -24.9022,
+"where": "41"
+},
+{
+"name": "Campo Magro",
+"hex": [
+84,
+57
+],
+"lon": -49.4508,
+"lat": -25.2979,
+"where": "41"
+},
+{
+"name": "Campo do Tenente",
+"hex": [
+81,
+69
+],
+"lon": -49.6669,
+"lat": -25.9779,
+"where": "41"
+},
+{
+"name": "Candói",
+"hex": [
+48,
+61
+],
+"lon": -52.0104,
+"lat": -25.5249,
+"where": "41"
+},
+{
+"name": "Cantagalo",
+"hex": [
+47,
+57
+],
+"lon": -52.1073,
+"lat": -25.3036,
+"where": "41"
+},
+{
+"name": "Capitão Leônidas Marques",
+"hex": [
+26,
+60
+],
+"lon": -53.5967,
+"lat": -25.4577,
+"where": "41"
+},
+{
+"name": "Carambeí",
+"hex": [
+73,
+50
+],
+"lon": -50.1731,
+"lat": -24.8894,
+"where": "41"
+},
+{
+"name": "Carlópolis",
+"hex": [
+80,
+25
+],
+"lon": -49.6931,
+"lat": -23.4553,
+"where": "41"
+},
+{
+"name": "Catanduvas",
+"hex": [
+32,
+56
+],
+"lon": -53.1299,
+"lat": -25.2339,
+"where": "41"
+},
+{
+"name": "Centenário do Sul",
+"hex": [
+55,
+13
+],
+"lon": -51.5573,
+"lat": -22.7934,
+"where": "41"
+},
+{
+"name": "Cerro Azul",
+"hex": [
+86,
+50
+],
+"lon": -49.2445,
+"lat": -24.8847,
+"where": "41"
+},
+{
+"name": "Chopinzinho",
+"hex": [
+42,
+66
+],
+"lon": -52.4134,
+"lat": -25.7935,
+"where": "41"
+},
+{
+"name": "Cidade Gaúcha",
+"hex": [
+35,
+24
+],
+"lon": -52.9474,
+"lat": -23.3727,
+"where": "41"
+},
+{
+"name": "Clevelândia",
+"hex": [
+44,
+75
+],
+"lon": -52.3565,
+"lat": -26.309,
+"where": "41"
+},
+{
+"name": "Colorado",
+"hex": [
+48,
+14
+],
+"lon": -52.0039,
+"lat": -22.8153,
+"where": "41"
+},
+{
+"name": "Congonhinhas",
+"hex": [
+69,
+28
+],
+"lon": -50.5179,
+"lat": -23.6233,
+"where": "41"
+},
+{
+"name": "Conselheiro Mairinck",
+"hex": [
+74,
+27
+],
+"lon": -50.1414,
+"lat": -23.5871,
+"where": "41"
+},
+{
+"name": "Contenda",
+"hex": [
+82,
+64
+],
+"lon": -49.5348,
+"lat": -25.701,
+"where": "41"
+},
+{
+"name": "Corbélia",
+"hex": [
+31,
+48
+],
+"lon": -53.2382,
+"lat": -24.7361,
+"where": "41"
+},
+{
+"name": "Coronel Domingos Soares",
+"hex": [
+50,
+73
+],
+"lon": -51.9104,
+"lat": -26.1721,
+"where": "41"
+},
+{
+"name": "Corumbataí do Sul",
+"hex": [
+47,
+37
+],
+"lon": -52.1258,
+"lat": -24.1258,
+"where": "41"
+},
+{
+"name": "Cruz Machado",
+"hex": [
+59,
+68
+],
+"lon": -51.1838,
+"lat": -25.8961,
+"where": "41"
+},
+{
+"name": "Cruzeiro do Iguaçu",
+"hex": [
+33,
+63
+],
+"lon": -53.1184,
+"lat": -25.5956,
+"where": "41"
+},
+{
+"name": "Cruzeiro do Oeste",
+"hex": [
+33,
+30
+],
+"lon": -53.0684,
+"lat": -23.735,
+"where": "41"
+},
+{
+"name": "Cruzeiro do Sul",
+"hex": [
+46,
+16
+],
+"lon": -52.1529,
+"lat": -22.9818,
+"where": "41"
+},
+{
+"name": "Cruzmaltina",
+"hex": [
+56,
+35
+],
+"lon": -51.4625,
+"lat": -24.0023,
+"where": "41"
+},
+{
+"name": "Curiúva",
+"hex": [
+70,
+34
+],
+"lon": -50.441,
+"lat": -23.9904,
+"where": "41"
+},
+{
+"name": "Cândido de Abreu",
+"hex": [
+58,
+46
+],
+"lon": -51.2556,
+"lat": -24.68,
+"where": "41"
+},
+{
+"name": "Céu Azul",
+"hex": [
+24,
+57
+],
+"lon": -53.7593,
+"lat": -25.2881,
+"where": "41"
+},
+{
+"name": "Diamante D'Oeste",
+"hex": [
+20,
+51
+],
+"lon": -54.0889,
+"lat": -24.9678,
+"where": "41"
+},
+{
+"name": "Diamante do Norte",
+"hex": [
+36,
+11
+],
+"lon": -52.8897,
+"lat": -22.6377,
+"where": "41"
+},
+{
+"name": "Diamante do Sul",
+"hex": [
+38,
+52
+],
+"lon": -52.6988,
+"lat": -24.999,
+"where": "41"
+},
+{
+"name": "Douradina",
+"hex": [
+31,
+23
+],
+"lon": -53.2943,
+"lat": -23.3509,
+"where": "41"
+},
+{
+"name": "Doutor Camargo",
+"hex": [
+45,
+27
+],
+"lon": -52.2268,
+"lat": -23.5686,
+"where": "41"
+},
+{
+"name": "Doutor Ulysses",
+"hex": [
+84,
+45
+],
+"lon": -49.4027,
+"lat": -24.5982,
+"where": "41"
+},
+{
+"name": "Engenheiro Beltrão",
+"hex": [
+44,
+30
+],
+"lon": -52.282,
+"lat": -23.7614,
+"where": "41"
+},
+{
+"name": "Entre Rios do Oeste",
+"hex": [
+18,
+47
+],
+"lon": -54.2362,
+"lat": -24.708,
+"where": "41"
+},
+{
+"name": "Enéas Marques",
+"hex": [
+33,
+67
+],
+"lon": -53.1214,
+"lat": -25.8815,
+"where": "41"
+},
+{
+"name": "Esperança Nova",
+"hex": [
+23,
+30
+],
+"lon": -53.7966,
+"lat": -23.7257,
+"where": "41"
+},
+{
+"name": "Espigão Alto do Iguaçu",
+"hex": [
+38,
+59
+],
+"lon": -52.7732,
+"lat": -25.3813,
+"where": "41"
+},
+{
+"name": "Farol",
+"hex": [
+40,
+37
+],
+"lon": -52.6188,
+"lat": -24.1217,
+"where": "41"
+},
+{
+"name": "Faxinal",
+"hex": [
+59,
+35
+],
+"lon": -51.2439,
+"lat": -24.0025,
+"where": "41"
+},
+{
+"name": "Fernandes Pinheiro",
+"hex": [
+69,
+61
+],
+"lon": -50.5105,
+"lat": -25.4889,
+"where": "41"
+},
+{
+"name": "Figueira",
+"hex": [
+70,
+32
+],
+"lon": -50.4201,
+"lat": -23.8565,
+"where": "41"
+},
+{
+"name": "Flor da Serra do Sul",
+"hex": [
+31,
+74
+],
+"lon": -53.2324,
+"lat": -26.2541,
+"where": "41"
+},
+{
+"name": "Floraí",
+"hex": [
+44,
+23
+],
+"lon": -52.355,
+"lat": -23.3374,
+"where": "41"
+},
+{
+"name": "Floresta",
+"hex": [
+47,
+28
+],
+"lon": -52.0818,
+"lat": -23.6056,
+"where": "41"
+},
+{
+"name": "Florestópolis",
+"hex": [
+57,
+15
+],
+"lon": -51.4113,
+"lat": -22.8928,
+"where": "41"
+},
+{
+"name": "Flórida",
+"hex": [
+49,
+19
+],
+"lon": -51.9624,
+"lat": -23.1051,
+"where": "41"
+},
+{
+"name": "Formosa do Oeste",
+"hex": [
+30,
+40
+],
+"lon": -53.3287,
+"lat": -24.2964,
+"where": "41"
+},
+{
+"name": "Foz do Jordão",
+"hex": [
+47,
+64
+],
+"lon": -52.0706,
+"lat": -25.6943,
+"where": "41"
+},
+{
+"name": "Francisco Alves",
+"hex": [
+22,
+36
+],
+"lon": -53.8862,
+"lat": -24.0975,
+"where": "41"
+},
+{
+"name": "Fênix",
+"hex": [
+48,
+33
+],
+"lon": -52.0264,
+"lat": -23.8933,
+"where": "41"
+},
+{
+"name": "Godoy Moreira",
+"hex": [
+50,
+37
+],
+"lon": -51.8796,
+"lat": -24.1546,
+"where": "41"
+},
+{
+"name": "Goioxim",
+"hex": [
+48,
+54
+],
+"lon": -51.9818,
+"lat": -25.1378,
+"where": "41"
+},
+{
+"name": "Grandes Rios",
+"hex": [
+56,
+38
+],
+"lon": -51.4246,
+"lat": -24.1918,
+"where": "41"
+},
+{
+"name": "Guairaçá",
+"hex": [
+38,
+16
+],
+"lon": -52.7396,
+"lat": -22.9175,
+"where": "41"
+},
+{
+"name": "Guamiranga",
+"hex": [
+65,
+55
+],
+"lon": -50.8215,
+"lat": -25.1737,
+"where": "41"
+},
+{
+"name": "Guapirama",
+"hex": [
+75,
+25
+],
+"lon": -50.0766,
+"lat": -23.4711,
+"where": "41"
+},
+{
+"name": "Guaporema",
+"hex": [
+37,
+23
+],
+"lon": -52.8123,
+"lat": -23.3317,
+"where": "41"
+},
+{
+"name": "Guaraci",
+"hex": [
+53,
+16
+],
+"lon": -51.6715,
+"lat": -22.958,
+"where": "41"
+},
+{
+"name": "Guaraniaçu",
+"hex": [
+37,
+53
+],
+"lon": -52.8576,
+"lat": -25.0441,
+"where": "41"
+},
+{
+"name": "Honório Serpa",
+"hex": [
+43,
+72
+],
+"lon": -52.3658,
+"lat": -26.1599,
+"where": "41"
+},
+{
+"name": "Ibema",
+"hex": [
+34,
+55
+],
+"lon": -53.0232,
+"lat": -25.151,
+"where": "41"
+},
+{
+"name": "Icaraíma",
+"hex": [
+26,
+24
+],
+"lon": -53.5974,
+"lat": -23.376,
+"where": "41"
+},
+{
+"name": "Iguaraçu",
+"hex": [
+51,
+21
+],
+"lon": -51.812,
+"lat": -23.2175,
+"where": "41"
+},
+{
+"name": "Iguatu",
+"hex": [
+33,
+46
+],
+"lon": -53.0784,
+"lat": -24.6801,
+"where": "41"
+},
+{
+"name": "Imbaú",
+"hex": [
+65,
+42
+],
+"lon": -50.7495,
+"lat": -24.4401,
+"where": "41"
+},
+{
+"name": "Inajá",
+"hex": [
+45,
+12
+],
+"lon": -52.2223,
+"lat": -22.7149,
+"where": "41"
+},
+{
+"name": "Indianópolis",
+"hex": [
+39,
+25
+],
+"lon": -52.6671,
+"lat": -23.4825,
+"where": "41"
+},
+{
+"name": "Inácio Martins",
+"hex": [
+60,
+63
+],
+"lon": -51.196,
+"lat": -25.6439,
+"where": "41"
+},
+{
+"name": "Ipiranga",
+"hex": [
+68,
+52
+],
+"lon": -50.5647,
+"lat": -25.0072,
+"where": "41"
+},
+{
+"name": "Iporã",
+"hex": [
+25,
+36
+],
+"lon": -53.6803,
+"lat": -24.0594,
+"where": "41"
+},
+{
+"name": "Iracema do Oeste",
+"hex": [
+29,
+42
+],
+"lon": -53.3514,
+"lat": -24.4315,
+"where": "41"
+},
+{
+"name": "Iretama",
+"hex": [
+47,
+41
+],
+"lon": -52.08,
+"lat": -24.3581,
+"where": "41"
+},
+{
+"name": "Itaguajé",
+"hex": [
+49,
+11
+],
+"lon": -51.9838,
+"lat": -22.6664,
+"where": "41"
+},
+{
+"name": "Itaipulândia",
+"hex": [
+16,
+55
+],
+"lon": -54.3547,
+"lat": -25.1367,
+"where": "41"
+},
+{
+"name": "Itambaracá",
+"hex": [
+70,
+17
+],
+"lon": -50.4136,
+"lat": -22.9865,
+"where": "41"
+},
+{
+"name": "Itambé",
+"hex": [
+48,
+30
+],
+"lon": -52.0084,
+"lat": -23.7154,
+"where": "41"
+},
+{
+"name": "Itapejara d'Oeste",
+"hex": [
+37,
+69
+],
+"lon": -52.8476,
+"lat": -25.9843,
+"where": "41"
+},
+{
+"name": "Itaperuçu",
+"hex": [
+82,
+54
+],
+"lon": -49.5173,
+"lat": -25.1121,
+"where": "41"
+},
+{
+"name": "Itaúna do Sul",
+"hex": [
+36,
+12
+],
+"lon": -52.8958,
+"lat": -22.7262,
+"where": "41"
+},
+{
+"name": "Ivatuba",
+"hex": [
+46,
+27
+],
+"lon": -52.1568,
+"lat": -23.5812,
+"where": "41"
+},
+{
+"name": "Ivaté",
+"hex": [
+29,
+24
+],
+"lon": -53.3945,
+"lat": -23.377,
+"where": "41"
+},
+{
+"name": "Ivaí",
+"hex": [
+64,
+52
+],
+"lon": -50.856,
+"lat": -24.996,
+"where": "41"
+},
+{
+"name": "Jaboti",
+"hex": [
+75,
+30
+],
+"lon": -50.0702,
+"lat": -23.7195,
+"where": "41"
+},
+{
+"name": "Jaguapitã",
+"hex": [
+53,
+18
+],
+"lon": -51.6175,
+"lat": -23.0482,
+"where": "41"
+},
+{
+"name": "Janiópolis",
+"hex": [
+38,
+37
+],
+"lon": -52.7889,
+"lat": -24.1466,
+"where": "41"
+},
+{
+"name": "Japira",
+"hex": [
+74,
+29
+],
+"lon": -50.1795,
+"lat": -23.7107,
+"where": "41"
+},
+{
+"name": "Japurá",
+"hex": [
+41,
+25
+],
+"lon": -52.5387,
+"lat": -23.4433,
+"where": "41"
+},
+{
+"name": "Jardim Alegre",
+"hex": [
+51,
+38
+],
+"lon": -51.7964,
+"lat": -24.2103,
+"where": "41"
+},
+{
+"name": "Jardim Olinda",
+"hex": [
+47,
+10
+],
+"lon": -52.0775,
+"lat": -22.574,
+"where": "41"
+},
+{
+"name": "Jataizinho",
+"hex": [
+63,
+21
+],
+"lon": -50.9386,
+"lat": -23.2454,
+"where": "41"
+},
+{
+"name": "Jesuítas",
+"hex": [
+28,
+42
+],
+"lon": -53.4205,
+"lat": -24.412,
+"where": "41"
+},
+{
+"name": "Joaquim Távora",
+"hex": [
+77,
+24
+],
+"lon": -49.905,
+"lat": -23.4366,
+"where": "41"
+},
+{
+"name": "Jundiaí do Sul",
+"hex": [
+73,
+25
+],
+"lon": -50.2149,
+"lat": -23.4714,
+"where": "41"
+},
+{
+"name": "Juranda",
+"hex": [
+36,
+42
+],
+"lon": -52.8548,
+"lat": -24.4035,
+"where": "41"
+},
+{
+"name": "Jussara",
+"hex": [
+42,
+28
+],
+"lon": -52.4602,
+"lat": -23.6529,
+"where": "41"
+},
+{
+"name": "Kaloré",
+"hex": [
+53,
+32
+],
+"lon": -51.6718,
+"lat": -23.8629,
+"where": "41"
+},
+{
+"name": "Laranjal",
+"hex": [
+41,
+50
+],
+"lon": -52.4937,
+"lat": -24.8916,
+"where": "41"
+},
+{
+"name": "Leópolis",
+"hex": [
+66,
+18
+],
+"lon": -50.7003,
+"lat": -23.0242,
+"where": "41"
+},
+{
+"name": "Lidianópolis",
+"hex": [
+53,
+36
+],
+"lon": -51.632,
+"lat": -24.0734,
+"where": "41"
+},
+{
+"name": "Lindoeste",
+"hex": [
+27,
+56
+],
+"lon": -53.5313,
+"lat": -25.2489,
+"where": "41"
+},
+{
+"name": "Lobato",
+"hex": [
+49,
+17
+],
+"lon": -51.9709,
+"lat": -22.9779,
+"where": "41"
+},
+{
+"name": "Luiziana",
+"hex": [
+44,
+41
+],
+"lon": -52.3074,
+"lat": -24.3486,
+"where": "41"
+},
+{
+"name": "Lunardelli",
+"hex": [
+51,
+36
+],
+"lon": -51.772,
+"lat": -24.0739,
+"where": "41"
+},
+{
+"name": "Lupionópolis",
+"hex": [
+53,
+12
+],
+"lon": -51.6589,
+"lat": -22.7422,
+"where": "41"
+},
+{
+"name": "Mamborê",
+"hex": [
+41,
+41
+],
+"lon": -52.5751,
+"lat": -24.3505,
+"where": "41"
+},
+{
+"name": "Mandaguaçu",
+"hex": [
+47,
+22
+],
+"lon": -52.0432,
+"lat": -23.2849,
+"where": "41"
+},
+{
+"name": "Mandirituba",
+"hex": [
+85,
+66
+],
+"lon": -49.3143,
+"lat": -25.8138,
+"where": "41"
+},
+{
+"name": "Manfrinópolis",
+"hex": [
+30,
+71
+],
+"lon": -53.3252,
+"lat": -26.1039,
+"where": "41"
+},
+{
+"name": "Mangueirinha",
+"hex": [
+45,
+70
+],
+"lon": -52.2286,
+"lat": -26.0373,
+"where": "41"
+},
+{
+"name": "Manoel Ribas",
+"hex": [
+54,
+43
+],
+"lon": -51.6227,
+"lat": -24.4907,
+"where": "41"
+},
+{
+"name": "Maria Helena",
+"hex": [
+32,
+27
+],
+"lon": -53.2215,
+"lat": -23.5853,
+"where": "41"
+},
+{
+"name": "Marialva",
+"hex": [
+51,
+26
+],
+"lon": -51.7796,
+"lat": -23.4956,
+"where": "41"
+},
+{
+"name": "Marilena",
+"hex": [
+33,
+12
+],
+"lon": -53.0587,
+"lat": -22.7401,
+"where": "41"
+},
+{
+"name": "Mariluz",
+"hex": [
+32,
+35
+],
+"lon": -53.2086,
+"lat": -24.0593,
+"where": "41"
+},
+{
+"name": "Marilândia do Sul",
+"hex": [
+58,
+30
+],
+"lon": -51.3015,
+"lat": -23.7439,
+"where": "41"
+},
+{
+"name": "Maripá",
+"hex": [
+24,
+43
+],
+"lon": -53.7696,
+"lat": -24.4721,
+"where": "41"
+},
+{
+"name": "Mariópolis",
+"hex": [
+40,
+75
+],
+"lon": -52.5956,
+"lat": -26.3207,
+"where": "41"
+},
+{
+"name": "Marmeleiro",
+"hex": [
+33,
+74
+],
+"lon": -53.1216,
+"lat": -26.2435,
+"where": "41"
+},
+{
+"name": "Marquinho",
+"hex": [
+45,
+54
+],
+"lon": -52.2274,
+"lat": -25.1213,
+"where": "41"
+},
+{
+"name": "Marumbi",
+"hex": [
+53,
+30
+],
+"lon": -51.6489,
+"lat": -23.7523,
+"where": "41"
+},
+{
+"name": "Matelândia",
+"hex": [
+22,
+58
+],
+"lon": -53.8926,
+"lat": -25.3328,
+"where": "41"
+},
+{
+"name": "Mato Rico",
+"hex": [
+46,
+47
+],
+"lon": -52.2201,
+"lat": -24.6952,
+"where": "41"
+},
+{
+"name": "Mauá da Serra",
+"hex": [
+61,
+33
+],
+"lon": -51.0971,
+"lat": -23.9154,
+"where": "41"
+},
+{
+"name": "Mercedes",
+"hex": [
+18,
+42
+],
+"lon": -54.1885,
+"lat": -24.4358,
+"where": "41"
+},
+{
+"name": "Mirador",
+"hex": [
+38,
+20
+],
+"lon": -52.7444,
+"lat": -23.2018,
+"where": "41"
+},
+{
+"name": "Miraselva",
+"hex": [
+56,
+17
+],
+"lon": -51.4888,
+"lat": -22.9846,
+"where": "41"
+},
+{
+"name": "Missal",
+"hex": [
+17,
+54
+],
+"lon": -54.2611,
+"lat": -25.1072,
+"where": "41"
+},
+{
+"name": "Moreira Sales",
+"hex": [
+35,
+35
+],
+"lon": -53.0002,
+"lat": -24.0242,
+"where": "41"
+},
+{
+"name": "Munhoz de Melo",
+"hex": [
+52,
+19
+],
+"lon": -51.7284,
+"lat": -23.1312,
+"where": "41"
+},
+{
+"name": "Nossa Senhora das Graças",
+"hex": [
+51,
+16
+],
+"lon": -51.788,
+"lat": -22.917,
+"where": "41"
+},
+{
+"name": "Nova Aliança do Ivaí",
+"hex": [
+40,
+20
+],
+"lon": -52.6006,
+"lat": -23.166,
+"where": "41"
+},
+{
+"name": "Nova América da Colina",
+"hex": [
+66,
+23
+],
+"lon": -50.7063,
+"lat": -23.3333,
+"where": "41"
+},
+{
+"name": "Nova Aurora",
+"hex": [
+31,
+43
+],
+"lon": -53.255,
+"lat": -24.4933,
+"where": "41"
+},
+{
+"name": "Nova Cantu",
+"hex": [
+41,
+45
+],
+"lon": -52.5404,
+"lat": -24.6247,
+"where": "41"
+},
+{
+"name": "Nova Esperança do Sudoeste",
+"hex": [
+31,
+68
+],
+"lon": -53.2626,
+"lat": -25.8907,
+"where": "41"
+},
+{
+"name": "Nova Fátima",
+"hex": [
+68,
+24
+],
+"lon": -50.5431,
+"lat": -23.41,
+"where": "41"
+},
+{
+"name": "Nova Laranjeiras",
+"hex": [
+41,
+55
+],
+"lon": -52.5378,
+"lat": -25.1989,
+"where": "41"
+},
+{
+"name": "Nova Londrina",
+"hex": [
+35,
+13
+],
+"lon": -52.982,
+"lat": -22.7511,
+"where": "41"
+},
+{
+"name": "Nova Olímpia",
+"hex": [
+33,
+24
+],
+"lon": -53.0713,
+"lat": -23.4286,
+"where": "41"
+},
+{
+"name": "Nova Prata do Iguaçu",
+"hex": [
+29,
+62
+],
+"lon": -53.3811,
+"lat": -25.5887,
+"where": "41"
+},
+{
+"name": "Nova Santa Bárbara",
+"hex": [
+66,
+27
+],
+"lon": -50.7446,
+"lat": -23.5943,
+"where": "41"
+},
+{
+"name": "Nova Santa Rosa",
+"hex": [
+21,
+42
+],
+"lon": -53.9526,
+"lat": -24.4501,
+"where": "41"
+},
+{
+"name": "Nova Tebas",
+"hex": [
+49,
+42
+],
+"lon": -51.9357,
+"lat": -24.432,
+"where": "41"
+},
+{
+"name": "Novo Itacolomi",
+"hex": [
+55,
+31
+],
+"lon": -51.5208,
+"lat": -23.7801,
+"where": "41"
+},
+{
+"name": "Ortigueira",
+"hex": [
+62,
+36
+],
+"lon": -50.9644,
+"lat": -24.104,
+"where": "41"
+},
+{
+"name": "Ourizona",
+"hex": [
+45,
+25
+],
+"lon": -52.2319,
+"lat": -23.4609,
+"where": "41"
+},
+{
+"name": "Ouro Verde do Oeste",
+"hex": [
+22,
+48
+],
+"lon": -53.893,
+"lat": -24.8009,
+"where": "41"
+},
+{
+"name": "Paiçandu",
+"hex": [
+47,
+25
+],
+"lon": -52.1036,
+"lat": -23.4627,
+"where": "41"
+},
+{
+"name": "Palmital",
+"hex": [
+45,
+50
+],
+"lon": -52.2423,
+"lat": -24.8901,
+"where": "41"
+},
+{
+"name": "Palotina",
+"hex": [
+23,
+40
+],
+"lon": -53.8301,
+"lat": -24.295,
+"where": "41"
+},
+{
+"name": "Paranapoema",
+"hex": [
+47,
+11
+],
+"lon": -52.0925,
+"lat": -22.6501,
+"where": "41"
+},
+{
+"name": "Paraíso do Norte",
+"hex": [
+40,
+21
+],
+"lon": -52.6301,
+"lat": -23.2568,
+"where": "41"
+},
+{
+"name": "Pato Bragado",
+"hex": [
+17,
+46
+],
+"lon": -54.2542,
+"lat": -24.6409,
+"where": "41"
+},
+{
+"name": "Paula Freitas",
+"hex": [
+64,
+72
+],
+"lon": -50.8601,
+"lat": -26.1661,
+"where": "41"
+},
+{
+"name": "Paulo Frontin",
+"hex": [
+66,
+71
+],
+"lon": -50.717,
+"lat": -26.0736,
+"where": "41"
+},
+{
+"name": "Peabiru",
+"hex": [
+44,
+33
+],
+"lon": -52.3016,
+"lat": -23.9295,
+"where": "41"
+},
+{
+"name": "Perobal",
+"hex": [
+30,
+34
+],
+"lon": -53.3072,
+"lat": -23.9556,
+"where": "41"
+},
+{
+"name": "Pinhal de São Bento",
+"hex": [
+28,
+70
+],
+"lon": -53.452,
+"lat": -26.015,
+"where": "41"
+},
+{
+"name": "Pinhalão",
+"hex": [
+74,
+32
+],
+"lon": -50.0867,
+"lat": -23.8644,
+"where": "41"
+},
+{
+"name": "Pinhão",
+"hex": [
+54,
+66
+],
+"lon": -51.5745,
+"lat": -25.7998,
+"where": "41"
+},
+{
+"name": "Piraí do Sul",
+"hex": [
+76,
+42
+],
+"lon": -50.0084,
+"lat": -24.436,
+"where": "41"
+},
+{
+"name": "Pitangueiras",
+"hex": [
+54,
+20
+],
+"lon": -51.5683,
+"lat": -23.2094,
+"where": "41"
+},
+{
+"name": "Piên",
+"hex": [
+84,
+71
+],
+"lon": -49.4399,
+"lat": -26.068,
+"where": "41"
+},
+{
+"name": "Planaltina do Paraná",
+"hex": [
+35,
+19
+],
+"lon": -52.9654,
+"lat": -23.0899,
+"where": "41"
+},
+{
+"name": "Planalto",
+"hex": [
+25,
+65
+],
+"lon": -53.7264,
+"lat": -25.7289,
+"where": "41"
+},
+{
+"name": "Porto Amazonas",
+"hex": [
+78,
+61
+],
+"lon": -49.8881,
+"lat": -25.529,
+"where": "41"
+},
+{
+"name": "Porto Barreiro",
+"hex": [
+43,
+62
+],
+"lon": -52.3743,
+"lat": -25.5902,
+"where": "41"
+},
+{
+"name": "Porto Rico",
+"hex": [
+30,
+14
+],
+"lon": -53.3325,
+"lat": -22.8364,
+"where": "41"
+},
+{
+"name": "Porto Vitória",
+"hex": [
+59,
+74
+],
+"lon": -51.2205,
+"lat": -26.2407,
+"where": "41"
+},
+{
+"name": "Prado Ferreira",
+"hex": [
+57,
+17
+],
+"lon": -51.4024,
+"lat": -23.0284,
+"where": "41"
+},
+{
+"name": "Pranchita",
+"hex": [
+25,
+69
+],
+"lon": -53.7222,
+"lat": -25.9729,
+"where": "41"
+},
+{
+"name": "Presidente Castelo Branco",
+"hex": [
+46,
+22
+],
+"lon": -52.1654,
+"lat": -23.2648,
+"where": "41"
+},
+{
+"name": "Primeiro de Maio",
+"hex": [
+61,
+14
+],
+"lon": -51.0562,
+"lat": -22.8578,
+"where": "41"
+},
+{
+"name": "Pérola",
+"hex": [
+25,
+31
+],
+"lon": -53.7056,
+"lat": -23.8222,
+"where": "41"
+},
+{
+"name": "Pérola d'Oeste",
+"hex": [
+24,
+67
+],
+"lon": -53.7622,
+"lat": -25.8465,
+"where": "41"
+},
+{
+"name": "Quarto Centenário",
+"hex": [
+32,
+40
+],
+"lon": -53.1757,
+"lat": -24.3217,
+"where": "41"
+},
+{
+"name": "Quatiguá",
+"hex": [
+76,
+27
+],
+"lon": -49.978,
+"lat": -23.5561,
+"where": "41"
+},
+{
+"name": "Quatro Barras",
+"hex": [
+90,
+59
+],
+"lon": -49.0192,
+"lat": -25.3743,
+"where": "41"
+},
+{
+"name": "Quatro Pontes",
+"hex": [
+21,
+44
+],
+"lon": -53.9642,
+"lat": -24.572,
+"where": "41"
+},
+{
+"name": "Querência do Norte",
+"hex": [
+27,
+18
+],
+"lon": -53.5321,
+"lat": -23.0708,
+"where": "41"
+},
+{
+"name": "Quinta do Sol",
+"hex": [
+47,
+31
+],
+"lon": -52.1237,
+"lat": -23.8232,
+"where": "41"
+},
+{
+"name": "Quitandinha",
+"hex": [
+82,
+68
+],
+"lon": -49.5238,
+"lat": -25.9195,
+"where": "41"
+},
+{
+"name": "Ramilândia",
+"hex": [
+19,
+54
+],
+"lon": -54.0837,
+"lat": -25.0953,
+"where": "41"
+},
+{
+"name": "Rancho Alegre",
+"hex": [
+63,
+18
+],
+"lon": -50.9303,
+"lat": -23.0642,
+"where": "41"
+},
+{
+"name": "Rancho Alegre D'Oeste",
+"hex": [
+36,
+39
+],
+"lon": -52.9321,
+"lat": -24.2694,
+"where": "41"
+},
+{
+"name": "Renascença",
+"hex": [
+35,
+73
+],
+"lon": -52.958,
+"lat": -26.2202,
+"where": "41"
+},
+{
+"name": "Reserva do Iguaçu",
+"hex": [
+49,
+67
+],
+"lon": -51.9782,
+"lat": -25.8808,
+"where": "41"
+},
+{
+"name": "Ribeirão Claro",
+"hex": [
+79,
+22
+],
+"lon": -49.7272,
+"lat": -23.2792,
+"where": "41"
+},
+{
+"name": "Ribeirão do Pinhal",
+"hex": [
+71,
+24
+],
+"lon": -50.3696,
+"lat": -23.4224,
+"where": "41"
+},
+{
+"name": "Rio Azul",
+"hex": [
+65,
+65
+],
+"lon": -50.8118,
+"lat": -25.7307,
+"where": "41"
+},
+{
+"name": "Rio Bom",
+"hex": [
+56,
+31
+],
+"lon": -51.4247,
+"lat": -23.7917,
+"where": "41"
+},
+{
+"name": "Rio Bonito do Iguaçu",
+"hex": [
+40,
+62
+],
+"lon": -52.615,
+"lat": -25.5512,
+"where": "41"
+},
+{
+"name": "Rio Branco do Ivaí",
+"hex": [
+58,
+41
+],
+"lon": -51.315,
+"lat": -24.3436,
+"where": "41"
+},
+{
+"name": "Rio Branco do Sul",
+"hex": [
+85,
+53
+],
+"lon": -49.3801,
+"lat": -25.056,
+"where": "41"
+},
+{
+"name": "Roncador",
+"hex": [
+44,
+44
+],
+"lon": -52.2829,
+"lat": -24.5715,
+"where": "41"
+},
+{
+"name": "Rondon",
+"hex": [
+37,
+25
+],
+"lon": -52.8094,
+"lat": -23.4667,
+"where": "41"
+},
+{
+"name": "Rosário do Ivaí",
+"hex": [
+59,
+40
+],
+"lon": -51.1785,
+"lat": -24.3137,
+"where": "41"
+},
+{
+"name": "Sabáudia",
+"hex": [
+54,
+23
+],
+"lon": -51.5789,
+"lat": -23.3473,
+"where": "41"
+},
+{
+"name": "Salgado Filho",
+"hex": [
+29,
+72
+],
+"lon": -53.4108,
+"lat": -26.1333,
+"where": "41"
+},
+{
+"name": "Salto do Itararé",
+"hex": [
+80,
+28
+],
+"lon": -49.7037,
+"lat": -23.6211,
+"where": "41"
+},
+{
+"name": "Salto do Lontra",
+"hex": [
+31,
+66
+],
+"lon": -53.2453,
+"lat": -25.7741,
+"where": "41"
+},
+{
+"name": "Santa Amélia",
+"hex": [
+70,
+22
+],
+"lon": -50.4096,
+"lat": -23.2547,
+"where": "41"
+},
+{
+"name": "Santa Cecília do Pavão",
+"hex": [
+65,
+27
+],
+"lon": -50.8037,
+"lat": -23.5423,
+"where": "41"
+},
+{
+"name": "Santa Cruz de Monte Castelo",
+"hex": [
+29,
+18
+],
+"lon": -53.3699,
+"lat": -23.079,
+"where": "41"
+},
+{
+"name": "Santa Fé",
+"hex": [
+50,
+18
+],
+"lon": -51.8356,
+"lat": -23.0666,
+"where": "41"
+},
+{
+"name": "Santa Inês",
+"hex": [
+49,
+12
+],
+"lon": -51.8979,
+"lat": -22.7152,
+"where": "41"
+},
+{
+"name": "Santa Isabel do Ivaí",
+"hex": [
+31,
+19
+],
+"lon": -53.247,
+"lat": -23.1187,
+"where": "41"
+},
+{
+"name": "Santa Izabel do Oeste",
+"hex": [
+28,
+66
+],
+"lon": -53.4222,
+"lat": -25.7762,
+"where": "41"
+},
+{
+"name": "Santa Lúcia",
+"hex": [
+27,
+59
+],
+"lon": -53.5596,
+"lat": -25.3927,
+"where": "41"
+},
+{
+"name": "Santa Maria do Oeste",
+"hex": [
+49,
+50
+],
+"lon": -51.9362,
+"lat": -24.9083,
+"where": "41"
+},
+{
+"name": "Santa Mariana",
+"hex": [
+68,
+18
+],
+"lon": -50.5269,
+"lat": -23.0532,
+"where": "41"
+},
+{
+"name": "Santa Mônica",
+"hex": [
+33,
+19
+],
+"lon": -53.1079,
+"lat": -23.1459,
+"where": "41"
+},
+{
+"name": "Santa Tereza do Oeste",
+"hex": [
+26,
+52
+],
+"lon": -53.6138,
+"lat": -25.0202,
+"where": "41"
+},
+{
+"name": "Santa Terezinha de Itaipu",
+"hex": [
+15,
+60
+],
+"lon": -54.4231,
+"lat": -25.4396,
+"where": "41"
+},
+{
+"name": "Santana do Itararé",
+"hex": [
+81,
+30
+],
+"lon": -49.6292,
+"lat": -23.7484,
+"where": "41"
+},
+{
+"name": "Santo Antônio do Caiuá",
+"hex": [
+43,
+12
+],
+"lon": -52.3512,
+"lat": -22.6999,
+"where": "41"
+},
+{
+"name": "Santo Antônio do Paraíso",
+"hex": [
+67,
+27
+],
+"lon": -50.6403,
+"lat": -23.5863,
+"where": "41"
+},
+{
+"name": "Santo Antônio do Sudoeste",
+"hex": [
+26,
+71
+],
+"lon": -53.6339,
+"lat": -26.0633,
+"where": "41"
+},
+{
+"name": "Santo Inácio",
+"hex": [
+51,
+12
+],
+"lon": -51.8073,
+"lat": -22.7261,
+"where": "41"
+},
+{
+"name": "Sapopema",
+"hex": [
+67,
+32
+],
+"lon": -50.6357,
+"lat": -23.8821,
+"where": "41"
+},
+{
+"name": "Saudade do Iguaçu",
+"hex": [
+40,
+64
+],
+"lon": -52.5912,
+"lat": -25.7092,
+"where": "41"
+},
+{
+"name": "Sengés",
+"hex": [
+84,
+39
+],
+"lon": -49.4432,
+"lat": -24.2627,
+"where": "41"
+},
+{
+"name": "Serranópolis do Iguaçu",
+"hex": [
+20,
+60
+],
+"lon": -54.0244,
+"lat": -25.4774,
+"where": "41"
+},
+{
+"name": "Sertaneja",
+"hex": [
+63,
+16
+],
+"lon": -50.8882,
+"lat": -22.9539,
+"where": "41"
+},
+{
+"name": "Sulina",
+"hex": [
+38,
+64
+],
+"lon": -52.7259,
+"lat": -25.6667,
+"where": "41"
+},
+{
+"name": "São Carlos do Ivaí",
+"hex": [
+42,
+23
+],
+"lon": -52.4704,
+"lat": -23.3704,
+"where": "41"
+},
+{
+"name": "São Jerônimo da Serra",
+"hex": [
+66,
+29
+],
+"lon": -50.7475,
+"lat": -23.7061,
+"where": "41"
+},
+{
+"name": "São Jorge d'Oeste",
+"hex": [
+35,
+64
+],
+"lon": -52.9293,
+"lat": -25.6603,
+"where": "41"
+},
+{
+"name": "São Jorge do Ivaí",
+"hex": [
+44,
+25
+],
+"lon": -52.3463,
+"lat": -23.4337,
+"where": "41"
+},
+{
+"name": "São Jorge do Patrocínio",
+"hex": [
+21,
+30
+],
+"lon": -53.954,
+"lat": -23.723,
+"where": "41"
+},
+{
+"name": "São José da Boa Vista",
+"hex": [
+81,
+33
+],
+"lon": -49.6478,
+"lat": -23.9528,
+"where": "41"
+},
+{
+"name": "São José das Palmeiras",
+"hex": [
+19,
+49
+],
+"lon": -54.119,
+"lat": -24.8151,
+"where": "41"
+},
+{
+"name": "São João",
+"hex": [
+38,
+65
+],
+"lon": -52.7822,
+"lat": -25.7422,
+"where": "41"
+},
+{
+"name": "São João do Caiuá",
+"hex": [
+44,
+14
+],
+"lon": -52.3289,
+"lat": -22.8253,
+"where": "41"
+},
+{
+"name": "São João do Ivaí",
+"hex": [
+51,
+35
+],
+"lon": -51.8378,
+"lat": -24.0018,
+"where": "41"
+},
+{
+"name": "São João do Triunfo",
+"hex": [
+71,
+64
+],
+"lon": -50.3034,
+"lat": -25.6822,
+"where": "41"
+},
+{
+"name": "São Manoel do Paraná",
+"hex": [
+40,
+24
+],
+"lon": -52.6024,
+"lat": -23.3791,
+"where": "41"
+},
+{
+"name": "São Miguel do Iguaçu",
+"hex": [
+17,
+59
+],
+"lon": -54.2659,
+"lat": -25.3962,
+"where": "41"
+},
+{
+"name": "São Pedro do Iguaçu",
+"hex": [
+21,
+50
+],
+"lon": -53.9451,
+"lat": -24.8867,
+"where": "41"
+},
+{
+"name": "São Pedro do Ivaí",
+"hex": [
+50,
+31
+],
+"lon": -51.8827,
+"lat": -23.8292,
+"where": "41"
+},
+{
+"name": "São Pedro do Paraná",
+"hex": [
+32,
+13
+],
+"lon": -53.1756,
+"lat": -22.7815,
+"where": "41"
+},
+{
+"name": "São Sebastião da Amoreira",
+"hex": [
+66,
+25
+],
+"lon": -50.7098,
+"lat": -23.4551,
+"where": "41"
+},
+{
+"name": "São Tomé",
+"hex": [
+40,
+26
+],
+"lon": -52.5784,
+"lat": -23.5219,
+"where": "41"
+},
+{
+"name": "Tamarana",
+"hex": [
+62,
+31
+],
+"lon": -51.0455,
+"lat": -23.816,
+"where": "41"
+},
+{
+"name": "Tamboara",
+"hex": [
+42,
+21
+],
+"lon": -52.4833,
+"lat": -23.2151,
+"where": "41"
+},
+{
+"name": "Tapejara",
+"hex": [
+36,
+28
+],
+"lon": -52.8756,
+"lat": -23.641,
+"where": "41"
+},
+{
+"name": "Tapira",
+"hex": [
+33,
+23
+],
+"lon": -53.1271,
+"lat": -23.3355,
+"where": "41"
+},
+{
+"name": "Teixeira Soares",
+"hex": [
+70,
+58
+],
+"lon": -50.4244,
+"lat": -25.3111,
+"where": "41"
+},
+{
+"name": "Terra Boa",
+"hex": [
+43,
+29
+],
+"lon": -52.3695,
+"lat": -23.6873,
+"where": "41"
+},
+{
+"name": "Terra Roxa",
+"hex": [
+20,
+38
+],
+"lon": -54.0613,
+"lat": -24.1836,
+"where": "41"
+},
+{
+"name": "Tijucas do Sul",
+"hex": [
+88,
+68
+],
+"lon": -49.1089,
+"lat": -25.8863,
+"where": "41"
+},
+{
+"name": "Tomazina",
+"hex": [
+77,
+29
+],
+"lon": -49.9322,
+"lat": -23.7206,
+"where": "41"
+},
+{
+"name": "Três Barras do Paraná",
+"hex": [
+31,
+60
+],
+"lon": -53.231,
+"lat": -25.4464,
+"where": "41"
+},
+{
+"name": "Tunas do Paraná",
+"hex": [
+92,
+51
+],
+"lon": -48.8807,
+"lat": -24.9373,
+"where": "41"
+},
+{
+"name": "Tuneiras do Oeste",
+"hex": [
+36,
+32
+],
+"lon": -52.8822,
+"lat": -23.8599,
+"where": "41"
+},
+{
+"name": "Tupãssi",
+"hex": [
+27,
+46
+],
+"lon": -53.5093,
+"lat": -24.6347,
+"where": "41"
+},
+{
+"name": "Turvo",
+"hex": [
+56,
+51
+],
+"lon": -51.4477,
+"lat": -24.9651,
+"where": "41"
+},
+{
+"name": "Ubiratã",
+"hex": [
+34,
+43
+],
+"lon": -53.0279,
+"lat": -24.5084,
+"where": "41"
+},
+{
+"name": "Uniflor",
+"hex": [
+46,
+18
+],
+"lon": -52.124,
+"lat": -23.078,
+"where": "41"
+},
+{
+"name": "Uraí",
+"hex": [
+65,
+21
+],
+"lon": -50.8343,
+"lat": -23.2107,
+"where": "41"
+},
+{
+"name": "Ventania",
+"hex": [
+72,
+38
+],
+"lon": -50.2691,
+"lat": -24.1902,
+"where": "41"
+},
+{
+"name": "Vera Cruz do Oeste",
+"hex": [
+22,
+52
+],
+"lon": -53.9055,
+"lat": -25.0037,
+"where": "41"
+},
+{
+"name": "Verê",
+"hex": [
+36,
+67
+],
+"lon": -52.9388,
+"lat": -25.8471,
+"where": "41"
+},
+{
+"name": "Virmond",
+"hex": [
+45,
+60
+],
+"lon": -52.2249,
+"lat": -25.4195,
+"where": "41"
+},
+{
+"name": "Vitorino",
+"hex": [
+37,
+74
+],
+"lon": -52.8218,
+"lat": -26.2523,
+"where": "41"
+},
+{
+"name": "Xambrê",
+"hex": [
+26,
+30
+],
+"lon": -53.5691,
+"lat": -23.7481,
+"where": "41"
+},
+{
+"name": "Ângulo",
+"hex": [
+49,
+20
+],
+"lon": -51.9199,
+"lat": -23.1975,
+"where": "41"
+},
+{
+"name": "Agudos",
+"hex": [
+89,
+9
+],
+"lon": -49.0837,
+"lat": -22.5545,
+"where": "35"
+},
+{
+"name": "Alambari",
+"hex": [
+105,
+26
+],
+"lon": -47.867,
+"lat": -23.5471,
+"where": "35"
+},
+{
+"name": "Alvinlândia",
+"hex": [
+80,
+7
+],
+"lon": -49.7578,
+"lat": -22.4495,
+"where": "35"
+},
+{
+"name": "Analândia",
+"hex": [
+108,
+2
+],
+"lon": -47.6763,
+"lat": -22.1207,
+"where": "35"
+},
+{
+"name": "Angatuba",
+"hex": [
+97,
+25
+],
+"lon": -48.4609,
+"lat": -23.4484,
+"where": "35"
+},
+{
+"name": "Anhembi",
+"hex": [
+102,
+13
+],
+"lon": -48.1455,
+"lat": -22.793,
+"where": "35"
+},
+{
+"name": "Anhumas",
+"hex": [
+56,
+6
+],
+"lon": -51.4225,
+"lat": -22.3573,
+"where": "35"
+},
+{
+"name": "Arandu",
+"hex": [
+89,
+20
+],
+"lon": -49.0649,
+"lat": -23.1791,
+"where": "35"
+},
+{
+"name": "Araçoiaba da Serra",
+"hex": [
+108,
+26
+],
+"lon": -47.6481,
+"lat": -23.5415,
+"where": "35"
+},
+{
+"name": "Arealva",
+"hex": [
+90,
+1
+],
+"lon": -48.9887,
+"lat": -22.0797,
+"where": "35"
+},
+{
+"name": "Areiópolis",
+"hex": [
+94,
+10
+],
+"lon": -48.646,
+"lat": -22.617,
+"where": "35"
+},
+{
+"name": "Avaí",
+"hex": [
+86,
+3
+],
+"lon": -49.3203,
+"lat": -22.1929,
+"where": "35"
+},
+{
+"name": "Bariri",
+"hex": [
+93,
+0
+],
+"lon": -48.7334,
+"lat": -22.0581,
+"where": "35"
+},
+{
+"name": "Barra Bonita",
+"hex": [
+96,
+8
+],
+"lon": -48.5573,
+"lat": -22.4761,
+"where": "35"
+},
+{
+"name": "Barra do Chapéu",
+"hex": [
+88,
+42
+],
+"lon": -49.0815,
+"lat": -24.4427,
+"where": "35"
+},
+{
+"name": "Barra do Turvo",
+"hex": [
+97,
+50
+],
+"lon": -48.4245,
+"lat": -24.8765,
+"where": "35"
+},
+{
+"name": "Barão de Antonina",
+"hex": [
+82,
+27
+],
+"lon": -49.5718,
+"lat": -23.5711,
+"where": "35"
+},
+{
+"name": "Bauru",
+"hex": [
+88,
+3
+],
+"lon": -49.1537,
+"lat": -22.2393,
+"where": "35"
+},
+{
+"name": "Bernardino de Campos",
+"hex": [
+83,
+17
+],
+"lon": -49.493,
+"lat": -23.0245,
+"where": "35"
+},
+{
+"name": "Bocaina",
+"hex": [
+97,
+1
+],
+"lon": -48.5196,
+"lat": -22.0917,
+"where": "35"
+},
+{
+"name": "Bofete",
+"hex": [
+100,
+19
+],
+"lon": -48.2547,
+"lat": -23.1317,
+"where": "35"
+},
+{
+"name": "Boituva",
+"hex": [
+108,
+22
+],
+"lon": -47.6876,
+"lat": -23.2846,
+"where": "35"
+},
+{
+"name": "Bom Sucesso de Itararé",
+"hex": [
+87,
+40
+],
+"lon": -49.1823,
+"lat": -24.3257,
+"where": "35"
+},
+{
+"name": "Boracéia",
+"hex": [
+92,
+2
+],
+"lon": -48.7873,
+"lat": -22.1694,
+"where": "35"
+},
+{
+"name": "Borebi",
+"hex": [
+90,
+11
+],
+"lon": -49.0167,
+"lat": -22.6855,
+"where": "35"
+},
+{
+"name": "Borá",
+"hex": [
+69,
+4
+],
+"lon": -50.5135,
+"lat": -22.2426,
+"where": "35"
+},
+{
+"name": "Brotas",
+"hex": [
+102,
+4
+],
+"lon": -48.1028,
+"lat": -22.2947,
+"where": "35"
+},
+{
+"name": "Buri",
+"hex": [
+95,
+30
+],
+"lon": -48.5741,
+"lat": -23.7376,
+"where": "35"
+},
+{
+"name": "Cabrália Paulista",
+"hex": [
+85,
+8
+],
+"lon": -49.354,
+"lat": -22.4816,
+"where": "35"
+},
+{
+"name": "Cajati",
+"hex": [
+101,
+48
+],
+"lon": -48.1974,
+"lat": -24.7732,
+"where": "35"
+},
+{
+"name": "Campina do Monte Alegre",
+"hex": [
+97,
+28
+],
+"lon": -48.436,
+"lat": -23.6131,
+"where": "35"
+},
+{
+"name": "Campos Novos Paulista",
+"hex": [
+76,
+11
+],
+"lon": -49.991,
+"lat": -22.6387,
+"where": "35"
+},
+{
+"name": "Canitar",
+"hex": [
+79,
+17
+],
+"lon": -49.7881,
+"lat": -23.0213,
+"where": "35"
+},
+{
+"name": "Capela do Alto",
+"hex": [
+108,
+25
+],
+"lon": -47.727,
+"lat": -23.4727,
+"where": "35"
+},
+{
+"name": "Capivari",
+"hex": [
+111,
+17
+],
+"lon": -47.4946,
+"lat": -22.9849,
+"where": "35"
+},
+{
+"name": "Cerqueira César",
+"hex": [
+87,
+18
+],
+"lon": -49.1552,
+"lat": -23.0808,
+"where": "35"
+},
+{
+"name": "Cerquilho",
+"hex": [
+107,
+20
+],
+"lon": -47.7469,
+"lat": -23.1864,
+"where": "35"
+},
+{
+"name": "Cesário Lange",
+"hex": [
+105,
+21
+],
+"lon": -47.8921,
+"lat": -23.2165,
+"where": "35"
+},
+{
+"name": "Charqueada",
+"hex": [
+107,
+9
+],
+"lon": -47.7451,
+"lat": -22.5266,
+"where": "35"
+},
+{
+"name": "Chavantes",
+"hex": [
+79,
+18
+],
+"lon": -49.7322,
+"lat": -23.0396,
+"where": "35"
+},
+{
+"name": "Conchas",
+"hex": [
+103,
+16
+],
+"lon": -48.0354,
+"lat": -22.96,
+"where": "35"
+},
+{
+"name": "Cordeirópolis",
+"hex": [
+111,
+8
+],
+"lon": -47.4015,
+"lat": -22.4772,
+"where": "35"
+},
+{
+"name": "Coronel Macedo",
+"hex": [
+85,
+28
+],
+"lon": -49.3273,
+"lat": -23.6318,
+"where": "35"
+},
+{
+"name": "Corumbataí",
+"hex": [
+109,
+4
+],
+"lon": -47.5941,
+"lat": -22.2411,
+"where": "35"
+},
+{
+"name": "Cruzália",
+"hex": [
+65,
+12
+],
+"lon": -50.7662,
+"lat": -22.73,
+"where": "35"
+},
+{
+"name": "Cândido Mota",
+"hex": [
+70,
+14
+],
+"lon": -50.4258,
+"lat": -22.8071,
+"where": "35"
+},
+{
+"name": "Dois Córregos",
+"hex": [
+99,
+6
+],
+"lon": -48.3329,
+"lat": -22.401,
+"where": "35"
+},
+{
+"name": "Dourado",
+"hex": [
+99,
+2
+],
+"lon": -48.3235,
+"lat": -22.12,
+"where": "35"
+},
+{
+"name": "Duartina",
+"hex": [
+84,
+6
+],
+"lon": -49.4097,
+"lat": -22.3978,
+"where": "35"
+},
+{
+"name": "Echaporã",
+"hex": [
+73,
+7
+],
+"lon": -50.2093,
+"lat": -22.4205,
+"where": "35"
+},
+{
+"name": "Espírito Santo do Turvo",
+"hex": [
+84,
+11
+],
+"lon": -49.4224,
+"lat": -22.6614,
+"where": "35"
+},
+{
+"name": "Estrela do Norte",
+"hex": [
+53,
+8
+],
+"lon": -51.6652,
+"lat": -22.4845,
+"where": "35"
+},
+{
+"name": "Euclides da Cunha Paulista",
+"hex": [
+40,
+8
+],
+"lon": -52.5873,
+"lat": -22.5098,
+"where": "35"
+},
+{
+"name": "Fartura",
+"hex": [
+83,
+24
+],
+"lon": -49.4999,
+"lat": -23.4003,
+"where": "35"
+},
+{
+"name": "Fernão",
+"hex": [
+82,
+6
+],
+"lon": -49.5441,
+"lat": -22.3726,
+"where": "35"
+},
+{
+"name": "Florínia",
+"hex": [
+67,
+15
+],
+"lon": -50.6811,
+"lat": -22.8684,
+"where": "35"
+},
+{
+"name": "Garça",
+"hex": [
+81,
+3
+],
+"lon": -49.6585,
+"lat": -22.2279,
+"where": "35"
+},
+{
+"name": "Guapiara",
+"hex": [
+96,
+38
+],
+"lon": -48.5371,
+"lat": -24.2127,
+"where": "35"
+},
+{
+"name": "Guareí",
+"hex": [
+101,
+23
+],
+"lon": -48.2146,
+"lat": -23.3782,
+"where": "35"
+},
+{
+"name": "Gália",
+"hex": [
+82,
+5
+],
+"lon": -49.6017,
+"lat": -22.3259,
+"where": "35"
+},
+{
+"name": "Iaras",
+"hex": [
+88,
+14
+],
+"lon": -49.1027,
+"lat": -22.8135,
+"where": "35"
+},
+{
+"name": "Ibirarema",
+"hex": [
+75,
+14
+],
+"lon": -50.0563,
+"lat": -22.802,
+"where": "35"
+},
+{
+"name": "Iepê",
+"hex": [
+61,
+10
+],
+"lon": -51.0586,
+"lat": -22.6325,
+"where": "35"
+},
+{
+"name": "Igaraçu do Tietê",
+"hex": [
+96,
+9
+],
+"lon": -48.565,
+"lat": -22.5416,
+"where": "35"
+},
+{
+"name": "Ilha Comprida",
+"hex": [
+107,
+50
+],
+"lon": -47.7429,
+"lat": -24.8684,
+"where": "35"
+},
+{
+"name": "Indiana",
+"hex": [
+58,
+2
+],
+"lon": -51.2748,
+"lat": -22.1338,
+"where": "35"
+},
+{
+"name": "Ipaussu",
+"hex": [
+81,
+18
+],
+"lon": -49.6109,
+"lat": -23.062,
+"where": "35"
+},
+{
+"name": "Iperó",
+"hex": [
+109,
+24
+],
+"lon": -47.6165,
+"lat": -23.4048,
+"where": "35"
+},
+{
+"name": "Ipeúna",
+"hex": [
+108,
+7
+],
+"lon": -47.7198,
+"lat": -22.4365,
+"where": "35"
+},
+{
+"name": "Iporanga",
+"hex": [
+96,
+43
+],
+"lon": -48.5355,
+"lat": -24.4915,
+"where": "35"
+},
+{
+"name": "Iracemápolis",
+"hex": [
+110,
+10
+],
+"lon": -47.5193,
+"lat": -22.6171,
+"where": "35"
+},
+{
+"name": "Itaberá",
+"hex": [
+88,
+33
+],
+"lon": -49.1244,
+"lat": -23.9064,
+"where": "35"
+},
+{
+"name": "Itapetininga",
+"hex": [
+101,
+28
+],
+"lon": -48.1363,
+"lat": -23.6394,
+"where": "35"
+},
+{
+"name": "Itapirapuã Paulista",
+"hex": [
+86,
+44
+],
+"lon": -49.2264,
+"lat": -24.5567,
+"where": "35"
+},
+{
+"name": "Itaporanga",
+"hex": [
+84,
+28
+],
+"lon": -49.4267,
+"lat": -23.6497,
+"where": "35"
+},
+{
+"name": "Itapuí",
+"hex": [
+94,
+4
+],
+"lon": -48.6983,
+"lat": -22.2498,
+"where": "35"
+},
+{
+"name": "Itatinga",
+"hex": [
+95,
+20
+],
+"lon": -48.5983,
+"lat": -23.1425,
+"where": "35"
+},
+{
+"name": "Itaí",
+"hex": [
+89,
+26
+],
+"lon": -49.0367,
+"lat": -23.4905,
+"where": "35"
+},
+{
+"name": "Itaóca",
+"hex": [
+92,
+45
+],
+"lon": -48.8417,
+"lat": -24.6153,
+"where": "35"
+},
+{
+"name": "Itirapina",
+"hex": [
+106,
+4
+],
+"lon": -47.822,
+"lat": -22.2887,
+"where": "35"
+},
+{
+"name": "Jacupiranga",
+"hex": [
+103,
+48
+],
+"lon": -48.0205,
+"lat": -24.7784,
+"where": "35"
+},
+{
+"name": "Jaú",
+"hex": [
+96,
+5
+],
+"lon": -48.5582,
+"lat": -22.2998,
+"where": "35"
+},
+{
+"name": "João Ramalho",
+"hex": [
+65,
+4
+],
+"lon": -50.7739,
+"lat": -22.2325,
+"where": "35"
+},
+{
+"name": "Jumirim",
+"hex": [
+107,
+19
+],
+"lon": -47.7777,
+"lat": -23.1039,
+"where": "35"
+},
+{
+"name": "Juquiá",
+"hex": [
+108,
+38
+],
+"lon": -47.659,
+"lat": -24.2195,
+"where": "35"
+},
+{
+"name": "Laranjal Paulista",
+"hex": [
+106,
+17
+],
+"lon": -47.8579,
+"lat": -23.0178,
+"where": "35"
+},
+{
+"name": "Lençóis Paulista",
+"hex": [
+93,
+11
+],
+"lon": -48.8103,
+"lat": -22.6707,
+"where": "35"
+},
+{
+"name": "Lucianópolis",
+"hex": [
+82,
+8
+],
+"lon": -49.5552,
+"lat": -22.482,
+"where": "35"
+},
+{
+"name": "Lupércio",
+"hex": [
+79,
+7
+],
+"lon": -49.8283,
+"lat": -22.4422,
+"where": "35"
+},
+{
+"name": "Lutécia",
+"hex": [
+71,
+5
+],
+"lon": -50.3902,
+"lat": -22.3231,
+"where": "35"
+},
+{
+"name": "Macatuba",
+"hex": [
+94,
+7
+],
+"lon": -48.7044,
+"lat": -22.4588,
+"where": "35"
+},
+{
+"name": "Manduri",
+"hex": [
+85,
+18
+],
+"lon": -49.307,
+"lat": -23.046,
+"where": "35"
+},
+{
+"name": "Marabá Paulista",
+"hex": [
+48,
+1
+],
+"lon": -52.0429,
+"lat": -22.1196,
+"where": "35"
+},
+{
+"name": "Maracaí",
+"hex": [
+66,
+11
+],
+"lon": -50.701,
+"lat": -22.6564,
+"where": "35"
+},
+{
+"name": "Martinópolis",
+"hex": [
+61,
+3
+],
+"lon": -51.1299,
+"lat": -22.2009,
+"where": "35"
+},
+{
+"name": "Marília",
+"hex": [
+77,
+3
+],
+"lon": -49.9629,
+"lat": -22.1892,
+"where": "35"
+},
+{
+"name": "Mineiros do Tietê",
+"hex": [
+97,
+8
+],
+"lon": -48.4362,
+"lat": -22.4701,
+"where": "35"
+},
+{
+"name": "Miracatu",
+"hex": [
+111,
+38
+],
+"lon": -47.4229,
+"lat": -24.1939,
+"where": "35"
+},
+{
+"name": "Mirante do Paranapanema",
+"hex": [
+48,
+5
+],
+"lon": -52.0301,
+"lat": -22.3503,
+"where": "35"
+},
+{
+"name": "Mombuca",
+"hex": [
+109,
+16
+],
+"lon": -47.6045,
+"lat": -22.9415,
+"where": "35"
+},
+{
+"name": "Nantes",
+"hex": [
+59,
+10
+],
+"lon": -51.2103,
+"lat": -22.6028,
+"where": "35"
+},
+{
+"name": "Narandiba",
+"hex": [
+55,
+8
+],
+"lon": -51.5032,
+"lat": -22.52,
+"where": "35"
+},
+{
+"name": "Nova Campina",
+"hex": [
+89,
+38
+],
+"lon": -49.0093,
+"lat": -24.2066,
+"where": "35"
+},
+{
+"name": "Ocauçu",
+"hex": [
+77,
+7
+],
+"lon": -49.9381,
+"lat": -22.4333,
+"where": "35"
+},
+{
+"name": "Oriente",
+"hex": [
+74,
+2
+],
+"lon": -50.0906,
+"lat": -22.1431,
+"where": "35"
+},
+{
+"name": "Oscar Bressane",
+"hex": [
+72,
+4
+],
+"lon": -50.2515,
+"lat": -22.2943,
+"where": "35"
+},
+{
+"name": "Paraguaçu Paulista",
+"hex": [
+67,
+8
+],
+"lon": -50.6448,
+"lat": -22.4661,
+"where": "35"
+},
+{
+"name": "Paranapanema",
+"hex": [
+93,
+25
+],
+"lon": -48.7962,
+"lat": -23.4452,
+"where": "35"
+},
+{
+"name": "Pardinho",
+"hex": [
+98,
+19
+],
+"lon": -48.4115,
+"lat": -23.0986,
+"where": "35"
+},
+{
+"name": "Pariquera-Açu",
+"hex": [
+106,
+47
+],
+"lon": -47.8523,
+"lat": -24.6861,
+"where": "35"
+},
+{
+"name": "Paulistânia",
+"hex": [
+86,
+9
+],
+"lon": -49.3114,
+"lat": -22.5699,
+"where": "35"
+},
+{
+"name": "Pederneiras",
+"hex": [
+91,
+4
+],
+"lon": -48.8796,
+"lat": -22.2857,
+"where": "35"
+},
+{
+"name": "Pedrinhas Paulista",
+"hex": [
+65,
+14
+],
+"lon": -50.7909,
+"lat": -22.8128,
+"where": "35"
+},
+{
+"name": "Pereiras",
+"hex": [
+104,
+19
+],
+"lon": -47.9783,
+"lat": -23.1231,
+"where": "35"
+},
+{
+"name": "Piedade",
+"hex": [
+111,
+31
+],
+"lon": -47.4457,
+"lat": -23.7995,
+"where": "35"
+},
+{
+"name": "Pilar do Sul",
+"hex": [
+107,
+32
+],
+"lon": -47.7052,
+"lat": -23.8585,
+"where": "35"
+},
+{
+"name": "Piracicaba",
+"hex": [
+106,
+12
+],
+"lon": -47.8135,
+"lat": -22.7105,
+"where": "35"
+},
+{
+"name": "Pirapozinho",
+"hex": [
+55,
+7
+],
+"lon": -51.5642,
+"lat": -22.4269,
+"where": "35"
+},
+{
+"name": "Piratininga",
+"hex": [
+87,
+7
+],
+"lon": -49.1884,
+"lat": -22.4138,
+"where": "35"
+},
+{
+"name": "Platina",
+"hex": [
+73,
+10
+],
+"lon": -50.2073,
+"lat": -22.6162,
+"where": "35"
+},
+{
+"name": "Pompéia",
+"hex": [
+73,
+0
+],
+"lon": -50.1953,
+"lat": -22.0341,
+"where": "35"
+},
+{
+"name": "Porangaba",
+"hex": [
+102,
+20
+],
+"lon": -48.103,
+"lat": -23.1753,
+"where": "35"
+},
+{
+"name": "Porto Feliz",
+"hex": [
+110,
+21
+],
+"lon": -47.5224,
+"lat": -23.2377,
+"where": "35"
+},
+{
+"name": "Pratânia",
+"hex": [
+94,
+14
+],
+"lon": -48.6838,
+"lat": -22.8181,
+"where": "35"
+},
+{
+"name": "Presidente Alves",
+"hex": [
+83,
+2
+],
+"lon": -49.468,
+"lat": -22.1225,
+"where": "35"
+},
+{
+"name": "Presidente Bernardes",
+"hex": [
+54,
+1
+],
+"lon": -51.6348,
+"lat": -22.1032,
+"where": "35"
+},
+{
+"name": "Quadra",
+"hex": [
+103,
+22
+],
+"lon": -48.0331,
+"lat": -23.3014,
+"where": "35"
+},
+{
+"name": "Quatá",
+"hex": [
+67,
+4
+],
+"lon": -50.637,
+"lat": -22.2315,
+"where": "35"
+},
+{
+"name": "Quintana",
+"hex": [
+71,
+1
+],
+"lon": -50.3422,
+"lat": -22.0785,
+"where": "35"
+},
+{
+"name": "Rafard",
+"hex": [
+109,
+18
+],
+"lon": -47.5816,
+"lat": -23.0453,
+"where": "35"
+},
+{
+"name": "Rancharia",
+"hex": [
+63,
+5
+],
+"lon": -50.9619,
+"lat": -22.3152,
+"where": "35"
+},
+{
+"name": "Regente Feijó",
+"hex": [
+58,
+3
+],
+"lon": -51.3235,
+"lat": -22.198,
+"where": "35"
+},
+{
+"name": "Ribeira",
+"hex": [
+89,
+45
+],
+"lon": -49.0482,
+"lat": -24.6023,
+"where": "35"
+},
+{
+"name": "Ribeirão Bonito",
+"hex": [
+100,
+0
+],
+"lon": -48.2089,
+"lat": -22.0393,
+"where": "35"
+},
+{
+"name": "Ribeirão Branco",
+"hex": [
+93,
+39
+],
+"lon": -48.7881,
+"lat": -24.2522,
+"where": "35"
+},
+{
+"name": "Ribeirão Grande",
+"hex": [
+98,
+38
+],
+"lon": -48.3587,
+"lat": -24.1835,
+"where": "35"
+},
+{
+"name": "Ribeirão do Sul",
+"hex": [
+77,
+13
+],
+"lon": -49.9166,
+"lat": -22.7539,
+"where": "35"
+},
+{
+"name": "Rio Claro",
+"hex": [
+109,
+6
+],
+"lon": -47.5631,
+"lat": -22.3969,
+"where": "35"
+},
+{
+"name": "Rio das Pedras",
+"hex": [
+109,
+14
+],
+"lon": -47.5987,
+"lat": -22.8486,
+"where": "35"
+},
+{
+"name": "Riversul",
+"hex": [
+83,
+32
+],
+"lon": -49.4543,
+"lat": -23.844,
+"where": "35"
+},
+{
+"name": "Rosana",
+"hex": [
+37,
+8
+],
+"lon": -52.8301,
+"lat": -22.4784,
+"where": "35"
+},
+{
+"name": "Saltinho",
+"hex": [
+107,
+14
+],
+"lon": -47.7328,
+"lat": -22.8686,
+"where": "35"
+},
+{
+"name": "Salto Grande",
+"hex": [
+77,
+15
+],
+"lon": -49.9575,
+"lat": -22.8739,
+"where": "35"
+},
+{
+"name": "Salto de Pirapora",
+"hex": [
+109,
+28
+],
+"lon": -47.5897,
+"lat": -23.6598,
+"where": "35"
+},
+{
+"name": "Sandovalina",
+"hex": [
+51,
+7
+],
+"lon": -51.8289,
+"lat": -22.4684,
+"where": "35"
+},
+{
+"name": "Santa Bárbara d'Oeste",
+"hex": [
+111,
+14
+],
+"lon": -47.4312,
+"lat": -22.7962,
+"where": "35"
+},
+{
+"name": "Santa Cruz da Conceição",
+"hex": [
+111,
+1
+],
+"lon": -47.4837,
+"lat": -22.121,
+"where": "35"
+},
+{
+"name": "Santa Gertrudes",
+"hex": [
+110,
+8
+],
+"lon": -47.531,
+"lat": -22.4732,
+"where": "35"
+},
+{
+"name": "Santa Maria da Serra",
+"hex": [
+102,
+9
+],
+"lon": -48.1564,
+"lat": -22.562,
+"where": "35"
+},
+{
+"name": "Santo Anastácio",
+"hex": [
+52,
+0
+],
+"lon": -51.7063,
+"lat": -22.0146,
+"where": "35"
+},
+{
+"name": "Sarapuí",
+"hex": [
+106,
+28
+],
+"lon": -47.7875,
+"lat": -23.6501,
+"where": "35"
+},
+{
+"name": "Sarutaiá",
+"hex": [
+83,
+22
+],
+"lon": -49.4839,
+"lat": -23.2602,
+"where": "35"
+},
+{
+"name": "Sete Barras",
+"hex": [
+104,
+40
+],
+"lon": -47.9424,
+"lat": -24.2947,
+"where": "35"
+},
+{
+"name": "Sorocaba",
+"hex": [
+111,
+25
+],
+"lon": -47.4417,
+"lat": -23.4722,
+"where": "35"
+},
+{
+"name": "São Manuel",
+"hex": [
+96,
+12
+],
+"lon": -48.5249,
+"lat": -22.6965,
+"where": "35"
+},
+{
+"name": "São Miguel Arcanjo",
+"hex": [
+104,
+33
+],
+"lon": -48.0124,
+"lat": -23.9331,
+"where": "35"
+},
+{
+"name": "São Pedro",
+"hex": [
+105,
+9
+],
+"lon": -47.9366,
+"lat": -22.5546,
+"where": "35"
+},
+{
+"name": "São Pedro do Turvo",
+"hex": [
+79,
+12
+],
+"lon": -49.7479,
+"lat": -22.6897,
+"where": "35"
+},
+{
+"name": "Taciba",
+"hex": [
+57,
+8
+],
+"lon": -51.3512,
+"lat": -22.4904,
+"where": "35"
+},
+{
+"name": "Taguaí",
+"hex": [
+85,
+25
+],
+"lon": -49.3861,
+"lat": -23.4674,
+"where": "35"
+},
+{
+"name": "Tapiraí",
+"hex": [
+110,
+35
+],
+"lon": -47.5467,
+"lat": -23.9982,
+"where": "35"
+},
+{
+"name": "Taquarituba",
+"hex": [
+86,
+26
+],
+"lon": -49.2412,
+"lat": -23.5313,
+"where": "35"
+},
+{
+"name": "Taquarivaí",
+"hex": [
+94,
+34
+],
+"lon": -48.6704,
+"lat": -23.9402,
+"where": "35"
+},
+{
+"name": "Tarabai",
+"hex": [
+53,
+6
+],
+"lon": -51.6329,
+"lat": -22.3655,
+"where": "35"
+},
+{
+"name": "Tarumã",
+"hex": [
+68,
+13
+],
+"lon": -50.6106,
+"lat": -22.7763,
+"where": "35"
+},
+{
+"name": "Tatuí",
+"hex": [
+106,
+23
+],
+"lon": -47.8609,
+"lat": -23.3554,
+"where": "35"
+},
+{
+"name": "Tejupá",
+"hex": [
+86,
+23
+],
+"lon": -49.3102,
+"lat": -23.3489,
+"where": "35"
+},
+{
+"name": "Tietê",
+"hex": [
+107,
+18
+],
+"lon": -47.7072,
+"lat": -23.0513,
+"where": "35"
+},
+{
+"name": "Timburi",
+"hex": [
+81,
+20
+],
+"lon": -49.5957,
+"lat": -23.1981,
+"where": "35"
+},
+{
+"name": "Torre de Pedra",
+"hex": [
+101,
+21
+],
+"lon": -48.2069,
+"lat": -23.2511,
+"where": "35"
+},
+{
+"name": "Torrinha",
+"hex": [
+102,
+7
+],
+"lon": -48.165,
+"lat": -22.436,
+"where": "35"
+},
+{
+"name": "Trabiju",
+"hex": [
+98,
+0
+],
+"lon": -48.3569,
+"lat": -22.0306,
+"where": "35"
+},
+{
+"name": "Ubirajara",
+"hex": [
+81,
+9
+],
+"lon": -49.6704,
+"lat": -22.5471,
+"where": "35"
+},
+{
+"name": "Vera Cruz",
+"hex": [
+79,
+3
+],
+"lon": -49.8075,
+"lat": -22.225,
+"where": "35"
+},
+{
+"name": "Votorantim",
+"hex": [
+111,
+28
+],
+"lon": -47.4016,
+"lat": -23.5839,
+"where": "35"
+},
+{
+"name": "Águas de Santa Bárbara",
+"hex": [
+86,
+15
+],
+"lon": -49.2864,
+"lat": -22.8789,
+"where": "35"
+},
+{
+"name": "Águas de São Pedro",
+"hex": [
+105,
+10
+],
+"lon": -47.8775,
+"lat": -22.5981,
+"where": "35"
+},
+{
+"name": "Álvares Machado",
+"hex": [
+55,
+1
+],
+"lon": -51.5261,
+"lat": -22.1213,
+"where": "35"
+},
+{
+"name": "Álvaro de Carvalho",
+"hex": [
+80,
+1
+],
+"lon": -49.7406,
+"lat": -22.0839,
+"where": "35"
+},
+{
+"name": "Óleo",
+"hex": [
+84,
+16
+],
+"lon": -49.3932,
+"lat": -22.972,
+"where": "35"
+},
+{
+"name": "Abelardo Luz",
+"hex": [
+45,
+79
+],
+"lon": -52.2451,
+"lat": -26.5674,
+"where": "42"
+},
+{
+"name": "Anchieta",
+"hex": [
+30,
+79
+],
+"lon": -53.3375,
+"lat": -26.5302,
+"where": "42"
+},
+{
+"name": "Apiúna",
+"hex": [
+85,
+89
+],
+"lon": -49.3571,
+"lat": -27.1195,
+"where": "42"
+},
+{
+"name": "Arabutã",
+"hex": [
+46,
+89
+],
+"lon": -52.1788,
+"lat": -27.1358,
+"where": "42"
+},
+{
+"name": "Araquari",
+"hex": [
+93,
+77
+],
+"lon": -48.7629,
+"lat": -26.4416,
+"where": "42"
+},
+{
+"name": "Arroio Trinta",
+"hex": [
+57,
+86
+],
+"lon": -51.3271,
+"lat": -26.9254,
+"where": "42"
+},
+{
+"name": "Arvoredo",
+"hex": [
+42,
+88
+],
+"lon": -52.4332,
+"lat": -27.0655,
+"where": "42"
+},
+{
+"name": "Ascurra",
+"hex": [
+84,
+86
+],
+"lon": -49.3869,
+"lat": -26.9675,
+"where": "42"
+},
+{
+"name": "Balneário Barra do Sul",
+"hex": [
+94,
+78
+],
+"lon": -48.6468,
+"lat": -26.4659,
+"where": "42"
+},
+{
+"name": "Balneário Camboriú",
+"hex": [
+95,
+87
+],
+"lon": -48.6114,
+"lat": -27.0082,
+"where": "42"
+},
+{
+"name": "Balneário Piçarras",
+"hex": [
+94,
+83
+],
+"lon": -48.7291,
+"lat": -26.7594,
+"where": "42"
+},
+{
+"name": "Bandeirante",
+"hex": [
+26,
+83
+],
+"lon": -53.6625,
+"lat": -26.7653,
+"where": "42"
+},
+{
+"name": "Barra Velha",
+"hex": [
+94,
+81
+],
+"lon": -48.7197,
+"lat": -26.649,
+"where": "42"
+},
+{
+"name": "Bela Vista do Toldo",
+"hex": [
+69,
+77
+],
+"lon": -50.5028,
+"lat": -26.4355,
+"where": "42"
+},
+{
+"name": "Belmonte",
+"hex": [
+26,
+84
+],
+"lon": -53.6103,
+"lat": -26.8528,
+"where": "42"
+},
+{
+"name": "Benedito Novo",
+"hex": [
+84,
+83
+],
+"lon": -49.4229,
+"lat": -26.7938,
+"where": "42"
+},
+{
+"name": "Bom Jesus",
+"hex": [
+43,
+83
+],
+"lon": -52.3866,
+"lat": -26.736,
+"where": "42"
+},
+{
+"name": "Bom Jesus do Oeste",
+"hex": [
+33,
+82
+],
+"lon": -53.095,
+"lat": -26.6833,
+"where": "42"
+},
+{
+"name": "Bombinhas",
+"hex": [
+96,
+90
+],
+"lon": -48.5155,
+"lat": -27.1673,
+"where": "42"
+},
+{
+"name": "Botuverá",
+"hex": [
+88,
+91
+],
+"lon": -49.1102,
+"lat": -27.221,
+"where": "42"
+},
+{
+"name": "Caibi",
+"hex": [
+31,
+88
+],
+"lon": -53.2517,
+"lat": -27.0265,
+"where": "42"
+},
+{
+"name": "Calmon",
+"hex": [
+62,
+81
+],
+"lon": -51.0282,
+"lat": -26.6315,
+"where": "42"
+},
+{
+"name": "Camboriú",
+"hex": [
+94,
+88
+],
+"lon": -48.6965,
+"lat": -27.0644,
+"where": "42"
+},
+{
+"name": "Campo Alegre",
+"hex": [
+86,
+72
+],
+"lon": -49.2482,
+"lat": -26.126,
+"where": "42"
+},
+{
+"name": "Campo Erê",
+"hex": [
+32,
+78
+],
+"lon": -53.1438,
+"lat": -26.4592,
+"where": "42"
+},
+{
+"name": "Canelinha",
+"hex": [
+93,
+91
+],
+"lon": -48.7852,
+"lat": -27.2439,
+"where": "42"
+},
+{
+"name": "Caxambu do Sul",
+"hex": [
+35,
+90
+],
+"lon": -52.9117,
+"lat": -27.1508,
+"where": "42"
+},
+{
+"name": "Cordilheira Alta",
+"hex": [
+40,
+87
+],
+"lon": -52.6547,
+"lat": -26.9772,
+"where": "42"
+},
+{
+"name": "Coronel Freitas",
+"hex": [
+39,
+85
+],
+"lon": -52.7137,
+"lat": -26.8822,
+"where": "42"
+},
+{
+"name": "Coronel Martins",
+"hex": [
+39,
+79
+],
+"lon": -52.6689,
+"lat": -26.5423,
+"where": "42"
+},
+{
+"name": "Corupá",
+"hex": [
+85,
+77
+],
+"lon": -49.3402,
+"lat": -26.4276,
+"where": "42"
+},
+{
+"name": "Cunha Porã",
+"hex": [
+32,
+85
+],
+"lon": -53.1998,
+"lat": -26.876,
+"where": "42"
+},
+{
+"name": "Cunhataí",
+"hex": [
+33,
+87
+],
+"lon": -53.0909,
+"lat": -26.9751,
+"where": "42"
+},
+{
+"name": "Descanso",
+"hex": [
+28,
+85
+],
+"lon": -53.4843,
+"lat": -26.8596,
+"where": "42"
+},
+{
+"name": "Dona Emma",
+"hex": [
+79,
+87
+],
+"lon": -49.7974,
+"lat": -26.9858,
+"where": "42"
+},
+{
+"name": "Doutor Pedrinho",
+"hex": [
+82,
+82
+],
+"lon": -49.5655,
+"lat": -26.7111,
+"where": "42"
+},
+{
+"name": "Entre Rios",
+"hex": [
+40,
+82
+],
+"lon": -52.5831,
+"lat": -26.7362,
+"where": "42"
+},
+{
+"name": "Faxinal dos Guedes",
+"hex": [
+45,
+85
+],
+"lon": -52.253,
+"lat": -26.8442,
+"where": "42"
+},
+{
+"name": "Flor do Sertão",
+"hex": [
+30,
+83
+],
+"lon": -53.3295,
+"lat": -26.7578,
+"where": "42"
+},
+{
+"name": "Formosa do Sul",
+"hex": [
+38,
+81
+],
+"lon": -52.7906,
+"lat": -26.6357,
+"where": "42"
+},
+{
+"name": "Fraiburgo",
+"hex": [
+64,
+87
+],
+"lon": -50.8788,
+"lat": -27.0278,
+"where": "42"
+},
+{
+"name": "Frei Rogério",
+"hex": [
+66,
+91
+],
+"lon": -50.7724,
+"lat": -27.2101,
+"where": "42"
+},
+{
+"name": "Galvão",
+"hex": [
+39,
+77
+],
+"lon": -52.6682,
+"lat": -26.4449,
+"where": "42"
+},
+{
+"name": "Garuva",
+"hex": [
+92,
+71
+],
+"lon": -48.8809,
+"lat": -26.0619,
+"where": "42"
+},
+{
+"name": "Gaspar",
+"hex": [
+90,
+86
+],
+"lon": -48.9384,
+"lat": -26.9199,
+"where": "42"
+},
+{
+"name": "Guabiruba",
+"hex": [
+90,
+89
+],
+"lon": -49.0131,
+"lat": -27.1099,
+"where": "42"
+},
+{
+"name": "Guaraciaba",
+"hex": [
+27,
+80
+],
+"lon": -53.5542,
+"lat": -26.5798,
+"where": "42"
+},
+{
+"name": "Guaramirim",
+"hex": [
+90,
+78
+],
+"lon": -48.9563,
+"lat": -26.4737,
+"where": "42"
+},
+{
+"name": "Guarujá do Sul",
+"hex": [
+28,
+77
+],
+"lon": -53.4872,
+"lat": -26.3996,
+"where": "42"
+},
+{
+"name": "Guatambú",
+"hex": [
+38,
+89
+],
+"lon": -52.7801,
+"lat": -27.1104,
+"where": "42"
+},
+{
+"name": "Herval d'Oeste",
+"hex": [
+56,
+90
+],
+"lon": -51.415,
+"lat": -27.1817,
+"where": "42"
+},
+{
+"name": "Ibiam",
+"hex": [
+59,
+91
+],
+"lon": -51.222,
+"lat": -27.2095,
+"where": "42"
+},
+{
+"name": "Ibicaré",
+"hex": [
+57,
+89
+],
+"lon": -51.3766,
+"lat": -27.115,
+"where": "42"
+},
+{
+"name": "Ibirama",
+"hex": [
+83,
+87
+],
+"lon": -49.5332,
+"lat": -27.0132,
+"where": "42"
+},
+{
+"name": "Ilhota",
+"hex": [
+92,
+85
+],
+"lon": -48.8372,
+"lat": -26.8666,
+"where": "42"
+},
+{
+"name": "Indaial",
+"hex": [
+87,
+87
+],
+"lon": -49.2314,
+"lat": -26.9983,
+"where": "42"
+},
+{
+"name": "Iomerê",
+"hex": [
+58,
+87
+],
+"lon": -51.2804,
+"lat": -26.9767,
+"where": "42"
+},
+{
+"name": "Iporã do Oeste",
+"hex": [
+28,
+87
+],
+"lon": -53.5169,
+"lat": -27.0125,
+"where": "42"
+},
+{
+"name": "Ipuaçu",
+"hex": [
+42,
+82
+],
+"lon": -52.4698,
+"lat": -26.6911,
+"where": "42"
+},
+{
+"name": "Ipumirim",
+"hex": [
+46,
+88
+],
+"lon": -52.1694,
+"lat": -27.0422,
+"where": "42"
+},
+{
+"name": "Iraceminha",
+"hex": [
+30,
+85
+],
+"lon": -53.3392,
+"lat": -26.855,
+"where": "42"
+},
+{
+"name": "Irani",
+"hex": [
+49,
+88
+],
+"lon": -51.9101,
+"lat": -27.0284,
+"where": "42"
+},
+{
+"name": "Irineópolis",
+"hex": [
+65,
+76
+],
+"lon": -50.7703,
+"lat": -26.3572,
+"where": "42"
+},
+{
+"name": "Itaiópolis",
+"hex": [
+78,
+79
+],
+"lon": -49.8692,
+"lat": -26.5075,
+"where": "42"
+},
+{
+"name": "Itapema",
+"hex": [
+95,
+89
+],
+"lon": -48.6419,
+"lat": -27.1062,
+"where": "42"
+},
+{
+"name": "Itapiranga",
+"hex": [
+25,
+89
+],
+"lon": -53.7267,
+"lat": -27.1134,
+"where": "42"
+},
+{
+"name": "Itá",
+"hex": [
+44,
+91
+],
+"lon": -52.3453,
+"lat": -27.2493,
+"where": "42"
+},
+{
+"name": "Jaborá",
+"hex": [
+51,
+90
+],
+"lon": -51.765,
+"lat": -27.1426,
+"where": "42"
+},
+{
+"name": "Jardinópolis",
+"hex": [
+36,
+82
+],
+"lon": -52.8658,
+"lat": -26.7236,
+"where": "42"
+},
+{
+"name": "José Boiteux",
+"hex": [
+81,
+85
+],
+"lon": -49.6289,
+"lat": -26.8543,
+"where": "42"
+},
+{
+"name": "Jupiá",
+"hex": [
+39,
+77
+],
+"lon": -52.7143,
+"lat": -26.4046,
+"where": "42"
+},
+{
+"name": "Lajeado Grande",
+"hex": [
+41,
+85
+],
+"lon": -52.5407,
+"lat": -26.8486,
+"where": "42"
+},
+{
+"name": "Laurentino",
+"hex": [
+80,
+91
+],
+"lon": -49.7261,
+"lat": -27.205,
+"where": "42"
+},
+{
+"name": "Lebon Régis",
+"hex": [
+66,
+85
+],
+"lon": -50.7135,
+"lat": -26.8806,
+"where": "42"
+},
+{
+"name": "Lindóia do Sul",
+"hex": [
+47,
+88
+],
+"lon": -52.0589,
+"lat": -27.046,
+"where": "42"
+},
+{
+"name": "Lontras",
+"hex": [
+83,
+91
+],
+"lon": -49.505,
+"lat": -27.1913,
+"where": "42"
+},
+{
+"name": "Luiz Alves",
+"hex": [
+91,
+82
+],
+"lon": -48.8892,
+"lat": -26.7231,
+"where": "42"
+},
+{
+"name": "Luzerna",
+"hex": [
+56,
+89
+],
+"lon": -51.4955,
+"lat": -27.0975,
+"where": "42"
+},
+{
+"name": "Macieira",
+"hex": [
+57,
+84
+],
+"lon": -51.3558,
+"lat": -26.7993,
+"where": "42"
+},
+{
+"name": "Major Vieira",
+"hex": [
+71,
+78
+],
+"lon": -50.3423,
+"lat": -26.5089,
+"where": "42"
+},
+{
+"name": "Maravilha",
+"hex": [
+32,
+83
+],
+"lon": -53.202,
+"lat": -26.7521,
+"where": "42"
+},
+{
+"name": "Marema",
+"hex": [
+39,
+84
+],
+"lon": -52.6338,
+"lat": -26.8081,
+"where": "42"
+},
+{
+"name": "Massaranduba",
+"hex": [
+90,
+81
+],
+"lon": -48.9956,
+"lat": -26.6434,
+"where": "42"
+},
+{
+"name": "Matos Costa",
+"hex": [
+60,
+78
+],
+"lon": -51.1436,
+"lat": -26.4973,
+"where": "42"
+},
+{
+"name": "Mirim Doce",
+"hex": [
+73,
+90
+],
+"lon": -50.1711,
+"lat": -27.1752,
+"where": "42"
+},
+{
+"name": "Modelo",
+"hex": [
+34,
+83
+],
+"lon": -53.0589,
+"lat": -26.7767,
+"where": "42"
+},
+{
+"name": "Mondaí",
+"hex": [
+28,
+89
+],
+"lon": -53.4565,
+"lat": -27.1061,
+"where": "42"
+},
+{
+"name": "Monte Carlo",
+"hex": [
+63,
+90
+],
+"lon": -50.9257,
+"lat": -27.1975,
+"where": "42"
+},
+{
+"name": "Monte Castelo",
+"hex": [
+72,
+81
+],
+"lon": -50.3242,
+"lat": -26.6607,
+"where": "42"
+},
+{
+"name": "Navegantes",
+"hex": [
+93,
+84
+],
+"lon": -48.7505,
+"lat": -26.8281,
+"where": "42"
+},
+{
+"name": "Nova Erechim",
+"hex": [
+36,
+85
+],
+"lon": -52.9161,
+"lat": -26.912,
+"where": "42"
+},
+{
+"name": "Nova Itaberaba",
+"hex": [
+37,
+86
+],
+"lon": -52.832,
+"lat": -26.9524,
+"where": "42"
+},
+{
+"name": "Novo Horizonte",
+"hex": [
+37,
+78
+],
+"lon": -52.7679,
+"lat": -26.501,
+"where": "42"
+},
+{
+"name": "Ouro Verde",
+"hex": [
+44,
+82
+],
+"lon": -52.2727,
+"lat": -26.7097,
+"where": "42"
+},
+{
+"name": "Paial",
+"hex": [
+42,
+91
+],
+"lon": -52.4799,
+"lat": -27.2127,
+"where": "42"
+},
+{
+"name": "Palma Sola",
+"hex": [
+30,
+76
+],
+"lon": -53.3265,
+"lat": -26.3836,
+"where": "42"
+},
+{
+"name": "Palmitos",
+"hex": [
+32,
+88
+],
+"lon": -53.1573,
+"lat": -27.0808,
+"where": "42"
+},
+{
+"name": "Papanduva",
+"hex": [
+74,
+79
+],
+"lon": -50.1457,
+"lat": -26.512,
+"where": "42"
+},
+{
+"name": "Paraíso",
+"hex": [
+26,
+81
+],
+"lon": -53.6561,
+"lat": -26.6622,
+"where": "42"
+},
+{
+"name": "Passos Maia",
+"hex": [
+49,
+82
+],
+"lon": -51.9532,
+"lat": -26.7045,
+"where": "42"
+},
+{
+"name": "Penha",
+"hex": [
+94,
+84
+],
+"lon": -48.6477,
+"lat": -26.8083,
+"where": "42"
+},
+{
+"name": "Pinhalzinho",
+"hex": [
+35,
+84
+],
+"lon": -52.9784,
+"lat": -26.8166,
+"where": "42"
+},
+{
+"name": "Pinheiro Preto",
+"hex": [
+59,
+88
+],
+"lon": -51.2249,
+"lat": -27.0547,
+"where": "42"
+},
+{
+"name": "Planalto Alegre",
+"hex": [
+36,
+88
+],
+"lon": -52.87,
+"lat": -27.0383,
+"where": "42"
+},
+{
+"name": "Pomerode",
+"hex": [
+87,
+82
+],
+"lon": -49.1728,
+"lat": -26.725,
+"where": "42"
+},
+{
+"name": "Ponte Alta do Norte",
+"hex": [
+69,
+90
+],
+"lon": -50.4507,
+"lat": -27.181,
+"where": "42"
+},
+{
+"name": "Ponte Serrada",
+"hex": [
+49,
+85
+],
+"lon": -51.9628,
+"lat": -26.8581,
+"where": "42"
+},
+{
+"name": "Porto Belo",
+"hex": [
+95,
+90
+],
+"lon": -48.6056,
+"lat": -27.1651,
+"where": "42"
+},
+{
+"name": "Presidente Castello Branco",
+"hex": [
+51,
+91
+],
+"lon": -51.7871,
+"lat": -27.2377,
+"where": "42"
+},
+{
+"name": "Presidente Getúlio",
+"hex": [
+81,
+88
+],
+"lon": -49.6429,
+"lat": -27.0365,
+"where": "42"
+},
+{
+"name": "Princesa",
+"hex": [
+26,
+77
+],
+"lon": -53.6129,
+"lat": -26.4274,
+"where": "42"
+},
+{
+"name": "Quilombo",
+"hex": [
+38,
+82
+],
+"lon": -52.7228,
+"lat": -26.7378,
+"where": "42"
+},
+{
+"name": "Rio das Antas",
+"hex": [
+61,
+86
+],
+"lon": -51.0441,
+"lat": -26.9114,
+"where": "42"
+},
+{
+"name": "Rio do Campo",
+"hex": [
+74,
+86
+],
+"lon": -50.146,
+"lat": -26.9116,
+"where": "42"
+},
+{
+"name": "Rio do Oeste",
+"hex": [
+78,
+90
+],
+"lon": -49.815,
+"lat": -27.1437,
+"where": "42"
+},
+{
+"name": "Rio do Sul",
+"hex": [
+81,
+90
+],
+"lon": -49.6366,
+"lat": -27.1821,
+"where": "42"
+},
+{
+"name": "Rio dos Cedros",
+"hex": [
+85,
+81
+],
+"lon": -49.3581,
+"lat": -26.629,
+"where": "42"
+},
+{
+"name": "Riqueza",
+"hex": [
+30,
+87
+],
+"lon": -53.3423,
+"lat": -26.9827,
+"where": "42"
+},
+{
+"name": "Rodeio",
+"hex": [
+85,
+85
+],
+"lon": -49.3593,
+"lat": -26.8817,
+"where": "42"
+},
+{
+"name": "Romelândia",
+"hex": [
+30,
+81
+],
+"lon": -53.3217,
+"lat": -26.6524,
+"where": "42"
+},
+{
+"name": "Salete",
+"hex": [
+76,
+87
+],
+"lon": -50.0123,
+"lat": -26.9564,
+"where": "42"
+},
+{
+"name": "Salto Veloso",
+"hex": [
+56,
+85
+],
+"lon": -51.4265,
+"lat": -26.8923,
+"where": "42"
+},
+{
+"name": "Santa Cecília",
+"hex": [
+70,
+85
+],
+"lon": -50.4238,
+"lat": -26.8837,
+"where": "42"
+},
+{
+"name": "Santa Terezinha",
+"hex": [
+76,
+81
+],
+"lon": -49.9905,
+"lat": -26.6692,
+"where": "42"
+},
+{
+"name": "Santa Terezinha do Progresso",
+"hex": [
+32,
+80
+],
+"lon": -53.1687,
+"lat": -26.5834,
+"where": "42"
+},
+{
+"name": "Santiago do Sul",
+"hex": [
+39,
+81
+],
+"lon": -52.6946,
+"lat": -26.628,
+"where": "42"
+},
+{
+"name": "Saudades",
+"hex": [
+34,
+85
+],
+"lon": -53.0301,
+"lat": -26.8868,
+"where": "42"
+},
+{
+"name": "Schroeder",
+"hex": [
+89,
+76
+],
+"lon": -49.062,
+"lat": -26.357,
+"where": "42"
+},
+{
+"name": "Seara",
+"hex": [
+43,
+90
+],
+"lon": -52.3706,
+"lat": -27.1323,
+"where": "42"
+},
+{
+"name": "Serra Alta",
+"hex": [
+34,
+82
+],
+"lon": -53.0234,
+"lat": -26.6939,
+"where": "42"
+},
+{
+"name": "Sul Brasil",
+"hex": [
+35,
+82
+],
+"lon": -52.9384,
+"lat": -26.6979,
+"where": "42"
+},
+{
+"name": "São Bernardino",
+"hex": [
+34,
+78
+],
+"lon": -52.9971,
+"lat": -26.4908,
+"where": "42"
+},
+{
+"name": "São Carlos",
+"hex": [
+34,
+88
+],
+"lon": -53.0314,
+"lat": -27.0284,
+"where": "42"
+},
+{
+"name": "São Domingos",
+"hex": [
+41,
+79
+],
+"lon": -52.5433,
+"lat": -26.5372,
+"where": "42"
+},
+{
+"name": "São José do Cedro",
+"hex": [
+27,
+78
+],
+"lon": -53.4908,
+"lat": -26.4773,
+"where": "42"
+},
+{
+"name": "São João do Itaperiú",
+"hex": [
+92,
+80
+],
+"lon": -48.7984,
+"lat": -26.5957,
+"where": "42"
+},
+{
+"name": "São João do Oeste",
+"hex": [
+26,
+89
+],
+"lon": -53.5992,
+"lat": -27.0876,
+"where": "42"
+},
+{
+"name": "São Lourenço do Oeste",
+"hex": [
+36,
+78
+],
+"lon": -52.9046,
+"lat": -26.4711,
+"where": "42"
+},
+{
+"name": "São Miguel da Boa Vista",
+"hex": [
+31,
+82
+],
+"lon": -53.2403,
+"lat": -26.6878,
+"where": "42"
+},
+{
+"name": "Taió",
+"hex": [
+75,
+89
+],
+"lon": -50.1042,
+"lat": -27.0908,
+"where": "42"
+},
+{
+"name": "Tangará",
+"hex": [
+61,
+90
+],
+"lon": -51.0914,
+"lat": -27.1499,
+"where": "42"
+},
+{
+"name": "Tigrinhos",
+"hex": [
+32,
+82
+],
+"lon": -53.1516,
+"lat": -26.6765,
+"where": "42"
+},
+{
+"name": "Tijucas",
+"hex": [
+94,
+91
+],
+"lon": -48.6783,
+"lat": -27.2434,
+"where": "42"
+},
+{
+"name": "Timbó",
+"hex": [
+86,
+84
+],
+"lon": -49.2648,
+"lat": -26.8154,
+"where": "42"
+},
+{
+"name": "Timbó Grande",
+"hex": [
+67,
+81
+],
+"lon": -50.6659,
+"lat": -26.6389,
+"where": "42"
+},
+{
+"name": "Treze Tílias",
+"hex": [
+55,
+86
+],
+"lon": -51.4887,
+"lat": -26.9377,
+"where": "42"
+},
+{
+"name": "Três Barras",
+"hex": [
+73,
+73
+],
+"lon": -50.2427,
+"lat": -26.1689,
+"where": "42"
+},
+{
+"name": "Tunápolis",
+"hex": [
+26,
+87
+],
+"lon": -53.638,
+"lat": -26.9892,
+"where": "42"
+},
+{
+"name": "União do Oeste",
+"hex": [
+37,
+83
+],
+"lon": -52.8598,
+"lat": -26.7907,
+"where": "42"
+},
+{
+"name": "Vargem Bonita",
+"hex": [
+52,
+86
+],
+"lon": -51.7318,
+"lat": -26.944,
+"where": "42"
+},
+{
+"name": "Vargeão",
+"hex": [
+46,
+84
+],
+"lon": -52.1704,
+"lat": -26.8008,
+"where": "42"
+},
+{
+"name": "Videira",
+"hex": [
+60,
+87
+],
+"lon": -51.1374,
+"lat": -26.9858,
+"where": "42"
+},
+{
+"name": "Vitor Meireles",
+"hex": [
+78,
+84
+],
+"lon": -49.8412,
+"lat": -26.8162,
+"where": "42"
+},
+{
+"name": "Witmarsum",
+"hex": [
+77,
+86
+],
+"lon": -49.875,
+"lat": -26.9427,
+"where": "42"
+},
+{
+"name": "Xavantina",
+"hex": [
+44,
+87
+],
+"lon": -52.329,
+"lat": -27.0135,
+"where": "42"
+},
+{
+"name": "Xaxim",
+"hex": [
+41,
+87
+],
+"lon": -52.5204,
+"lat": -26.9779,
+"where": "42"
+},
+{
+"name": "Água Doce",
+"hex": [
+54,
+84
+],
+"lon": -51.5646,
+"lat": -26.816,
+"where": "42"
+},
+{
+"name": "Águas Frias",
+"hex": [
+36,
+84
+],
+"lon": -52.8595,
+"lat": -26.8473,
+"where": "42"
+},
+{
+"name": "Águas de Chapecó",
+"hex": [
+35,
+88
+],
+"lon": -52.9384,
+"lat": -27.0508,
+"where": "42"
+},
+{
+"name": "Amambai",
+"hex": [
+7,
+21
+],
+"lon": -55.0107,
+"lat": -23.2174,
+"where": "50"
+},
+{
+"name": "Anaurilândia",
+"hex": [
+37,
+2
+],
+"lon": -52.7648,
+"lat": -22.163,
+"where": "50"
+},
+{
+"name": "Angélica",
+"hex": [
+22,
+0
+],
+"lon": -53.8892,
+"lat": -22.055,
+"where": "50"
+},
+{
+"name": "Aral Moreira",
+"hex": [
+0,
+16
+],
+"lon": -55.4623,
+"lat": -22.9763,
+"where": "50"
+},
+{
+"name": "Batayporã",
+"hex": [
+32,
+6
+],
+"lon": -53.1669,
+"lat": -22.3828,
+"where": "50"
+},
+{
+"name": "Caarapó",
+"hex": [
+8,
+10
+],
+"lon": -54.9129,
+"lat": -22.6273,
+"where": "50"
+},
+{
+"name": "Coronel Sapucaia",
+"hex": [
+2,
+23
+],
+"lon": -55.3756,
+"lat": -23.3302,
+"where": "50"
+},
+{
+"name": "Deodápolis",
+"hex": [
+19,
+2
+],
+"lon": -54.1147,
+"lat": -22.1406,
+"where": "50"
+},
+{
+"name": "Fátima do Sul",
+"hex": [
+16,
+5
+],
+"lon": -54.3705,
+"lat": -22.3445,
+"where": "50"
+},
+{
+"name": "Glória de Dourados",
+"hex": [
+18,
+7
+],
+"lon": -54.2216,
+"lat": -22.4333,
+"where": "50"
+},
+{
+"name": "Itaporã",
+"hex": [
+8,
+0
+],
+"lon": -54.8745,
+"lat": -22.0013,
+"where": "50"
+},
+{
+"name": "Japorã",
+"hex": [
+14,
+31
+],
+"lon": -54.5232,
+"lat": -23.8219,
+"where": "50"
+},
+{
+"name": "Jateí",
+"hex": [
+21,
+12
+],
+"lon": -53.9783,
+"lat": -22.7121,
+"where": "50"
+},
+{
+"name": "Juti",
+"hex": [
+13,
+14
+],
+"lon": -54.5648,
+"lat": -22.8131,
+"where": "50"
+},
+{
+"name": "Laguna Carapã",
+"hex": [
+4,
+11
+],
+"lon": -55.238,
+"lat": -22.6506,
+"where": "50"
+},
+{
+"name": "Novo Horizonte do Sul",
+"hex": [
+24,
+10
+],
+"lon": -53.7421,
+"lat": -22.5831,
+"where": "50"
+},
+{
+"name": "Paranhos",
+"hex": [
+2,
+30
+],
+"lon": -55.3054,
+"lat": -23.7276,
+"where": "50"
+},
+{
+"name": "Ponta Porã",
+"hex": [
+0,
+3
+],
+"lon": -55.5284,
+"lat": -22.1985,
+"where": "50"
+},
+{
+"name": "Tacuru",
+"hex": [
+7,
+28
+],
+"lon": -54.9669,
+"lat": -23.6357,
+"where": "50"
+},
+{
+"name": "Taquarussu",
+"hex": [
+29,
+11
+],
+"lon": -53.4168,
+"lat": -22.6744,
+"where": "50"
+},
+{
+"name": "Vicentina",
+"hex": [
+15,
+8
+],
+"lon": -54.4248,
+"lat": -22.489,
+"where": "50"
+}
+]

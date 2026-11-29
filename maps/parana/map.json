@@ -1,0 +1,29 @@
+{
+  "name": "Paraná",
+  "description": "O estado do Paraná com relevo, rios e cidades reais.",
+  "author": "joao",
+  "players": {
+    "default": 6,
+    "homeland": 6,
+    "distant": 0,
+    "min": 4,
+    "max": 8
+  },
+  "latitude": {
+    "top": -22.0,
+    "bottom": -27.2
+  },
+  "wrapX": false,
+  "naturalWonders": 4,
+  "options": {
+    "autoHills": false,
+    "lakes": false,
+    "rivers": true,
+    "features": true,
+    "resources": true,
+    "snow": true,
+    "discoveries": true
+  },
+  "starts": [],
+  "seed": 1
+}
