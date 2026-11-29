@@ -18,7 +18,7 @@ from . import sources
 from .grid import HexGrid
 
 GRID = HexGrid(cols=112, rows=92, hex_km=7.3, lon_west=-55.55, lat_south=-27.25)
-EXAGGERATION = 0.4
+EXAGGERATION = 1.0
 EXTEND_SOURCE = {"Iguaçu (alto)": (-48.98, -25.40)}   # navigable from the Serra do Mar
 FRAME = False         # True = impassable mountain frame beyond STRIP hexes
 WRAP_X = True         # east-west wrap: Paraguay meets the Atlantic across the seam
@@ -106,6 +106,20 @@ def rasterize_line(grid, geom, step_km=1.5):
             seq.append(h)
         if len(seq) > 1:
             out.append(seq)
+    return [_no_loops(s_) for s_ in out if len(_no_loops(s_)) > 1]
+
+
+def _no_loops(seq):
+    """Drop back-and-forth wiggles: when a hex repeats, cut the loop out."""
+    out, pos = [], {}
+    for t in seq:
+        if t in pos:
+            for u in out[pos[t] + 1:]:
+                pos.pop(u, None)
+            out = out[:pos[t] + 1]
+        else:
+            pos[t] = len(out)
+            out.append(t)
     return out
 
 
@@ -542,6 +556,9 @@ def build(dramatic=True, parana_width=2):
             no_river |= {k for k in cells if g.distance(k, hw) <= w["clearRivers"]}
     rivers_out += [{"name": "", "kind": "minor", "path": [txt(k) for k in m if k not in mountains]}
                    for m in minor if not any(k in mountains or k in no_river for k in m)]
+    for rv in rivers_out:                     # no back-and-forth wiggles in any river
+        rv["path"] = [list(t) for t in _no_loops([tuple(t) for t in rv["path"]])]
+    rivers_out = [rv for rv in rivers_out if len(rv["path"]) > 1]
     cities = build_cities(g)
     cities_out = [{"name": c["name"], "hex": [c["hex"][0], g.rows - 1 - c["hex"][1]]} for c in cities]
 
@@ -551,11 +568,13 @@ def build(dramatic=True, parana_width=2):
     from .. import checks
     checks.fix_pockets(proj)
     from .. import elevation as elev
-    elev.build(proj, {tuple(k): v for k, v in base.items()}, exaggeration=EXAGGERATION)
+    # passes first (they only turn mountains into hills), then the flowing elevation
+    proj.elevation = [[0] * g.cols for _ in range(g.rows)]
     for name, a_, b_ in PF.PASSES:
-        elev.carve(proj, tuple(txt(g.to_hex(*a_))), tuple(txt(g.to_hex(*b_))), name)
-    elev.open_pockets(proj)
+        elev.carve(proj, tuple(txt(g.to_hex(*a_))), tuple(txt(g.to_hex(*b_))), name, log=lambda *_: None)
+    elev.build_flowing(proj, {tuple(k): v for k, v in base.items()}, exaggeration=EXAGGERATION)
     elev.navigation_report(proj)
+    elev.flow_report(proj)
     proj.validate()
     proj.save()
 

@@ -297,6 +297,33 @@ function checkNavigation() {
         lost + " river tiles no longer navigable" + (cliffAt.length ? " [water cliffs at " + cliffAt.join(" ") + "]" : "") + (broken.length ? "; BROKEN: " + broken.map((k) => k + "(" + byName[k].size + " parts)").join(", ") : "; all continuous"));
 }
 
+// Diagnostic: cliffs between neighbouring water tiles, and how far the game's
+// elevation on navigable-river tiles is from what we painted.
+function waterDiag(label) {
+    try {
+        const isNavWater = (x, y) => GameplayMap.isWater(x, y) || GameplayMap.getTerrainType(x, y) === T.navRiver;
+        const hasCliff = typeof GameplayMap.isCliffCrossing === "function";
+        let cliffs = 0, landCliffs = 0, changed = 0, maxDiff = 0, n = 0;
+        for (let y = 0; y < MAP.height; y++) for (let x = 0; x < MAP.width; x++) {
+            const w = isNavWater(x, y);
+            if (hasCliff) for (const [nx, ny] of neighborsOf(x, y)) {
+                if (ny * MAP.width + nx < y * MAP.width + x) continue;
+                let c = false;
+                try { c = GameplayMap.isCliffCrossing(x, y, directionTo(x, y, nx, ny)); } catch (e) { c = false; }
+                if (!c) continue;
+                if (w && isNavWater(nx, ny)) cliffs++; else landCliffs++;
+            }
+            if (w && MAP.elevation.length && typeof GameplayMap.getElevation === "function") {
+                const want = MAP.elevation[y * MAP.width + x], got = GameplayMap.getElevation(x, y);
+                n++;
+                if (got !== want) { changed++; maxDiff = Math.max(maxDiff, Math.abs(got - want)); }
+            }
+        }
+        log("water " + label + ": " + cliffs + " cliffs between water tiles, " + landCliffs + " other cliffs; " +
+            changed + "/" + n + " water tiles differ from painted elevation (max " + maxDiff + ")");
+    } catch (e) { log("waterDiag " + label + " failed: " + e); }
+}
+
 // Diagnostic: is passable land still connected once cliffs exist?
 function neighborsOf(x, y) {
     const odd = (y % 2) === 1;
@@ -649,9 +676,19 @@ async function generateMap() {
     step("stampContinents#1", () => TerrainBuilder.stampContinents());
     if (opt.lakes) step("generateLakes", () => generateLakes(iWidth, iHeight, mapInfo.LakeGenerationFrequency));
     step("recalculateAreas#2", () => AreaBuilder.recalculateAreas());
-    step("buildElevation", () => TerrainBuilder.buildElevation());
-    if (opt.paintElevation !== false && MAP.elevation.length === MAP.width * MAP.height) {
-        step("setElevation", () => TerrainBuilder.setElevation(MAP.elevation));
+    const painting = opt.paintElevation !== false && MAP.elevation.length === MAP.width * MAP.height;
+    // v7: when we paint our own elevation we do NOT run buildElevation first: it
+    // leaves cliffs behind (v4-v6 all had 72-91 cliffs between water tiles no
+    // matter what elevation we painted afterwards).
+    let painted = false;
+    if (painting) {
+        painted = step("setElevation", () => { TerrainBuilder.setElevation(MAP.elevation); return true; }) === true;
+        if (!painted) log("setElevation without buildElevation failed; falling back to buildElevation + setElevation");
+    }
+    if (!painted) step("buildElevation", () => TerrainBuilder.buildElevation());
+    if (painting && !painted) painted = step("setElevation", () => { TerrainBuilder.setElevation(MAP.elevation); return true; }) === true;
+    waterDiag("after elevation");
+    if (painted) {
         step("checkElevation", () => checkElevation());
         if (opt.cliffs) {
             step("generateCliffsFromElevation", () => TerrainBuilder.generateCliffsFromElevation());
@@ -663,7 +700,9 @@ async function generateMap() {
     if (MAP.rivers.length) {
         log("navigable river tiles before painting: " + countTerrain(T.navRiver));
         step("paintRivers", () => paintRivers());
+        waterDiag("after paintRivers");
         step("validateAndFixTerrain#2", () => TerrainBuilder.validateAndFixTerrain());
+        waterDiag("after validate#2");
         log("navigable river tiles after validate: " + countTerrain(T.navRiver));
     }
     if (opt.rivers) {
@@ -696,6 +735,7 @@ async function generateMap() {
     step("assignAdvancedStartRegions", () => assignAdvancedStartRegions());
     if (MAP.rivers.length) {
         log("navigable river tiles at the end: " + countTerrain(T.navRiver));
+        waterDiag("at the end");
         step("checkNavigation", () => checkNavigation());
     }
     log("generateMap done");

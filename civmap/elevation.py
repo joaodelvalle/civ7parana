@@ -30,7 +30,8 @@ def _water_kind(proj):
     q = deque()
     for r in range(h):
         for c in range(w):
-            if proj.rows[r][c] == "~":
+            ch = proj.rows[r][c]
+            if ch == "~":
                 kind[(c, r)] = "sea"
                 q.append((c, r))
     while q:
@@ -39,6 +40,13 @@ def _water_kind(proj):
             if n not in kind and proj.rows[n[1]][n[0]] in ".~":
                 kind[n] = "sea"
                 q.append(n)
+    # with east-west wrap, edge water facing ocean on the other edge is ocean too
+    # (only the seam tiles themselves: rivers/lakes touching them stay inland)
+    if proj.settings.get("wrapX"):
+        for r in range(h):
+            for c in (0, w - 1):
+                if proj.rows[r][c] == "." and proj.rows[r][w - 1 - c] == "~":
+                    kind[(c, r)] = "sea"
     for r in range(h):
         for c in range(w):
             ch = proj.rows[r][c]
@@ -308,3 +316,195 @@ def navigation_report(proj, log=print):
     for p_ in problems:
         log("  PROBLEMA navegação: " + p_)
     return problems
+
+
+# ---------------------------------------------------------------------------
+# v7: water flows downhill. Built from first principles after v1-v6 (see
+# docs/CIV7-NOTES.md): a painted river only renders and connects when every
+# tile is a bit higher than the next one downstream and it ends in lower water.
+
+RIVER_RISE = 3       # metres a river tile sits above the tile downstream
+SLOPE_FROM_WATER = 90  # land rises at most this much per hex away from water
+RIVER_MAX_STEP = 40  # max metres between neighbouring water tiles along the flow
+BANK_MAX = 120       # land next to water is at most this much above it
+BANK_MIN = 15        # ...and at least this much above it (v2 used 15)
+
+
+def _nav_runs(proj, kind):
+    """Navigable river paths as runs of river tiles that end where the river
+    reaches a lake, the sea or another river (its mouth, included)."""
+    runs = []
+    for rv in proj.rivers:
+        if rv["kind"] != "navigable":
+            continue
+        run = []
+        for t in map(tuple, rv["path"]):
+            if t not in kind:
+                continue
+            run.append(t)
+            if kind[t] != "river":
+                break
+        if len(run) > 1:
+            runs.append((rv["name"], run))
+    return runs
+
+
+def build_flowing(proj, base, exaggeration=1.0, log=print):
+    """Real relief on land; water as one network whose surface rises by a few
+    metres per hex upstream, following the river paths (source -> mouth)."""
+    w, h = proj.width, proj.height
+    kind = _water_kind(proj)
+    land = {(c, r): max(0.0, base[(c, r)]) * exaggeration
+            for r in range(h) for c in range(w) if (c, r) not in kind}
+
+    lake_id, lakes = {}, []
+    for t, k in kind.items():
+        if k != "lake" or t in lake_id:
+            continue
+        comp, q = [], deque([t])
+        lake_id[t] = len(lakes)
+        while q:
+            cur = q.popleft()
+            comp.append(cur)
+            for n in neighbors(*cur, w, h):
+                if kind.get(n) == "lake" and n not in lake_id:
+                    lake_id[n] = len(lakes)
+                    q.append(n)
+        lakes.append(comp)
+
+    def tiles_of(nd):
+        return lakes[nd[1]] if nd[0] == "L" else [nd[1]]
+
+    def node(t):
+        if kind.get(t) == "sea":
+            return ("S",)
+        return ("L", lake_id[t]) if t in lake_id else ("T", t)
+
+    # hop distance from the outlets (sea, map edge) over the water graph, with
+    # each lake as one node. Level = RIVER_RISE * hops: every water tile then has
+    # a lower neighbour toward the outlet, neighbours differ by <= RIVER_RISE,
+    # lakes are flat, and a tributary always joins one step above the main river.
+    # outlets: the sea, the last tile of a navigable river on the map edge (it
+    # leaves the map), and with east-west wrap, edge water facing the ocean
+    wrap = bool(proj.settings.get("wrapX"))
+    mouths = set()
+    for rv in proj.rivers:
+        if rv["kind"] == "navigable" and rv["path"]:
+            t = tuple(rv["path"][-1])
+            if t[0] in (0, w - 1) or t[1] in (0, h - 1):
+                mouths.add(t)
+
+    def on_edge(t):
+        if t in mouths:
+            return True
+        return wrap and t[0] in (0, w - 1) and proj.rows[t[1]][w - 1 - t[0]] == "~"
+
+    sea_tiles = [t for t, k in kind.items() if k == "sea"]
+    hops = {}
+    q = deque()
+    for t, k in kind.items():
+        nd = node(t)
+        if (k == "sea" or on_edge(t)) and nd not in hops:
+            hops[nd] = 0
+            q.append(nd)
+    def spread():
+        while q:
+            nd = q.popleft()
+            for t in (sea_tiles if nd == ("S",) else tiles_of(nd)):
+                for n in neighbors(*t, w, h):
+                    if n in kind:
+                        nn = node(n)
+                        if nn not in hops:
+                            hops[nn] = hops[nd] + 1
+                            q.append(nn)
+    spread()
+    # water the outlets did not reach but that touches the map edge leaves the
+    # map there (e.g. a river crossing the east edge)
+    for t in sorted(kind):
+        nd = node(t)
+        if nd not in hops and (t[0] in (0, w - 1) or t[1] in (0, h - 1)) and kind[t] == "river":
+            hops[nd] = 0
+            q.append(nd)
+            spread()
+    level = {nd: float(RIVER_RISE * d) for nd, d in hops.items()}
+    level[("S",)] = 0.0
+    unreached = {node(t) for t in kind if node(t) not in level}
+
+    E = [[0] * w for _ in range(h)]
+    for t in kind:
+        E[t[1]][t[0]] = int(round(level.get(node(t), 0)))
+
+    # lakes the network never reaches sit just below their lowest shore
+    for i, comp in enumerate(lakes):
+        if ("L", i) in hops:
+            continue
+        shore = [land[n] for t in comp for n in neighbors(*t, w, h) if n in land]
+        v = int(max(0, min(shore) - 10)) if shore else 0
+        for t in comp:
+            E[t[1]][t[0]] = v
+    # along each navigable path the surface never rises toward the mouth
+    for _, p_ in _nav_runs(proj, kind):
+        prev = None
+        for c, r in p_:
+            if prev is not None and E[r][c] > prev:
+                E[r][c] = prev
+            prev = E[r][c]
+
+    # land: real relief, but at most SLOPE_FROM_WATER per ring above the water
+    dist = {t: 0 for t in kind}
+    wl = {t: E[t[1]][t[0]] for t in kind}
+    q = deque(kind)
+    while q:
+        cur = q.popleft()
+        for n in neighbors(*cur, w, h):
+            if n not in dist:
+                dist[n] = dist[cur] + 1
+                wl[n] = wl[cur]
+                q.append(n)
+    for (c, r), v in land.items():
+        base_w = wl.get((c, r), 0)
+        cap = base_w + dist.get((c, r), 99) * SLOPE_FROM_WATER
+        E[r][c] = int(min(max(v, base_w + BANK_MIN), cap))
+
+    # minor rivers on land descend toward their mouth
+    for rv in proj.rivers:
+        if rv["kind"] != "minor" or not rv["path"]:
+            continue
+        path = [tuple(p_) for p_ in rv["path"] if tuple(p_) not in kind]
+        cur = None
+        for c, r in reversed(path):
+            v = E[r][c]
+            cur = v if cur is None else max(v, cur + 1)
+            E[r][c] = int(cur)
+
+    proj.elevation = E
+    lv = [level.get(node(t), 0) for t in kind if kind[t] == "river"]
+    if unreached:
+        log(f"  AVISO elevação: {len(unreached)} águas sem saída (lagos isolados)")
+    log(f"  elevação v7: rios subindo {RIVER_RISE} m por hex rio acima (água de 0 a {int(max(lv or [0]))} m), "
+        f"terra no máximo {SLOPE_FROM_WATER} m por anel acima da água")
+    return E
+
+
+def flow_report(proj, log=print):
+    """Every navigable river must descend (non-increasing) from source to mouth
+    and end in water that is not higher than its last tile."""
+    w, h = proj.width, proj.height
+    E = proj.elevation
+    kind = _water_kind(proj)
+    bad = []
+    for name, p in _nav_runs(proj, kind):
+        rv = {"name": name}
+        ups = sum(1 for a, b in zip(p, p[1:]) if E[b[1]][b[0]] > E[a[1]][a[0]])
+        if ups:
+            bad.append(f"{rv['name']}: sobe em {ups} passos")
+        if p:
+            end = p[-1]
+            outs = [E[n[1]][n[0]] for n in neighbors(*end, w, h) if n in kind and n not in set(p)]
+            if outs and min(outs) > E[end[1]][end[0]]:
+                bad.append(f"{rv['name']}: termina abaixo da água em que deságua")
+    steps = max((abs(E[a[1]][a[0]] - E[b[1]][b[0]]) for a in kind for b in neighbors(*a, w, h) if b in kind), default=0)
+    log(f"  fluxo: {'OK, todos os rios navegáveis descem até a foz' if not bad else 'PROBLEMAS'}; maior degrau entre águas {steps} m")
+    for b in bad[:20]:
+        log("  PROBLEMA fluxo: " + b)
+    return bad
