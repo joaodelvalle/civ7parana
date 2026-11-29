@@ -133,6 +133,43 @@ def _resplit_rivers(proj):
     proj.rivers = out
 
 
+def straighten_rivers(proj, log=print):
+    """Raster tracing leaves rivers zig-zagging between two rows (a two-hex wide
+    braid). In game a boat follows the river hex by hex, so that braid reads as
+    a river you can see but cannot sail along. Drop every hex the river can
+    skip (its neighbours before and after touch each other) and give it back
+    to the land."""
+    from collections import Counter
+    from ..checks import neighbors
+    w, h = proj.width, proj.height
+    use = Counter(tuple(t) for rv in proj.rivers for t in rv["path"])
+    removed = 0
+    for rv in proj.rivers:
+        if rv["kind"] != "navigable":
+            continue
+        p_ = [tuple(t) for t in rv["path"]]
+        changed = True
+        while changed:
+            changed = False
+            for i in range(1, len(p_) - 1):
+                a, t, b = p_[i - 1], p_[i], p_[i + 1]
+                if use[t] == 1 and b in neighbors(*a, w, h) and proj.rows[t[1]][t[0]] == "=":
+                    lands = [proj.rows[y][x] for x, y in neighbors(*t, w, h) if proj.rows[y][x] not in ".~=^"]
+                    ch = Counter(lands).most_common(1)[0][0] if lands else "g"
+                    proj.rows[t[1]] = proj.rows[t[1]][:t[0]] + ch.lower() + proj.rows[t[1]][t[0] + 1:]
+                    use[t] -= 1
+                    del p_[i]
+                    removed += 1
+                    changed = True
+                    break
+        rv["path"] = [list(t) for t in p_]
+    inpath = {tuple(t) for rv in proj.rivers for t in rv["path"]}
+    orphans = [(c, r) for r in range(h) for c in range(w) if proj.rows[r][c] == "=" and (c, r) not in inpath]
+    for c, r in orphans:           # river hexes no river runs through: open water
+        _set_water(proj, c, r)
+    log(f"  rios endireitados: {removed} hexes de zigue-zague devolvidos à terra; {len(orphans)} hexes de rio soltos viraram água")
+
+
 def solid_parana(proj, log=print):
     """Where the Paraná is drawn two hexes wide (river hex + open-water hex beside
     it) the game rendered a lake, a strip of land with a thin channel and another
@@ -710,6 +747,7 @@ def build(dramatic=True, parana_width=2):
                       to_rows(g, feature), rivers_out, cities_out)
     proj.validate()
     from .. import checks
+    straighten_rivers(proj)
     solid_parana(proj)
     merge_short_links(proj)
     widen_junctions(proj)
