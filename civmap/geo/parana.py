@@ -151,6 +151,30 @@ def solid_parana(proj, log=print):
     log(f"  Paraná: {n} hexes de rio viraram água aberta (faixa larga contínua)")
 
 
+def merge_short_links(proj, max_len=7, log=print):
+    """Short river links between two reservoirs (Paranapanema, Iguaçu chains)
+    become open water: the chain reads as one continuous lake, with no
+    river-to-lake mouths to render."""
+    from ..checks import neighbors
+    w, h = proj.width, proj.height
+
+    def touches_water(t, own):
+        return any(proj.rows[y][x] in ".~" and (x, y) not in own for x, y in neighbors(*t, w, h))
+
+    merged = []
+    for rv in proj.rivers:
+        p_ = [tuple(t) for t in rv["path"]]
+        if rv["kind"] != "navigable" or len(p_) > max_len:
+            continue
+        own = set(p_)
+        if touches_water(p_[0], own) and touches_water(p_[-1], own):
+            for c, r in p_:
+                _set_water(proj, c, r)
+            merged.append(f"{rv['name']}({len(p_)})")
+    _resplit_rivers(proj)
+    log(f"  ligações curtas entre represas viraram água: {', '.join(merged) or 'nenhuma'}")
+
+
 def widen_junctions(proj, log=print):
     """Where a navigable river enters or leaves a lake, open one more water hex
     beside the junction so the river meets the lake along two hex edges, not one."""
@@ -687,6 +711,7 @@ def build(dramatic=True, parana_width=2):
     proj.validate()
     from .. import checks
     solid_parana(proj)
+    merge_short_links(proj)
     widen_junctions(proj)
     checks.fix_pockets(proj)
     open_river_mouths(proj)
