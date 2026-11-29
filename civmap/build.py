@@ -43,7 +43,16 @@ def build(proj):
         "elevation": [v for row in reversed(proj.elevation) for v in row] if proj.elevation else [],
     }
     js = TEMPLATE.read_text(encoding="utf-8")
+    import datetime
+    import subprocess
+    try:
+        rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except Exception:
+        rev = "?"
+    build_id = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S") + " git " + (rev or "?")
+    (out / "BUILD.txt").write_text(build_id + "\n", encoding="utf-8")
     js = (js.replace("{{FILE_NAME}}", script_name)
+            .replace("{{BUILD_ID}}", build_id)
             .replace("{{MAP_KEY}}", proj.key)
             .replace("{{MAP_JSON}}", json.dumps(map_json, ensure_ascii=False))
             .replace("{{TERRAIN_ROWS}}", _js_rows(proj.rows))

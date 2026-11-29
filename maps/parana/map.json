@@ -23,7 +23,8 @@
     "resources": true,
     "snow": false,
     "discoveries": true,
-    "cliffs": false
+    "cliffs": false,
+    "paintElevation": false
   },
   "starts": [],
   "seed": 1,

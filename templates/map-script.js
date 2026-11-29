@@ -4,7 +4,7 @@
 // Paints a fixed terrain/biome grid, then hands over to the base game's own
 // generators (elevation, rivers, features, wonders, resources, starts,
 // discoveries) so the map plays like an official one.
-console.log("[civmap] loading {{FILE_NAME}}");
+console.log("[civmap] loading {{FILE_NAME}} build {{BUILD_ID}}");
 
 import { assignAdvancedStartRegions } from '/base-standard/maps/assign-advanced-start-region.js';
 import { PlayerRegion, assignStartPositionsFromTiles } from '/base-standard/maps/assign-starting-plots.js';
@@ -282,6 +282,15 @@ function checkNavigation() {
         }
         log("river types on navigable paths: " + JSON.stringify(types) + " (navigable=" + RiverTypes.RIVER_NAVIGABLE +
             ")" + (dry.length ? " not navigable e.g. " + dry.join(" ") : ""));
+    }
+    if (typeof GameplayMap.getElevation === "function") {
+        const ev = {};
+        for (let y = 0; y < MAP.height; y++) for (let x = 0; x < MAP.width; x++) {
+            if (GameplayMap.getTerrainType(x, y) !== T.navRiver) continue;
+            const e = GameplayMap.getElevation(x, y);
+            ev[e] = (ev[e] || 0) + 1;
+        }
+        log("elevation on navigable river tiles (value:count): " + JSON.stringify(ev));
     }
     const broken = Object.keys(byName).filter((k) => byName[k].size > 1);
     log("navigation check: " + Object.keys(byName).length + " navigable rivers, " + cliffs + " cliff edges between water tiles, " +
@@ -624,7 +633,7 @@ function assignStarts(iWidth, iHeight, mapInfo) {
 
 // ---------------------------------------------------------------------------
 async function generateMap() {
-    log("generateMap " + MAP.name);
+    log("generateMap " + MAP.name + " build {{BUILD_ID}}");
     const iWidth = GameplayMap.getGridWidth();
     const iHeight = GameplayMap.getGridHeight();
     const mapInfo = GameInfo.Maps.lookup(GameplayMap.getMapSize());
@@ -641,7 +650,7 @@ async function generateMap() {
     if (opt.lakes) step("generateLakes", () => generateLakes(iWidth, iHeight, mapInfo.LakeGenerationFrequency));
     step("recalculateAreas#2", () => AreaBuilder.recalculateAreas());
     step("buildElevation", () => TerrainBuilder.buildElevation());
-    if (MAP.elevation.length === MAP.width * MAP.height) {
+    if (opt.paintElevation !== false && MAP.elevation.length === MAP.width * MAP.height) {
         step("setElevation", () => TerrainBuilder.setElevation(MAP.elevation));
         step("checkElevation", () => checkElevation());
         if (opt.cliffs) {

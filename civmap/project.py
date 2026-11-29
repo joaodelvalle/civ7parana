@@ -38,6 +38,7 @@ DEFAULT_SETTINGS = {
         "snow": True,
         "discoveries": True,
         "cliffs": False,      # cliffs from elevation (they block movement between hexes)
+        "paintElevation": True,  # send elevation.json to the game (False = game builds its own)
     },
     # Optional fixed starts, [col, row] counted from the top-left of terrain.txt.
     # The first one goes to player 0 (normally you).
