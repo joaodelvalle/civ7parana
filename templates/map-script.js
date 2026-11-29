@@ -236,6 +236,7 @@ function checkNavigation() {
     const isNavWater = (x, y) => GameplayMap.isWater(x, y) || GameplayMap.getTerrainType(x, y) === T.navRiver;
     const comp = new Int32Array(MAP.width * MAP.height).fill(-1);
     let n = 0, cliffs = 0;
+    const cliffAt = [];
     const hasCliff = typeof GameplayMap.isCliffCrossing === "function";
     for (let y = 0; y < MAP.height; y++) for (let x = 0; x < MAP.width; x++) {
         const id = y * MAP.width + x;
@@ -249,7 +250,7 @@ function checkNavigation() {
                 if (comp[nid] >= 0 || !isNavWater(nx, ny)) continue;
                 let cliff = false;
                 if (hasCliff) { try { cliff = GameplayMap.isCliffCrossing(cx, cy, directionTo(cx, cy, nx, ny)); } catch (e) { cliff = false; } }
-                if (cliff) { cliffs++; continue; }
+                if (cliff) { cliffs++; if (cliffs <= 8) cliffAt.push(cx + "," + cy + "->" + nx + "," + ny); continue; }
                 comp[nid] = n;
                 q.push([nx, ny]);
             }
@@ -268,7 +269,7 @@ function checkNavigation() {
     }
     const broken = Object.keys(byName).filter((k) => byName[k].size > 1);
     log("navigation check: " + Object.keys(byName).length + " navigable rivers, " + cliffs + " cliff edges between water tiles, " +
-        lost + " river tiles no longer navigable" + (broken.length ? "; BROKEN: " + broken.map((k) => k + "(" + byName[k].size + " parts)").join(", ") : "; all continuous"));
+        lost + " river tiles no longer navigable" + (cliffAt.length ? " [water cliffs at " + cliffAt.join(" ") + "]" : "") + (broken.length ? "; BROKEN: " + broken.map((k) => k + "(" + byName[k].size + " parts)").join(", ") : "; all continuous"));
 }
 
 // Diagnostic: is passable land still connected once cliffs exist?
@@ -349,6 +350,21 @@ function fixCliffPockets() {
         log("cliff fix round " + (round + 1) + ": leveled " + pockets.length + " pockets");
         pockets = checkCliffPockets() || [];
     }
+}
+
+// Diagnostic: does the game read our elevation array the way we wrote it?
+function checkElevation() {
+    if (typeof GameplayMap.getElevation !== "function") return;
+    let same = 0, diff = 0, waterNonZero = 0;
+    const samples = [];
+    for (let y = 0; y < MAP.height; y += 3) for (let x = 0; x < MAP.width; x += 3) {
+        const want = MAP.elevation[y * MAP.width + x];
+        const got = GameplayMap.getElevation(x, y);
+        if (Math.abs(got - want) <= 1) same++; else { diff++; if (samples.length < 6) samples.push(x + "," + y + ":" + want + "->" + got); }
+        if (charAt(x, y) === "=" && got > 0) waterNonZero++;
+    }
+    log("elevation readback: " + same + " match, " + diff + " differ" + (samples.length ? " (" + samples.join(" ") + ")" : "") +
+        "; river tiles above 0: " + waterNonZero);
 }
 
 function countTerrain(t) {
@@ -611,6 +627,7 @@ async function generateMap() {
     step("buildElevation", () => TerrainBuilder.buildElevation());
     if (MAP.elevation.length === MAP.width * MAP.height) {
         step("setElevation", () => TerrainBuilder.setElevation(MAP.elevation));
+        step("checkElevation", () => checkElevation());
         if (opt.cliffs) {
             step("generateCliffsFromElevation", () => TerrainBuilder.generateCliffsFromElevation());
             step("fixCliffPockets", () => fixCliffPockets());
