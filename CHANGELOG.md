@@ -1,5 +1,11 @@
 # Changelog
 
+
+## v7 — 2026-11-29 (build a299366)
+- Elevação reescrita do zero: cada hex de água fica 3 m acima do vizinho rumo à saída (mar, costura do wrap, borda do mapa). Lagos e represas são planos. Afluentes desembocam um degrau acima do rio principal. Verificado: nenhuma água presa, maior degrau entre águas 6 m, todos os rios navegáveis descem até a foz.
+- Terra: altitude real, mas no máximo 90 m por hex acima da água e no mínimo 15 m acima dela nas margens.
+- O script não roda mais `buildElevation` quando pinta a elevação (suspeita: era ele que deixava os 72–91 penhascos entre águas da v4–v6). Penhascos continuam desligados.
+- Log novo `water <etapa>` mostra penhascos entre águas e se o jogo alterou a elevação em cada etapa.
 ## v6 (2026-11-29)
 - O mapa não envia mais elevação própria. O jogo calcula a dele, porque a nossa quebrava os rios navegáveis (veja docs/CIV7-NOTES.md).
 - Carimbo de build no log do jogo e em `BUILD.txt`.

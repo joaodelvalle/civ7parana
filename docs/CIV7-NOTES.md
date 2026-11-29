@@ -15,6 +15,7 @@ Versão do jogo nos testes: 1.5.x, com DLCs (inclusive as maravilhas de montanha
   - v3: água no nível do vale → trechos de rio aparecem como leito seco e o jogo vê dezenas de "penhascos" entre hexes de água.
   - v4/v5: água em 0 e terra subindo devagar → ainda 87–91 "penhascos" entre hexes de água, mesmo **sem** `generateCliffsFromElevation`.
   - O jogo arredonda os valores em degraus (por exemplo 91 → 128) e altera a altitude de alguns hexes de rio.
+- v7 (teste): pinta a elevação sem chamar `buildElevation` antes, com a água descendo de 3 em 3 m até a saída. Hipótese: os penhascos entre águas da v4–v6 vinham do `buildElevation`, não da nossa elevação. Confirmar pelas linhas `water ...` do log.
 - v6: não enviamos elevação (`paintElevation: false`) e deixamos `TerrainBuilder.buildElevation()` do jogo calcular. O relevo aparece pelas colinas e montanhas.
 - `TerrainBuilder.defineNamedRivers` não existe na 1.5 (o script chama só se existir).
 
