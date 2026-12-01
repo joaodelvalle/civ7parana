@@ -13,6 +13,9 @@ Todas as grades são texto com um caractere por hex. A primeira linha é o **nor
 | `t` / `T` | tundra / colinas | | | |
 
 ## region.txt (opcional)
+
+`H` terra natal onde jogadores podem começar, `h` terra natal sem inícios (estados vizinhos), `D` Terras Distantes, `-` nenhuma.
+
 `H` = terra natal, `D` = Distant Lands, `-` = nenhuma. Sem o arquivo, toda a terra é terra natal.
 
 ## features.txt (opcional)

@@ -346,7 +346,9 @@ def separate_distant_lands(proj, min_water=2, log=print):
     west = comp[(3, 20)]
     regs = []
     for r in range(h):
-        regs.append("".join("-" if is_water((c, r)) else ("D" if comp[(c, r)] == west else "H") for c in range(w)))
+        # "H" = Paraná itself (players start here), "h" = neighbouring homeland
+        regs.append("".join("-" if is_water((c, r)) else ("D" if comp[(c, r)] == west else
+                            ("H" if proj.regions[r][c] == "H" else "h")) for c in range(w)))
     proj.regions = regs
     nd = sizes[west]
     log(f"  Terras Distantes = oeste do rio Paraná: {nd} hexes; terra natal {sum(sizes) - nd} hexes; "

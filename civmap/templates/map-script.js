@@ -74,11 +74,17 @@ function charAt(x, y) {
     return row ? row[x] : "~";
 }
 
-// "H" homeland, "D" distant lands, "-" frame/none
+// "H" homeland (players may start here), "h" homeland without start positions
+// (neighbouring states), "D" distant lands, "-" frame/none
 function regionAt(x, y) {
     if (!REGION_ROWS.length) return "H";
     const ch = REGION_ROWS[MAP.height - 1 - y][x];
+    if (ch === "h") return "H";
     return ch === "D" || ch === "H" ? ch : "-";
+}
+function noStartAt(x, y) {
+    if (!REGION_ROWS.length) return false;
+    return REGION_ROWS[MAP.height - 1 - y][x] === "h";
 }
 
 function isLand(ch) { return ch !== "~" && ch !== "." && ch !== "="; }
@@ -647,7 +653,7 @@ function assignStarts(iWidth, iHeight, mapInfo) {
         for (let x = 0; x < iWidth; x++) {
             if (!settlable(x, y)) continue;
             const reg = regionAt(x, y);
-            if (reg === "-") continue;
+            if (reg === "-" || noStartAt(x, y)) continue;
             (reg === "D" ? dist : home).push([x, y]);
         }
     }

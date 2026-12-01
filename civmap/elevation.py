@@ -217,8 +217,8 @@ def cliff_pockets(proj):
 
     def ok(t):
         ch = proj.rows[t[1]][t[0]]
-        return ch in legend.LAND and ch != "^" and proj.region_at(*t) in ("H", "D") \
-            and (not proj.regions or proj.regions[t[1]][t[0]] in "HD")
+        return ch in legend.LAND and ch != "^" and proj.region_at(*t) in ("H", "D", "h") \
+            and (not proj.regions or proj.regions[t[1]][t[0]] in "HDh")
 
     seen, comps = set(), []
     for r in range(h):

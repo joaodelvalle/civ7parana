@@ -60,7 +60,7 @@ def fix_pockets(proj, min_size=40, log=print):
     changed = 0
 
     def is_land_region(c, r):
-        return proj.region_at(c, r) in ("H", "D") and rows[r][c] in legend.LAND
+        return proj.region_at(c, r) in ("H", "D", "h") and rows[r][c] in legend.LAND
 
     while True:
         comps = components(proj, lambda c, r: is_land_region(c, r) and _passable(rows[r][c]))
@@ -84,7 +84,7 @@ def fix_pockets(proj, min_size=40, log=print):
                 if n in main:
                     end = cur
                     break
-                if rows[r][c] == "^" and proj.region_at(c, r) in ("H", "D"):
+                if rows[r][c] == "^" and proj.region_at(c, r) in ("H", "D", "h"):
                     prev[n] = cur
                     q.append(n)
         if end is None:
