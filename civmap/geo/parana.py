@@ -236,6 +236,123 @@ def widen_junctions(proj, log=print):
     log(f"  junções rio↔lago alargadas: {n}")
 
 
+def separate_distant_lands(proj, min_water=2, log=print):
+    """Distant Lands = everything west of the Paraná river (Mato Grosso do Sul,
+    Paraguay). Everything east of it (Paraná, São Paulo, Santa Catarina,
+    Misiones) is homeland. The Paraná becomes open water along its whole length
+    and is widened until at least `min_water` water hexes separate the two
+    sides everywhere; the east-west wrap seam gets a sea channel where the two
+    regions would otherwise touch by land."""
+    from collections import deque
+    from ..checks import neighbors
+    w, h = proj.width, proj.height
+
+    def nb(t):                                  # wrap-aware (superset at the seam)
+        out = list(neighbors(*t, w, h))
+        if proj.settings.get("wrapX") and t[0] in (0, w - 1):
+            ox = w - 1 - t[0]
+            out += [(ox, r) for r in (t[1] - 1, t[1], t[1] + 1) if 0 <= r < h]
+        return out
+
+    is_water = lambda t: proj.rows[t[1]][t[0]] in ".~"
+    n_open = 0
+    for rv in proj.rivers:                      # the whole Paraná is open water
+        if rv["kind"] == "navigable" and rv["name"] == "Paraná":
+            for c, r in map(tuple, rv["path"]):
+                if proj.rows[r][c] == "=":
+                    _set_water(proj, c, r)
+                    n_open += 1
+    n_seam = 0
+    for r in range(h):                          # sea channel along the wrap seam
+        if any(not is_water((w - 1, rr)) for rr in (r - 1, r, r + 1) if 0 <= rr < h):
+            for c in (0, 1):
+                if not is_water((c, r)):
+                    _set_water(proj, c, r)
+                    n_seam += 1
+
+    def components():
+        comp, sizes = {}, []
+        for r in range(h):
+            for c in range(w):
+                if (c, r) in comp or is_water((c, r)):
+                    continue
+                q, n = deque([(c, r)]), 0
+                comp[(c, r)] = len(sizes)
+                while q:
+                    cur = q.popleft()
+                    n += 1
+                    for t in nb(cur):
+                        if t not in comp and not is_water(t):
+                            comp[t] = len(sizes)
+                            q.append(t)
+                sizes.append(n)
+        return comp, sizes
+
+    # close land bridges across the river: while the west bank still reaches the
+    # old homeland by land, cut the bridge hex that sits in the water band
+    hs = sorted((c, r) for r in range(h) for c in range(w)
+                if proj.regions[r][c] == "H" and not is_water((c, r)))
+    home0 = hs[len(hs) // 2]                    # a hex in the middle of the state
+    n_bridge = 0
+    for _ in range(60):
+        prev, q = {(3, 20): None}, deque([(3, 20)])
+        while q and home0 not in prev:
+            cur = q.popleft()
+            for t in nb(cur):
+                if t not in prev and not is_water(t):
+                    prev[t] = cur
+                    q.append(t)
+        if home0 not in prev:
+            break
+        path, cur = [], home0
+        while cur is not None:
+            path.append(cur)
+            cur = prev[cur]
+        c, r = max(path, key=lambda t: sum(is_water(x) for x in nb(t)))
+        _set_water(proj, c, r)
+        n_bridge += 1
+    else:
+        raise RuntimeError("Paraná: ponte de terra que não fecha")
+
+    widened = 0
+    for _ in range(40):
+        comp, sizes = components()
+        west = comp[(3, 20)]                    # Mato Grosso do Sul / Paraguay side
+        big = {i for i, n in enumerate(sizes) if n >= 12 and i != west}
+        near = {}                               # water distance from the homeland side
+        q = deque()
+        for t, i in comp.items():
+            if i in big:
+                near[t] = 0
+                q.append(t)
+        while q:
+            cur = q.popleft()
+            if near[cur] >= min_water:
+                continue
+            for t in nb(cur):
+                if t not in near and (is_water(t) or comp.get(t) == west):
+                    near[t] = near[cur] + 1
+                    q.append(t)
+        cut = [t for t, d in near.items() if d and comp.get(t) == west]
+        if not cut:
+            break
+        for c, r in cut:
+            _set_water(proj, c, r)
+        widened += len(cut)
+    else:
+        raise RuntimeError("Paraná: não consegui separar as Terras Distantes")
+    _resplit_rivers(proj)
+    comp, sizes = components()
+    west = comp[(3, 20)]
+    regs = []
+    for r in range(h):
+        regs.append("".join("-" if is_water((c, r)) else ("D" if comp[(c, r)] == west else "H") for c in range(w)))
+    proj.regions = regs
+    nd = sizes[west]
+    log(f"  Terras Distantes = oeste do rio Paraná: {nd} hexes; terra natal {sum(sizes) - nd} hexes; "
+        f"Paraná aberto +{n_open}, pontes fechadas +{n_bridge}, alargado +{widened}, canal na costura +{n_seam}")
+
+
 def open_river_mouths(proj, max_len=8, log=print):
     """A river basin whose water never reaches the sea (e.g. the Ribeira ending in
     a lagoon one hex short of the coast) gets a short coastal channel ('.')
@@ -753,6 +870,7 @@ def build(dramatic=True, parana_width=2):
     widen_junctions(proj)
     checks.fix_pockets(proj)
     open_river_mouths(proj)
+    separate_distant_lands(proj)
     from .. import elevation as elev
     # passes first (they only turn mountains into hills), then the flowing elevation
     proj.elevation = [[0] * g.cols for _ in range(g.rows)]
