@@ -43,3 +43,6 @@ Versão do jogo nos testes: 1.5.x, com DLCs (inclusive as maravilhas de montanha
 - Correção: `stampRegions` dá região neutra (DEFAULT) a todo rio navegável, como lagos e mar. Log: `navigable river tiles by landmass region`.
 - Para investigar movimento: `Logs/AStar_GC.csv` lista cada pedido de caminho (unidade, de, para); `ffffffff` no checksum = sem caminho.
 - Região neutra (DEFAULT) em rio navegável NÃO serve: unidades terrestres deixam de atravessar o rio (visto no jogo, build 78bbf20). Regra final: rio navegável que encosta na terra natal é terra natal em todo o trecho contínuo; rio que nunca encosta fica Terras Distantes.
+
+## Maravilhas naturais aleatórias
+- O `addNaturalWonders` do jogo pôs Thera (vulcão-ilha no mar) no canal de 2 hexes da costura e fechou a passagem para barcos. Trocado por `placeRandomWonders`: nunca a menos de 2 hexes de água ou rio navegável, e a pelo menos 6 de outra maravilha.

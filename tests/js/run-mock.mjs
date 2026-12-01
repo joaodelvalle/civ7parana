@@ -38,6 +38,7 @@ g.GameplayMap = {
   isWater: (x, y) => terrain[idx(x, y)] <= 1,
   isImpassable: (x, y) => terrain[idx(x, y)] === 2,
   getTerrainType: (x, y) => terrain[idx(x, y)],
+  getLandmassRegionId: (x, y) => region[idx(x, y)] ?? 0,
   getResourceType: (x, y) => (idx(x, y) in resources ? resources[idx(x, y)] : -1),
   isCliffCrossing: () => false,
   getElevation: () => 300,
@@ -49,7 +50,7 @@ g.GameplayMap = {
     return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
   },
 };
-g.GameInfo = { Maps: { lookup: () => ({ PlayersLandmass1: 3, PlayersLandmass2: 1, NumNaturalWonders: 4, LakeGenerationFrequency: 25 }) } };
+g.GameInfo = { Maps: { lookup: () => ({ PlayersLandmass1: 3, PlayersLandmass2: 1, NumNaturalWonders: 8, LakeGenerationFrequency: 25 }) } };
 g.Players = { getAliveMajorIds: () => Array.from({ length: nPlayers }, (_, i) => i) };
 g.StartPositioner = { setStartPosition: (p, id) => { starts[id] = p; }, getStartPosition: (id) => (id in starts ? starts[id] : -1) };
 const features = {}, resources = {}, riverInfo = {};
@@ -68,6 +69,8 @@ const lookupTable = (prefix) => ({ lookup: (t) => (typeof t === "string" && t.st
 g.GameInfo.Features = Object.assign(["FOREST","RAINFOREST","MANGROVE","MARSH","SAVANNA_WOODLAND","TAIGA","REEF","IGUAZU_FALLS","ZHANGJIAJIE","GRAND_CANYON","TORRES_DEL_PAINE","REDWOOD_FOREST"].map((n, i) => ({ FeatureType: "FEATURE_" + n, $index: i })),
   { lookup(t) { return this.find((r) => r.FeatureType === t) || null; } });
 g.GameInfo.Resources = lookupTable("RESOURCE_");
+g.GameInfo.Feature_NaturalWonders = ["THERA", "MOUNT_FUJI", "NACHI_FALLS", "MOUNT_EVEREST"]
+  .map((n, i) => ({ FeatureType: "FEATURE_" + n, $hash: 100 + i, Direction: -1, PlacementPercentage: 100 }));
 g.ResourceTypes = { NO_RESOURCE: -1 };
 g.ResourceBuilder = { canHaveResource: () => true, setResourceType: (x, y, r) => { resources[idx(x, y)] = r; } };
 g.DirectionTypes = { DIRECTION_NORTHEAST: 0, DIRECTION_EAST: 1, DIRECTION_SOUTHEAST: 2, DIRECTION_SOUTHWEST: 3, DIRECTION_WEST: 4, DIRECTION_NORTHWEST: 5 };

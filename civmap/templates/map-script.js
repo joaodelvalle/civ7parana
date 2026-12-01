@@ -692,6 +692,52 @@ function assignStarts(iWidth, iHeight, mapInfo) {
     return positions;
 }
 
+// Random natural wonders, like the game's addNaturalWonders, but never in or
+// next to water: the game's own placer put Thera (a volcano island in the sea)
+// across the 2-hex sea channel at the map seam and closed it to ships. Every
+// candidate must have no water and no navigable river within 2 hexes, and no
+// other natural wonder within 6.
+function placeRandomWonders(iWidth, iHeight, n) {
+    const ring = (x, y, r) => {
+        const out = [];
+        for (let dy = -r; dy <= r; dy++) for (let dx = -r - 1; dx <= r + 1; dx++) {
+            const nx = (x + dx + iWidth) % iWidth, ny = y + dy;
+            if (ny < 0 || ny >= iHeight) continue;
+            if (GameplayMap.getPlotDistance(x, y, nx, ny) <= r) out.push([nx, ny]);
+        }
+        return out;
+    };
+    const wet = (x, y) => GameplayMap.isWater(x, y) || GameplayMap.getTerrainType(x, y) === T.navRiver;
+    const placed = [];
+    for (let y = 0; y < iHeight; y++) for (let x = 0; x < iWidth; x++)
+        if (GameplayMap.isNaturalWonder && GameplayMap.isNaturalWonder(x, y)) placed.push([x, y]);
+    const defs = [];
+    for (const d of GameInfo.Feature_NaturalWonders) defs.push(d);
+    for (let i = defs.length - 1; i > 0; i--) {             // shuffle with the map seed
+        const j = TerrainBuilder.getRandomNumber(i + 1, "civmap wonder order");
+        [defs[i], defs[j]] = [defs[j], defs[i]];
+    }
+    let count = 0;
+    for (const d of defs) {
+        if (count >= n) break;
+        const cands = [];
+        for (let y = 2; y < iHeight - 2; y++) for (let x = 0; x < iWidth; x++) {
+            const param = { Feature: d.$hash, Direction: d.Direction, Elevation: GameplayMap.getElevation(x, y) };
+            if (!TerrainBuilder.canHaveFeatureParam(x, y, param)) continue;
+            if (ring(x, y, 2).some(([a, b]) => wet(a, b))) continue;
+            if (placed.some(([a, b]) => GameplayMap.getPlotDistance(x, y, a, b) < 6)) continue;
+            cands.push([x, y]);
+        }
+        if (!cands.length) continue;
+        const [x, y] = cands[TerrainBuilder.getRandomNumber(cands.length, "civmap wonder spot")];
+        TerrainBuilder.setFeatureType(x, y, { Feature: d.$hash, Direction: d.Direction, Elevation: GameplayMap.getElevation(x, y) });
+        placed.push([x, y]);
+        count++;
+        log("random wonder " + d.FeatureType + " at " + x + "," + y + " (" + cands.length + " dry spots)");
+    }
+    return count;
+}
+
 // ---------------------------------------------------------------------------
 async function generateMap() {
     log("generateMap " + MAP.name + " build {{BUILD_ID}}");
@@ -749,7 +795,7 @@ async function generateMap() {
     step("stampContinents#2", () => TerrainBuilder.stampContinents());
     const fixedWonders = MAP.wonders.length ? (step("placeWonders", () => placeWonders()) || 0) : 0;
     const randomWonders = Math.max(0, mapInfo.NumNaturalWonders - fixedWonders);
-    if (randomWonders > 0) step("addNaturalWonders", () => addNaturalWonders(iWidth, iHeight, randomWonders));
+    if (randomWonders > 0) step("placeRandomWonders", () => placeRandomWonders(iWidth, iHeight, randomWonders));
     step("addFloodplains", () => TerrainBuilder.addFloodplains(4, 10));
     if (FEATURE_ROWS.length) step("paintFeatures", () => paintFeatures());
     if (opt.features) step("addFeatures", () => addFeatures(iWidth, iHeight));
