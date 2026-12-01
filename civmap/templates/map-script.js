@@ -156,19 +156,37 @@ function stampRegions(iWidth, iHeight) {
     const DIST = regionConst("LANDMASS_REGION_EAST", 2);
     const DEF = regionConst("LANDMASS_REGION_DEFAULT", 0);
     const home = [], dist = [];
+    // Navigable rivers count as land. In Antiquity no unit may enter a Distant
+    // Lands tile, so a border river tagged Distant was a wall for boats; tagged
+    // neutral (DEFAULT) it was a wall for land units (seen in game: they would
+    // not cross it). So a navigable river that touches the homeland anywhere is
+    // homeland along its whole contiguous run; rivers that never touch it
+    // keep the Distant Lands tag (the civs living there must be able to cross).
+    const homeRiver = new Set();
+    const isNav = (x, y) => GameplayMap.getTerrainType(x, y) === T.navRiver;
+    const queue = [];
+    for (let y = 0; y < iHeight; y++) for (let x = 0; x < iWidth; x++) {
+        if (!isNav(x, y)) continue;
+        let h = regionAt(x, y) === "H";
+        if (!h) for (const [nx, ny] of neighborsOf(x, y)) {
+            if (regionAt(nx, ny) === "H" && !GameplayMap.isWater(nx, ny) && !isNav(nx, ny)) { h = true; break; }
+        }
+        if (h) { homeRiver.add(y * iWidth + x); queue.push([x, y]); }
+    }
+    while (queue.length) {
+        const [x, y] = queue.pop();
+        for (const [nx, ny] of neighborsOf(x, y)) {
+            const k = ny * iWidth + nx;
+            if (isNav(nx, ny) && !homeRiver.has(k)) { homeRiver.add(k); queue.push([nx, ny]); }
+        }
+    }
     for (let y = 0; y < iHeight; y++) {
         for (let x = 0; x < iWidth; x++) {
             if (GameplayMap.isWater(x, y)) continue;
-            const reg = regionAt(x, y);
-            // Navigable rivers count as land here, but they are waterways shared
-            // by both sides: in Antiquity no unit may enter a Distant Lands tile,
-            // so a border river tagged with the land beside it became a wall
-            // for boats (the Ribeira, Iguaçu, Paranapanema...). Keep them neutral
-            // like lakes and the sea.
-            if (reg === "-" || GameplayMap.getTerrainType(x, y) === T.navRiver) {
-                TerrainBuilder.setLandmassRegionId(x, y, DEF);
-                continue;
-            }
+            let reg = regionAt(x, y);
+            if (homeRiver.has(y * iWidth + x)) reg = "H";
+            else if (reg === "-" && GameplayMap.getTerrainType(x, y) === T.navRiver) reg = "D";
+            if (reg === "-") { TerrainBuilder.setLandmassRegionId(x, y, DEF); continue; }
             if (reg === "D") {
                 TerrainBuilder.setLandmassRegionId(x, y, DIST);
                 TerrainBuilder.addPlotTag(x, y, PlotTags.PLOT_TAG_EAST_LANDMASS);
@@ -751,7 +769,7 @@ async function generateMap() {
                 if (GameplayMap.getTerrainType(x, y) === T.navRiver) {
                     const k = String(GameplayMap.getLandmassRegionId(x, y)); c[k] = (c[k] || 0) + 1;
                 }
-            log("navigable river tiles by landmass region (want all neutral): " + JSON.stringify(c));
+            log("navigable river tiles by landmass region (homeland id expected on border rivers): " + JSON.stringify(c));
         });
         waterDiag("at the end");
         step("checkNavigation", () => checkNavigation());

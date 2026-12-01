@@ -42,3 +42,4 @@ Versão do jogo nos testes: 1.5.x, com DLCs (inclusive as maravilhas de montanha
 - Hex de rio navegável conta como **terra** (`isWater` = false) e recebia a região da terra ao redor. Na Antiguidade nenhuma unidade entra em hex de Terras Distantes (LANDMASS_REGION_EAST), então os rios de divisa viravam parede para barcos: o galley parava em (87,44)→(87,45) no Ribeira (`AStar_GC.csv`, checksum `ffffffff` = sem caminho).
 - Correção: `stampRegions` dá região neutra (DEFAULT) a todo rio navegável, como lagos e mar. Log: `navigable river tiles by landmass region`.
 - Para investigar movimento: `Logs/AStar_GC.csv` lista cada pedido de caminho (unidade, de, para); `ffffffff` no checksum = sem caminho.
+- Região neutra (DEFAULT) em rio navegável NÃO serve: unidades terrestres deixam de atravessar o rio (visto no jogo, build 78bbf20). Regra final: rio navegável que encosta na terra natal é terra natal em todo o trecho contínuo; rio que nunca encosta fica Terras Distantes.
