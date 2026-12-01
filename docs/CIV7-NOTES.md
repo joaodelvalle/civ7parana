@@ -37,3 +37,8 @@ Versão do jogo nos testes: 1.5.x, com DLCs (inclusive as maravilhas de montanha
 - Ícone: `core/ui-next/screens/create-game/create-game-setup-model.js` usa uma lista fixa nome → `blp:MapTypes_*.png`; mapa de mod fica com `blp:.png`. Contornado com `ui/map-icon.js` (UIScripts no escopo shell) + `ImportFiles` do PNG, servido em `fs://game/<mod-id>/icons/...`.
 - A ponte de arquivos re-encoda PNGs (md5 muda, pixels iguais): conferir PNG por pixels, não por md5.
 - A pasta do jogo e a de AppData aparecem montadas como `common--…` e `Firaxis Games--…` no shell do PC.
+
+## Rios navegáveis e Terras Distantes
+- Hex de rio navegável conta como **terra** (`isWater` = false) e recebia a região da terra ao redor. Na Antiguidade nenhuma unidade entra em hex de Terras Distantes (LANDMASS_REGION_EAST), então os rios de divisa viravam parede para barcos: o galley parava em (87,44)→(87,45) no Ribeira (`AStar_GC.csv`, checksum `ffffffff` = sem caminho).
+- Correção: `stampRegions` dá região neutra (DEFAULT) a todo rio navegável, como lagos e mar. Log: `navigable river tiles by landmass region`.
+- Para investigar movimento: `Logs/AStar_GC.csv` lista cada pedido de caminho (unidade, de, para); `ffffffff` no checksum = sem caminho.

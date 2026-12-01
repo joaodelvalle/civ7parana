@@ -160,7 +160,15 @@ function stampRegions(iWidth, iHeight) {
         for (let x = 0; x < iWidth; x++) {
             if (GameplayMap.isWater(x, y)) continue;
             const reg = regionAt(x, y);
-            if (reg === "-") { TerrainBuilder.setLandmassRegionId(x, y, DEF); continue; }
+            // Navigable rivers count as land here, but they are waterways shared
+            // by both sides: in Antiquity no unit may enter a Distant Lands tile,
+            // so a border river tagged with the land beside it became a wall
+            // for boats (the Ribeira, Iguaçu, Paranapanema...). Keep them neutral
+            // like lakes and the sea.
+            if (reg === "-" || GameplayMap.getTerrainType(x, y) === T.navRiver) {
+                TerrainBuilder.setLandmassRegionId(x, y, DEF);
+                continue;
+            }
             if (reg === "D") {
                 TerrainBuilder.setLandmassRegionId(x, y, DIST);
                 TerrainBuilder.addPlotTag(x, y, PlotTags.PLOT_TAG_EAST_LANDMASS);
@@ -737,6 +745,14 @@ async function generateMap() {
     step("assignAdvancedStartRegions", () => assignAdvancedStartRegions());
     if (MAP.rivers.length) {
         log("navigable river tiles at the end: " + countTerrain(T.navRiver));
+        step("riverRegions", () => {
+            const c = {};
+            for (let y = 0; y < MAP.height; y++) for (let x = 0; x < MAP.width; x++)
+                if (GameplayMap.getTerrainType(x, y) === T.navRiver) {
+                    const k = String(GameplayMap.getLandmassRegionId(x, y)); c[k] = (c[k] || 0) + 1;
+                }
+            log("navigable river tiles by landmass region (want all neutral): " + JSON.stringify(c));
+        });
         waterDiag("at the end");
         step("checkNavigation", () => checkNavigation());
     }
