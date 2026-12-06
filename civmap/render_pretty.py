@@ -288,6 +288,86 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
                     d.text((x + dx, y + dy), text, font=font, fill=halo, anchor=anchor)
         d.text((x, y), text, font=font, fill=fill, anchor=anchor)
 
+    # ---- water names: rivers along their course, reservoirs and bays ----
+    from .geo.parana import GRID as gg
+    from .geo import parana_features as PF
+
+    def lonlat_px(lon, lat):
+        x = pad_x + ((lon - gg.lon_west) * gg.km_per_deg_lon / gg.hex_km) * hw
+        yg = (lat - gg.lat_south) * 110.95 / gg.row_km - 0.5
+        return x, pad_top + r + vs * (h - 1 - yg)
+
+    water_ink = (36, 78, 128)
+
+    def rotated_label(text, cx, cy, ang_deg, font, fill=water_ink, halo=(240, 246, 248, 200)):
+        if ang_deg > 90:
+            ang_deg -= 180
+        if ang_deg < -90:
+            ang_deg += 180
+        tw = int(d.textlength(text, font=font)) + 12
+        th = int(font.size * 1.6)
+        tile = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+        td = ImageDraw.Draw(tile)
+        for dx in range(-2, 3):
+            for dy in range(-2, 3):
+                td.text((tw / 2 + dx, th / 2 + dy), text, font=font, fill=halo, anchor="mm")
+        td.text((tw / 2, th / 2), text, font=font, fill=fill + (255,), anchor="mm")
+        tile = tile.rotate(-ang_deg, resample=Image.BICUBIC, expand=True)
+        img.paste(tile, (int(cx - tile.width / 2), int(cy - tile.height / 2)), tile)
+
+    f_river = _font(int(r * 1.4), italic=True)
+    f_lake = _font(int(r * 1.3), italic=True)
+    by_name = {}
+    for rv in proj.rivers:
+        if rv["kind"] == "navigable":
+            by_name.setdefault(rv["name"], []).append([center(*t) for t in rv["path"]])
+    for name, runs in by_name.items():
+        run = max(runs, key=len)
+        if len(run) < 8:
+            continue
+        sm = _chaikin(run, 3)
+        need = d.textlength(name, font=f_river) * 1.25
+        best = None                       # straightest window long enough for the name
+        for i in range(len(sm)):
+            for j in range(i + 1, len(sm)):
+                a, b = sm[i], sm[j]
+                span = math.hypot(b[0] - a[0], b[1] - a[1])
+                if span < need:
+                    continue
+                arc = sum(math.hypot(q[0] - p_[0], q[1] - p_[1]) for p_, q in zip(sm[i:j], sm[i + 1:j + 1]))
+                score = arc / span + abs((i + j) / 2 - len(sm) / 2) / len(sm) * 0.3
+                if best is None or score < best[0]:
+                    best = (score, a, b)
+                break
+        if best is None:
+            continue
+        _, a, b = best
+        ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        nx, ny = -(b[1] - a[1]), b[0] - a[0]
+        nl = math.hypot(nx, ny) or 1
+        off = r * 0.95                      # beside the river, not on it
+        cx, cy = (a[0] + b[0]) / 2 + nx / nl * off, (a[1] + b[1]) / 2 + ny / nl * off
+        rotated_label("Rio " + name, cx, cy, ang, f_river)
+
+    # the Paraná itself is open water now: label it along its real course
+    for (lo1, la1), (lo2, la2) in [((-53.95, -23.35), (-54.2, -23.95)), ((-52.55, -21.85), (-52.95, -22.2))]:
+        a, b = lonlat_px(lo1, la1), lonlat_px(lo2, la2)
+        ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        rotated_label("Rio Paraná", (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, ang, _font(int(r * 1.7), italic=True),
+                      fill=(240, 246, 250), halo=(30, 70, 110, 170))
+    for name, (river, pts_, _w) in PF.RESERVOIRS.items():
+        lo = sum(p_[0] for p_ in pts_) / len(pts_)
+        la = sum(p_[1] for p_ in pts_) / len(pts_)
+        x, y = lonlat_px(lo, la)
+        rotated_label(name, x, y + r * 1.6, 0, f_lake)
+    for name, (pts_, _w) in PF.BAYS.items():
+        if "Paranaguá" not in name and "Guaratuba" not in name and "Babitonga" not in name:
+            continue
+        lo = sum(p_[0] for p_ in pts_) / len(pts_)
+        la = sum(p_[1] for p_ in pts_) / len(pts_)
+        x, y = lonlat_px(lo, la)
+        rotated_label(name, x + r * 4.5, y + r * 1.2, 0, f_lake, fill=(240, 246, 250), halo=(30, 70, 110, 150))
+
     # ---- region names ----
     big = _font(int(r * 2.1), italic=True)
     for name, (lon, lat) in {"SÃO PAULO": (-49.6, -22.45), "SANTA CATARINA": (-50.4, -26.85),
