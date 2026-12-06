@@ -2,7 +2,9 @@
 
 Kit para criar mapas próprios do **Civilization VII (PC)**: gera um preview em PNG, empacota o mapa como mod e instala na pasta do jogo. Inclui um mapa do **Paraná** feito com dados geográficos reais: relevo, rios, represas, baías, biomas e cidades.
 
-![Preview do Paraná](docs/img/parana-preview.png)
+![Mapa do Paraná](docs/img/parana-map.png)
+
+<sub>Mapa ilustrado gerado pelo próprio kit (`python -m civmap.render_pretty parana`). O preview técnico, com hexes e legenda de terrenos, está em [docs/img/parana-preview.png](docs/img/parana-preview.png).</sub>
 
 ## Só quero jogar o mapa do Paraná
 
@@ -43,7 +45,8 @@ O Civ só lê os mods ao iniciar, então **feche e abra o jogo** a cada nova ver
 | `civmap from-image "Nome" img.png` | mapa a partir de uma imagem |
 | `civmap generate parana` | regera o Paraná a partir dos dados geográficos (precisa de `data/raw/`, veja [docs/DATA.md](docs/DATA.md)) |
 | `civmap check <nome>` | valida: tamanho, passagens, espaço para cidades, navegação dos rios |
-| `civmap preview <nome>` | gera o PNG |
+| `civmap preview <nome>` | gera o PNG técnico (hexes, terrenos, inícios) |
+| `python -m civmap.render_pretty <nome>` | gera o mapa ilustrado (relevo real sombreado, rios, cidades, maravilhas); precisa do ETOPO em `data/raw/` para o relevo fino |
 | `civmap build <nome>` | gera o mod em `build/<mod-id>/` |
 | `civmap deploy <nome>` | build e instalação no jogo |
 | `civmap pack <nome>` | build em `.zip` para compartilhar (o do Paraná fica em `dist/`) |
