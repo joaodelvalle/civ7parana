@@ -106,7 +106,7 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
     rng = np.random.default_rng(seed)
     w, h = proj.width, proj.height
     hw, vs = SQRT3 * r, 1.5 * r
-    pad_x, pad_top, pad_bot = int(3 * r), int(7.5 * r), int(3 * r)
+    pad_x, pad_top, pad_bot = int(4.5 * r), int(9 * r), int(8 * r)
     W = int(hw * (w + 0.5) + 2 * pad_x)
     H = int(vs * (h - 1) + 2 * r + pad_top + pad_bot)
 
@@ -522,19 +522,19 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
     halo_text((cx, cy - cr - r * 0.3), "N", _font(int(r * 1.3), bold=True), anchor="ms", hw_=2)
 
     # legend
-    fl2 = _font(int(r * 1.0))
-    lx, ly = mx0 + 2, my1 + r * 1.9
+    fl2 = _font(int(r * 1.2))
+    lx, ly = mx0 + 2, my1 + r * 3.2
     items = [("rect", (150, 30, 40), "capital"), ("dot", (30, 26, 22), "cidade"),
              ("star", GOLD, "maravilha natural"), ("line", RIVER, "rio navegável"),
              ("dash", (120, 60, 70), "divisa do Paraná"), ("pale", (215, 210, 196), "Terras Distantes")]
     x = lx
     for kind, col, label in items:
-        s = r * 0.45
+        s = r * 0.55
         y = ly
         if kind == "rect":
             d.rectangle((x, y - s, x + 2 * s, y + s), fill=col)
         elif kind == "dot":
-            d.ellipse((x, y - s, x + 2 * s, y + s), fill=col)
+            d.ellipse((x, y - s, x + 2 * s, y + s), fill=col, outline=(255, 250, 235), width=2)
         elif kind == "star":
             pts_ = [(x + s + s * 1.2 * (1 if i % 2 == 0 else 0.45) * math.cos(math.radians(-90 + 36 * i)),
                      y + s * 1.2 * (1 if i % 2 == 0 else 0.45) * math.sin(math.radians(-90 + 36 * i))) for i in range(10)]
@@ -547,9 +547,9 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
         elif kind == "pale":
             d.rectangle((x, y - s, x + 2.6 * s, y + s), fill=col, outline=(150, 140, 120))
         d.text((x + 3.2 * s, y), label, font=fl2, fill=INK_, anchor="lm")
-        x += 3.2 * s + d.textlength(label, font=fl2) + r * 1.6
+        x += 3.2 * s + d.textlength(label, font=fl2) + r * 2.6
     note = "Relevo: NOAA ETOPO 2022 · Rios: WWF HydroRIVERS · Municípios: IBGE · Natural Earth"
-    d.text((mx1, ly), note, font=_font(int(r * 0.8), italic=True), fill=TH["ink2"], anchor="rm")
+    d.text((mx0 + 2, ly + r * 2.6), note, font=_font(int(r * 0.95), italic=True), fill=TH["ink2"], anchor="lm")
 
     out.save(out_path, optimize=True)
     return out_path
