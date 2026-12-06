@@ -5,6 +5,9 @@
 const CITIES = {{CITIES}};
 const W = {{WIDTH}}, H = {{HEIGHT}};
 const RADII = [2, 4, 7, 12];
+// One-off repair for a game played before the conquest fix: "x,y" -> the
+// conquered city's original name and the real name we wrongly gave it.
+const RESTORE = {{RESTORE}};
 
 function log(m) { console.warn("[civmap-names] " + m); }
 
@@ -35,9 +38,39 @@ function pickName(x, y) {
     return null;
 }
 
+function sendName(cityID, name) {
+    const args = { Name: Locale.toUpper(name) };
+    const res = Game.CityCommands.canStart(cityID, CityCommandTypes.NAME_CITY, args, false);
+    if (res && res.Success) { Game.CityCommands.sendRequest(cityID, CityCommandTypes.NAME_CITY, args); return true; }
+    return false;
+}
+
+// Only settlements we founded ourselves, still carrying the game's default
+// name, get a real Paraná name. Conquered cities keep their name (as the base
+// game does), and so does any name already set by us or by the player:
+// CityInitialized also fires for every city when a save is loaded.
+function shouldRename(city) {
+    const raw = city.name;
+    const isDefault = typeof raw === "string" && raw.indexOf("LOC_") === 0;
+    const founded = city.originalOwner === undefined || city.originalOwner === city.owner;
+    return isDefault && founded;
+}
+
+function restoreConquered(city, cityID) {
+    const loc = city.location;
+    const r = RESTORE[loc.x + "," + loc.y];
+    if (!r) return;
+    if (city.originalOwner === undefined || city.originalOwner === city.owner) return;
+    if (Locale.compose(city.name).toUpperCase() !== r.ours.toUpperCase()) return;
+    try {
+        log((sendName(cityID, r.name) ? "restored " : "could not restore ") + r.ours + " -> " + r.name + " at " + loc.x + "," + loc.y);
+    } catch (e) { log("restore failed: " + e); }
+}
+
 function rename(cityID) {
     const city = Cities.get(cityID);
     if (!city) return;
+    if (!shouldRename(city)) { restoreConquered(city, cityID); return; }
     const loc = city.location;
     const name = pickName(loc.x, loc.y);
     if (!name) { log("no real name near " + loc.x + "," + loc.y); return; }
@@ -87,6 +120,15 @@ engine.whenReady.then(() => {
     if (!onThisMap()) return;
     log("active, " + CITIES.length + " names");
     cliffReport();
+    // repair pass over our cities once the game is loaded
+    setTimeout(() => {
+        try {
+            const me = Players.get(GameContext.localPlayerID);
+            const list = me && me.Cities ? me.Cities.getCities() : [];
+            for (const c of list) restoreConquered(c, c.id);
+            log("repair pass over " + list.length + " cities");
+        } catch (e) { log("repair pass failed: " + e); }
+    }, 3000);
     engine.on("CityInitialized", (data) => {
         try { rename(data.cityID); } catch (e) { log("error: " + e); }
     });

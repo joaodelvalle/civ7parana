@@ -46,3 +46,7 @@ Versão do jogo nos testes: 1.5.x, com DLCs (inclusive as maravilhas de montanha
 
 ## Maravilhas naturais aleatórias
 - O `addNaturalWonders` do jogo pôs Thera (vulcão-ilha no mar) no canal de 2 hexes da costura e fechou a passagem para barcos. Trocado por `placeRandomWonders`: nunca a menos de 2 hexes de água ou rio navegável, e a pelo menos 6 de outra maravilha.
+
+## Nomes de cidades
+- `CityInitialized` dispara também em cidade conquistada e ao carregar o save. Renomear só quando `city.originalOwner === city.owner` e o nome cru ainda é chave `LOC_` (nome padrão).
+- `maps/<key>/city-restore.json`: reparo pontual de um jogo antigo ("x,y" → nome original), aplicado só a cidades conquistadas que ainda têm o nome que demos.

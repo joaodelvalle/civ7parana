@@ -113,6 +113,9 @@ def build(proj):
         cities = [{"name": c["name"], "x": c["hex"][0], "y": H - 1 - c["hex"][1]} for c in proj.cities]
         names_js = (names_js.replace("{{CITIES}}", json.dumps(cities, ensure_ascii=False))
                     .replace("{{WIDTH}}", str(proj.width)).replace("{{HEIGHT}}", str(proj.height)))
+        rpath = proj.path / "city-restore.json"
+        restore = json.loads(rpath.read_text(encoding="utf-8")) if rpath.exists() else {}
+        names_js = names_js.replace("{{RESTORE}}", json.dumps(restore, ensure_ascii=False))
         (out / "ui" / "city-names.js").write_text(names_js, encoding="utf-8")
         ui_items += """
         <UIScripts>
