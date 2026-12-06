@@ -62,3 +62,24 @@ FOREIGN = [
     ("Capioví", -55.06, -26.93), ("San Vicente (AR)", -54.49, -26.99), ("Pozo Azul", -54.33, -26.26),
     ("Colonia Delicia", -54.53, -26.20), ("Garuhapé", -54.90, -26.82), ("Campo Viera", -55.03, -27.33),
 ]
+
+# Approximate populations (rounded, for ranking only) of the Paraguayan and
+# Argentine places above; Brazilian ones come from data/pop-municipios-2019.csv.
+FOREIGN_POP = {
+    "Ciudad del Este": 300000, "Hernandarias": 80000, "Presidente Franco": 100000,
+    "Salto del Guairá": 30000, "Minga Guazú": 90000, "Santa Rita": 35000, "Katueté": 12000,
+    "Naranjal": 10000, "Puerto Iguazú": 85000, "Eldorado (AR)": 65000,
+    "Bernardo de Irigoyen": 15000, "San Pedro (AR)": 32000, "Montecarlo": 25000, "Wanda": 18000,
+    "Juan E. O'Leary": 20000, "Itakyry": 25000, "Yguazú": 20000, "Juan León Mallorquín": 25000,
+    "Los Cedrales": 10000, "Santa Rosa del Monday": 15000, "Domingo Martínez de Irala": 8000,
+    "Ñacunday": 8000, "San Alberto": 12000, "Minga Porá": 15000, "Mbaracayú": 10000,
+    "Tavapy": 8000, "Iruña": 8000, "La Paloma": 7000, "Nueva Esperanza": 8000,
+    "Corpus Christi": 12000, "Ypejhú": 7000, "Itanará": 6000, "Puente Kyhá": 6000,
+    "Natalio": 15000, "María Auxiliadora": 15000, "Capitán Meza": 10000,
+    "Tomás Romero Pereira": 20000, "Edelira": 18000, "Itapúa Poty": 15000,
+    "Puerto Esperanza": 20000, "Puerto Libertad": 10000, "Puerto Piray": 10000,
+    "San Antonio (AR)": 9000, "Comandante Andresito": 25000, "Dos de Mayo": 15000,
+    "Aristóbulo del Valle": 25000, "Jardín América": 25000, "Puerto Rico (AR)": 20000,
+    "Capioví": 7000, "San Vicente (AR)": 40000, "Pozo Azul": 10000, "Colonia Delicia": 7000,
+    "Garuhapé": 9000, "Campo Viera": 12000,
+}

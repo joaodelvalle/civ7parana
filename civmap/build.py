@@ -110,7 +110,8 @@ def build(proj):
     if proj.cities:
         (out / "ui").mkdir(exist_ok=True)
         names_js = (TEMPLATE.parent / "city-names.js").read_text(encoding="utf-8")
-        cities = [{"name": c["name"], "x": c["hex"][0], "y": H - 1 - c["hex"][1]} for c in proj.cities]
+        cities = [{"name": c["name"], "x": c["hex"][0], "y": H - 1 - c["hex"][1], "pop": c.get("pop", 0)}
+                  for c in proj.cities]
         names_js = (names_js.replace("{{CITIES}}", json.dumps(cities, ensure_ascii=False))
                     .replace("{{WIDTH}}", str(proj.width)).replace("{{HEIGHT}}", str(proj.height)))
         rpath = proj.path / "city-restore.json"

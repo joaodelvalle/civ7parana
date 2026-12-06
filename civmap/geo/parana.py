@@ -8,6 +8,7 @@ Layers written to maps/parana/layers/ (JSON, keyed by "col,row" of terrain.txt):
   cities.json  real place names with their hex, in priority order
 """
 import json
+from pathlib import Path
 from collections import deque
 
 from shapely.geometry import Point
@@ -47,7 +48,8 @@ def classify(grid):
 
 
 def zones(grid, cells):
-    """home = Paraná land, strip = neighbouring land within STRIP hexes, frame = the rest."""
+    """
+home = Paraná land, strip = neighbouring land within STRIP hexes, frame = the rest."""
     dist = {}
     q = deque()
     for k, v in cells.items():
@@ -355,6 +357,30 @@ def separate_distant_lands(proj, min_water=2, log=print):
         f"Paraná aberto +{n_open}, pontes fechadas +{n_bridge}, alargado +{widened}, canal na costura +{n_seam}")
 
 
+def snap_cities_to_land(proj, g, src, log=print):
+    """A place whose hex became water (widened Paraná, reservoirs) moves to the
+    land hex whose centre is closest to its real coordinates, so it keeps the
+    right side of the river (homeland or Distant Lands) in game."""
+    import math
+    w, h = proj.width, proj.height
+    land = [(c, r) for r in range(h) for c in range(w) if proj.rows[r][c] not in ".~=" and proj.regions[r][c] != "-"]
+    moved = 0
+    for city, info in zip(proj.cities, src):
+        c, r = city["hex"]
+        if proj.rows[r][c] not in ".~=" and proj.regions[r][c] != "-":
+            continue
+        lon, lat = info["lon"], info["lat"]
+        k = math.cos(math.radians(lat))
+
+        def d(t):
+            lo, la = g.center(t[0], h - 1 - t[1])
+            return ((lo - lon) * k) ** 2 + (la - lat) ** 2
+        near = [t for t in land if abs(t[0] - c) <= 6 and abs(t[1] - r) <= 6] or land
+        city["hex"] = list(min(near, key=d))
+        moved += 1
+    log(f"  cidades em hex de água realocadas para a terra mais próxima: {moved}")
+
+
 def open_river_mouths(proj, max_len=8, log=print):
     """A river basin whose water never reaches the sea (e.g. the Ribeira ending in
     a lagoon one hex short of the coast) gets a short coastal channel ('.')
@@ -426,7 +452,7 @@ def _no_loops(seq):
 def build_cities(grid):
     out, seen = [], set()
 
-    def add(name, lon, lat, country):
+    def add(name, lon, lat, country, p=0):
         h = grid.to_hex(lon, lat)
         if not h or name in seen:
             return
@@ -434,26 +460,37 @@ def build_cities(grid):
         if not (lo0 <= lon <= lo1 and la0 <= lat <= la1):
             return
         seen.add(name)
-        out.append({"name": name, "hex": list(h), "lon": round(lon, 4), "lat": round(lat, 4), "where": country})
+        out.append({"name": name, "hex": list(h), "lon": round(lon, 4), "lat": round(lat, 4), "where": country, "pop": p})
 
     mun = {uf: {m[0]: m for m in sources.municipalities(uf)} for uf in ("41", "35", "42", "50")}
+    import csv
+    import unicodedata
+    norm = lambda s: unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower().replace("'", "").replace("-", " ")
+    UF = {"PR": "41", "SP": "35", "SC": "42", "MS": "50"}
+    pop = {}
+    with open(Path(__file__).resolve().parents[2] / "data" / "pop-municipios-2019.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            pop[(UF[r["uf"]], norm(r["municipio"]))] = int(r["pop2019"])
     for name in citydata.PR_PRIORITY:
         m = mun["41"].get(name)
         if m:
-            add(name, m[1], m[2], "PR")
+            add(name, m[1], m[2], "PR", pop.get(("41", norm(name)), 0))
         else:
             print("  aviso: município não encontrado:", name)
     for uf, names in citydata.NEIGHBOR_PRIORITY.items():
         for name in names:
             m = mun[uf].get(name)
             if m:
-                add(name, m[1], m[2], uf)
+                add(name, m[1], m[2], uf, pop.get((uf, norm(name)), 0))
     for name, lon, lat in citydata.FOREIGN:
-        add(name, lon, lat, "PY/AR")
+        add(name, lon, lat, "PY/AR", citydata.FOREIGN_POP.get(name, 5000))
     # fallback: every remaining municipality inside the map
     for uf in ("41", "35", "42", "50"):
         for name, lon, lat, _ in sorted(mun[uf].values()):
-            add(name, lon, lat, uf)
+            add(name, lon, lat, uf, pop.get((uf, norm(name)), 0))
+    missing = [c["name"] for c in out if not c["pop"]]
+    print(f"  cidades: {len(out)} nomes, {len(out) - len(missing)} com população" +
+          (f"; sem população: {', '.join(missing[:8])}" if missing else ""))
     return out
 
 
@@ -860,7 +897,7 @@ def build(dramatic=True, parana_width=2):
         rv["path"] = [list(t) for t in _no_loops([tuple(t) for t in rv["path"]])]
     rivers_out = [rv for rv in rivers_out if len(rv["path"]) > 1]
     cities = build_cities(g)
-    cities_out = [{"name": c["name"], "hex": [c["hex"][0], g.rows - 1 - c["hex"][1]]} for c in cities]
+    cities_out = [{"name": c["name"], "hex": [c["hex"][0], g.rows - 1 - c["hex"][1]], "pop": c["pop"]} for c in cities]
 
     proj = MapProject("parana", path, settings, to_rows(g, tile), to_rows(g, region),
                       to_rows(g, feature), rivers_out, cities_out)
@@ -873,6 +910,7 @@ def build(dramatic=True, parana_width=2):
     checks.fix_pockets(proj)
     open_river_mouths(proj)
     separate_distant_lands(proj)
+    snap_cities_to_land(proj, g, cities)
     from .. import elevation as elev
     # passes first (they only turn mountains into hills), then the flowing elevation
     proj.elevation = [[0] * g.cols for _ in range(g.rows)]
