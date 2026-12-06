@@ -4,7 +4,26 @@ Kit para criar mapas próprios do **Civilization VII (PC)**: gera um preview em 
 
 ![Preview do Paraná](docs/img/parana-preview.png)
 
-## Começando (Windows)
+## Só quero jogar o mapa do Paraná
+
+Não precisa de Python nem de nada além do jogo.
+
+1. Baixe [`dist/joao-parana.zip`](dist/joao-parana.zip) (botão **Download raw file** na página do arquivo).
+2. Feche o Civ VII.
+3. Abra a pasta de mods: tecle `Win + R`, cole o caminho abaixo e dê Enter (crie a pasta `Mods` se não existir):
+   ```
+   %LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VII\Mods
+   ```
+4. Extraia o zip ali dentro. Deve ficar `...\Mods\joao-parana\joao-parana.modinfo`.
+5. Abra o jogo, vá em **Conteúdo adicional → Mods** e confira que **Paraná** está ativado.
+6. **Criar jogo** → Era **Antiguidade** → mapa **Paraná** (categoria *Regional*). De 4 a 8 jogadores; o padrão é 6.
+
+Para atualizar, apague a pasta `joao-parana` e repita os passos. Para desinstalar, só apague a pasta.
+Testado no PC (Windows/Steam). Se o jogo acusar erro de configuração ao iniciar, desative outros mods de mapa e tente de novo.
+
+**English:** download `dist/joao-parana.zip`, unzip it into `%LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VII\Mods` (so you get `Mods\joao-parana\joao-parana.modinfo`), restart Civ VII, check the mod is enabled under *Additional Content → Mods*, then create an Antiquity game and pick the **Paraná** map (Regional). 4–8 players, 6 by default.
+
+## Para desenvolver (Windows)
 
 ```bat
 pip install -r requirements.txt
@@ -27,7 +46,7 @@ O Civ só lê os mods ao iniciar, então **feche e abra o jogo** a cada nova ver
 | `civmap preview <nome>` | gera o PNG |
 | `civmap build <nome>` | gera o mod em `build/<mod-id>/` |
 | `civmap deploy <nome>` | build e instalação no jogo |
-| `civmap pack <nome>` | build em `.zip` para compartilhar |
+| `civmap pack <nome>` | build em `.zip` para compartilhar (o do Paraná fica em `dist/`) |
 | `civmap test [nome]` | roda o map script num motor simulado (precisa de Node 18+) |
 | `civmap logs` | linhas `[civmap]` do log do jogo |
 | `python -m pytest` | testes do lado Python |
