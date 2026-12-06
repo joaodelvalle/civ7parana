@@ -60,8 +60,10 @@ Mais detalhes:
 | | |
 |---|---|
 | Tamanho | 112 × 92 hexes (~7,3 km por hex), contínuo leste-oeste |
-| Jogadores | 6 por padrão (4 no Paraná e 2 nas Distant Lands), de 4 a 8 |
+| Jogadores | 6 por padrão (4 começam no Paraná e 2 nas Distant Lands), de 4 a 8 |
+| Distant Lands | só o oeste do rio Paraná (MS e Paraguai). SP, SC e Misiones são terra natal, livres desde o início. O Paraná tem ao menos 2 hexes de água em toda a extensão |
 | Rios navegáveis | Paraná, Paranapanema, Iguaçu (desde a Serra do Mar), Ivaí, Tibagi, Piquiri, Cinzas, Itararé, Pirapó, Chopim, Ivinheima, Ribeira |
 | Represas e baías | Itaipu, Porto Primavera, Capivara, Chavantes, as do Iguaçu; baías de Paranaguá, Guaratuba e Babitonga |
 | Maravilhas | Cataratas do Iguaçu, Vila Velha, Cânion Guartelá, Pico Paraná, Floresta das Araucárias (com nomes reais) |
-| Cidades | cidade fundada recebe o nome do município real mais próximo (854 nomes) |
+| Cidades | cidade que você funda recebe o nome da **maior** cidade real livre a até 4 hexes (população IBGE, piso de 15 mil; amplia a busca se não houver). Conquistadas mantêm o nome. 854 nomes |
+| Ícone | ícone próprio na tela de escolha de mapa, categoria Regional |

@@ -4,6 +4,7 @@
 | Arquivo | Fonte | Licença |
 |---|---|---|
 | `mun-41/35/42/50.json` | Malha municipal do IBGE (PR, SP, SC, MS) via [tbrugz/geodata-br](https://github.com/tbrugz/geodata-br) | dados públicos IBGE |
+| `pop-municipios-2019.csv` | Estimativa de população 2019 do IBGE (tabela SIDRA 6579) para PR, SP, SC e MS, via [open-geodata/br_ibge_sidra](https://github.com/open-geodata/br_ibge_sidra) | dados públicos IBGE; repositório MIT |
 | `ne_admin0/admin1/lakes/rivers.geojson` | [Natural Earth](https://www.naturalearthdata.com/) 1:10m, recortado para 58°W–45°W, 29°S–20°S | domínio público |
 
 ## Fora do git (`data/raw/`, baixar manualmente)
@@ -33,4 +34,4 @@ json.dump(out, open("data/raw/hydrorivers_region.json", "w"))
 HydroRIVERS: Lehner & Grill (2013), licença própria do HydroSHEDS (uso livre com citação). ETOPO 2022: NOAA NCEI, domínio público.
 
 ## Feito à mão
-`civmap/geo/parana_features.py` (baías, represas, ilhas, passagens, maravilhas, polígonos de vegetação, regiões de recursos) e `civmap/geo/cities.py` (ordem das cidades e as localidades do Paraguai e da Argentina, com coordenadas aproximadas).
+`civmap/geo/parana_features.py` (baías, represas, ilhas, passagens, maravilhas, polígonos de vegetação, regiões de recursos) e `civmap/geo/cities.py` (ordem das cidades e as localidades do Paraguai e da Argentina, com coordenadas e populações aproximadas em `FOREIGN_POP`, usadas só para ordenar).

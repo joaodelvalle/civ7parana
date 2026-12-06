@@ -25,17 +25,18 @@ Dono: João (Curitiba). Jogo: Civ VII 1.5.x no Windows, com DLCs.
 |---|---|
 | Recorte | O Paraná no centro, com SP, SC, MS, Paraguai, Misiones e o Atlântico em volta. Sem moldura de montanhas: o entorno é terreno normal, um pouco mais pobre. |
 | Tamanho | 112×92 hexes (~7,3 km/hex). 128×80 ficaria quase o dobro do Huge do jogo. |
-| Continuidade | `wrapX`: saindo do Paraguai para oeste se chega ao Atlântico. Há uma faixa de praia na emenda. |
-| Jogadores | 6 por padrão (4 no Paraná e 2 nas Distant Lands), de 4 a 8. Inícios aleatórios. |
-| Distant Lands | Tudo fora do Paraná (atrás dos rios de fronteira). Risco conhecido: não fica separado por oceano. |
+| Continuidade | `wrapX`. Na emenda há um canal de mar de 2 hexes (para o Paraguai, Distant Lands, não encostar por terra em SP); navios atravessam. |
+| Jogadores | 6 por padrão, de 4 a 8. Inícios aleatórios: os da terra natal só **dentro do Paraná** (região `H`), os outros 2 a oeste do rio Paraná. |
+| Distant Lands | Só o que fica a oeste do rio Paraná (MS e Paraguai). SP, SC e Misiones são terra natal sem inícios (região `h`). O Paraná é água aberta com ≥2 hexes em toda a extensão, para as duas regiões nunca se tocarem por terra (o build falha se tocarem). Rios navegáveis que encostam na terra natal são terra natal em todo o trecho. |
 | Rios | Navegáveis de ponta a ponta: Paraná (2 hexes de largura), Paranapanema, Iguaçu (da Serra do Mar a Foz), Ivaí, Tibagi, Piquiri, Cinzas, Itararé, Pirapó, Chopim, Ivinheima, Ribeira. Os demais são rios menores, e riachos viram tiles úmidos. |
 | Represas e lagos | Ampliadas para o jogo: Itaipu, Porto Primavera, Rosana, Taquaruçu, Capivara, Chavantes, Foz do Areia, Segredo, Salto Santiago, Salto Osório, Salto Caxias, Mauá. Com lótus. |
 | Baías e ilhas | Paranaguá, Laranjeiras, Antonina, Guaratuba, Babitonga, Guaraqueçaba. Ilhas: Mel, Peças, Superagui, Cardoso, Comprida e São Francisco. |
 | Relevo | Exagerado e fiel ao macrorrelevo: Serra do Mar e três planaltos descendo para oeste, escarpas como colinas e montanhas, sempre com passagens (11 estradas reais garantidas). |
 | Biomas | Mata Atlântica e Serra do Mar como tropical com floresta densa. Planaltos como pradaria com araucárias. Campos Gerais abertos. Norte e noroeste como planície fértil. |
-| Maravilhas | Lugares reais com maravilhas do jogo, renomeadas: Cataratas do Iguaçu (Iguazu), Vila Velha (Zhangjiajie), Guartelá (Grand Canyon), Pico Paraná (Machapuchare), Araucárias (Redwood). Mais algumas aleatórias até completar 8. |
+| Maravilhas | Lugares reais com maravilhas do jogo, renomeadas: Cataratas do Iguaçu (Iguazu), Vila Velha (Zhangjiajie), Guartelá (Grand Canyon), Pico Paraná (Machapuchare), Araucárias (Redwood). Mais algumas aleatórias, sempre longe de água (a ≥2 hexes de mar, lago ou rio navegável). |
 | Recursos | Aleatórios do jogo, mais ~50 plausíveis por região (cavalos e lã nos Campos Gerais, café e algodão no norte, peixe no litoral, chá onde há erva-mate…). |
-| Cidades | Toda cidade fundada recebe o nome do município real mais próximo, em ordem de população (854 nomes de PR, SP, SC, MS, Paraguai e Misiones). Experimental. |
+| Cidades | Cidade fundada por você recebe o nome da maior cidade real livre: ≥15 mil hab. a até 4 hexes; senão ≥15 mil a até 7; senão qualquer tamanho a até 4, 7, 12. Só nomes do mesmo lado da divisa. Conquistadas e nomes já definidos não mudam. IA não pode ser renomeada (o jogo só deixa o dono). 854 nomes de PR, SP, SC, MS, Paraguai e Misiones. |
+| Ícone | Ícone no estilo dos mapas oficiais na tela de escolha (script de UI, o jogo não tem campo de ícone para mod) e categoria Regional. |
 | Penhascos | Queríamos nas escarpas, com passagens. Estão **desligados** porque quebravam os rios (veja CIV7-NOTES). |
 
 ## Fontes de dados
@@ -46,14 +47,13 @@ Detalhes e licenças em [DATA.md](DATA.md).
 - **Costa, países, estados, lagos e rios grandes:** Natural Earth 1:10m.
 - **Feito à mão** (`civmap/geo/parana_features.py`): baías, represas, ilhas, passagens, maravilhas, polígonos de vegetação (Campos Gerais, cerrado, Parque do Iguaçu), regiões de recursos, ordem de importância das cidades e cidades do Paraguai e da Argentina.
 
-## Estado atual (v6) e pendências
-- [ ] Confirmar no jogo que os rios navegáveis ficam contínuos com a elevação do próprio jogo (v6).
-- [ ] Se a v6 funcionar, tentar devolver o relevo de forma segura (por exemplo só colinas e montanhas, ou elevação sem mexer nos hexes de água).
-- [ ] Cataratas do Iguaçu: às vezes não entram (cataratas exigem geometria de rio e penhasco).
-- [ ] Renomeador de cidades: confirmar que funciona e persiste no save.
-- [ ] Nomes de continentes por estado ou ilha: não achamos API. Investigar.
+## Estado atual (dez/2026) e pendências
+Jogável: uma partida inteira (turno 237, Era Moderna) jogada com a build de 30/11.
+- [ ] Confirmar no jogo a nova regra de nomes (maior cidade no raio de 4) e a restauração dos nomes das cidades conquistadas (`maps/parana/city-restore.json`).
+- [ ] Recursos bônus: poucos no interior (o jogo põe a maioria na costa). Opção: garantir alguns por região na lista fixa.
+- [ ] Cataratas do Iguaçu: às vezes não entram (exigem geometria de rio e penhasco).
+- [ ] Nomes de continentes por estado ou ilha: não achamos API.
 - [ ] Penhascos nas escarpas sem quebrar rios.
-- [ ] GitHub: falta conectar a conta e criar o repositório.
 
 ## Como trabalhar
 1. Edite o gerador (`civmap/geo/…`) ou os arquivos do mapa, depois rode `civmap generate parana` (ou edite `maps/parana/` direto).

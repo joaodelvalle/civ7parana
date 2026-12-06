@@ -23,3 +23,7 @@ dados reais (data/)          maps/<nome>/ (texto)            build/<mod-id>/ (mo
 ## Testes
 - `python -m pytest`: grade, contiguidade de rios, rede de água e o build do mod.
 - `civmap test`: roda o map script gerado num motor simulado (`tests/js/run-mock.mjs`) com 4, 6 e 8 jogadores.
+
+## Scripts de UI (rodam durante o jogo, não na geração)
+- `ui/city-names.js`: renomeia cidades fundadas pelo jogador (comando `NAME_CITY`, o mesmo da caixa de nome). Regras em `TIERS`; ver CONTEXT.md.
+- `ui/map-icon.js` (escopo shell): põe o ícone do mapa no cartão da tela de escolha.

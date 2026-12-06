@@ -2,6 +2,14 @@
 
 
 
+
+## 1.1 — 2026-12-06 (build 7b60c8b)
+- **Rios navegáveis:** sem zigue-zague de duas fileiras; rios que encostam na terra natal são terra natal em todo o trecho (Distant Lands travava barcos, região neutra travava unidades terrestres); costa baixa junto ao mar.
+- **Distant Lands = oeste do rio Paraná.** SP, SC e Misiones viram terra natal (sem inícios). Paraná aberto com ≥2 hexes de água em toda a extensão; canal de mar na emenda do wrap.
+- **Inícios** da terra natal só dentro do Paraná.
+- **Maravilhas aleatórias** longe de água (Thera fechava o canal da emenda).
+- **Nomes de cidades:** maior cidade real livre no raio de 4 hexes (população IBGE 2019, piso 15 mil), do mesmo lado da divisa; conquistadas mantêm o nome; reparo dos nomes conquistados do jogo de dez/2026. 45 nomes que caíram em hex de água foram para a terra mais próxima.
+- Diagnósticos no log: regiões dos rios, penhascos no jogo, maravilhas aleatórias.
 ## 1.0 — 2026-11-29 (build e70fa08) — primeira versão jogável
 - v8: Paraná como faixa larga de água contínua; último hex de cada rio aponta para a água onde deságua; junções rio↔represa alargadas; foz do Ribeira aberta para o mar.
 - v9: ligações curtas entre represas viram água (Paranapanema e Iguaçu como cadeias contínuas).
