@@ -89,8 +89,20 @@ def _smooth_path(pts, steps=6):
     return out
 
 
+THEMES = {
+    # parchment atlas
+    "atlas": dict(paper=PAPER, ink=INK, ink2=(90, 74, 56), label=INK, halo=(245, 238, 222, 210),
+                  frame=INK, title=INK, wonder=(110, 70, 20), region=(90, 76, 60, 170), hexes=False),
+    # Civ VII look: hex tiles, dark slate and gold
+    "civ": dict(paper=(16, 19, 26), ink=(214, 190, 136), ink2=(176, 160, 128), label=(248, 244, 232),
+                halo=(18, 20, 26, 200), frame=(196, 164, 100), title=(222, 196, 138), wonder=(240, 206, 130),
+                region=(250, 244, 228, 150), hexes=True),
+}
+
+
 def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civilization VII",
-           n_labels=34, seed=7):
+           n_labels=34, seed=7, style="atlas"):
+    TH = THEMES[style]
     rng = np.random.default_rng(seed)
     w, h = proj.width, proj.height
     hw, vs = SQRT3 * r, 1.5 * r
@@ -106,8 +118,9 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
     cells = [(c, row) for row in range(h) for c in range(w)]
     pts = np.array([center(c, row) for c, row in cells])
     yy, xx = np.mgrid[0:H, 0:W]
-    _, idx = cKDTree(pts).query(np.c_[xx.ravel() + 0.5, yy.ravel() + 0.5])
+    hexdist, idx = cKDTree(pts).query(np.c_[xx.ravel() + 0.5, yy.ravel() + 0.5])
     idx = idx.reshape(H, W)
+    hexdist = hexdist.reshape(H, W) / r          # 0 at the centre, ~0.87-1 at the edge
     inside = (xx >= pad_x) & (xx <= pad_x + hw * (w + 0.5)) & (yy >= pad_top) & (yy <= pad_top + vs * (h - 1) + 2 * r)
 
     def field(fn, dtype=float):
@@ -123,9 +136,12 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
     ocean_hex = field(lambda c, row: ch(c, row) == "~", bool)
 
     # organic coastline: blur the hex mask and threshold
-    soft = ndimage.gaussian_filter(water_hex.astype(float), r * 0.6)
-    water = soft > 0.5
-    ocean = ndimage.gaussian_filter(ocean_hex.astype(float), r * 0.6) > 0.5
+    if TH["hexes"]:                              # Civ look: water follows the hexes
+        water, ocean = water_hex, ocean_hex
+    else:
+        soft = ndimage.gaussian_filter(water_hex.astype(float), r * 0.6)
+        water = soft > 0.5
+        ocean = ndimage.gaussian_filter(ocean_hex.astype(float), r * 0.6) > 0.5
 
     # ---- relief: the real DEM (ETOPO 2022) resampled to the picture, so the
     # hillshade shows real valleys and escarpments; per-hex mean as fallback ----
@@ -209,8 +225,19 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
     wcol = wcol * (1 - 0.35 * glow) + np.array([160, 200, 210]) * 0.35 * glow
     rgb = np.where(water[..., None], wcol, rgb)
 
+    if TH["hexes"]:
+        # each tile slightly different and bevelled toward its edge, like the game's tiles
+        jitter = rng.uniform(-1, 1, len(cells))[idx]
+        bevel = np.clip((hexdist - 0.62) / 0.3, 0, 1)
+        rgb = rgb * (1 + 0.035 * jitter[..., None]) * (1 - 0.09 * bevel[..., None])
     img = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB")
     d = ImageDraw.Draw(img, "RGBA")
+    if TH["hexes"]:
+        for (c, row) in cells:
+            cx, cy = center(c, row)
+            poly = [(cx + r * math.cos(math.radians(60 * i - 30)), cy + r * math.sin(math.radians(60 * i - 30))) for i in range(6)]
+            wet = ch(c, row) in ".~"
+            d.line(poly + [poly[0]], fill=(255, 255, 255, 26) if wet else (20, 18, 12, 52), width=1)
 
     # ---- forests: stippled tree dots ----
     fch = lambda c, row: proj.features[row][c] if proj.features else "."
@@ -280,7 +307,9 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
     img.paste(Image.new("RGB", img.size, (120, 60, 70)), (0, 0), border.point(lambda v: int(v * 0.85)))
     d = ImageDraw.Draw(img, "RGBA")
 
-    def halo_text(xy, text, font, fill=INK, halo=(245, 238, 222, 210), anchor="ls", hw_=3):
+    def halo_text(xy, text, font, fill=None, halo=None, anchor="ls", hw_=3):
+        fill = TH["label"] if fill is None else fill
+        halo = TH["halo"] if halo is None else halo
         x, y = xy
         for dx in range(-hw_, hw_ + 1):
             for dy in range(-hw_, hw_ + 1):
@@ -383,11 +412,11 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
         c, row = map(int, best.split(","))
         x, y = center(c, row)
         spaced = " ".join(name)
-        col = (40, 70, 110, 200) if "OCEANO" in name else (90, 76, 60, 170)
+        col = (40, 70, 110, 200) if "OCEANO" in name else TH["region"]
         if "OCEANO" in name:
             d.text((x, y), spaced, font=big, fill=(200, 220, 235, 190), anchor="mm")
         else:
-            halo_text((x, y), spaced, big, fill=col, halo=(240, 232, 210, 110), anchor="mm", hw_=2)
+            halo_text((x, y), spaced, big, fill=col, halo=(TH["halo"][:3] + (110,)), anchor="mm", hw_=2)
 
     # ---- wonders ----
     wonder_boxes = []
@@ -401,7 +430,7 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
             rr = r * (0.75 if i % 2 == 0 else 0.32)
             pts_.append((x + rr * math.cos(a), y + rr * math.sin(a)))
         d.polygon(pts_, fill=GOLD + (255,), outline=(90, 60, 20, 255))
-        halo_text((x + r * 0.9, y + r * 1.05), wd["name"], star, fill=(110, 70, 20), anchor="ls", hw_=2)
+        halo_text((x + r * 0.9, y + r * 1.05), wd["name"], star, fill=TH["wonder"], anchor="ls", hw_=2)
         wonder_boxes.append((x - r, y - r, x + r * 1.2 + d.textlength(wd["name"], font=star), y + r * 1.4))
 
     # ---- cities ----
@@ -450,18 +479,29 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
     # ---- frame, title, scale, compass ----
     mx0, my0 = pad_x - 6, pad_top - 6
     mx1, my1 = int(pad_x + hw * (w + 0.5)) + 6, int(pad_top + vs * (h - 1) + 2 * r) + 6
-    out = Image.new("RGB", img.size, PAPER)
+    INK_ = TH["ink"]
+    out = Image.new("RGB", img.size, TH["paper"])
     clip = Image.new("L", img.size, 0)
     ImageDraw.Draw(clip).rectangle((mx0 + 6, my0 + 6, mx1 - 6, my1 - 6), fill=255)
     out.paste(img, (0, 0), clip)
     d = ImageDraw.Draw(out, "RGBA")
-    d.rectangle((mx0, my0, mx1, my1), outline=INK, width=3)
-    d.rectangle((mx0 - 7, my0 - 7, mx1 + 7, my1 + 7), outline=INK, width=1)
+    d.rectangle((mx0, my0, mx1, my1), outline=TH["frame"], width=3)
+    d.rectangle((mx0 - 7, my0 - 7, mx1 + 7, my1 + 7), outline=TH["frame"], width=1)
+    if TH["hexes"]:                              # gold corner diamonds
+        for (qx, qy) in ((mx0, my0), (mx1, my0), (mx0, my1), (mx1, my1)):
+            k = r * 0.9
+            d.polygon([(qx, qy - k), (qx + k, qy), (qx, qy + k), (qx - k, qy)], fill=TH["frame"], outline=TH["paper"])
+        ty = pad_top * 0.46
+        for side in (-1, 1):                     # rules either side of the title
+            x0 = W / 2 + side * r * 13
+            d.line((x0, ty, x0 + side * r * 22, ty), fill=TH["frame"], width=2)
+            d.polygon([(x0 + side * r * 22, ty - r * 0.4), (x0 + side * r * 22.6, ty),
+                       (x0 + side * r * 22, ty + r * 0.4)], fill=TH["frame"])
 
     ft = _font(int(r * 4.4), bold=True)
     fs = _font(int(r * 1.8), italic=True)
-    d.text((W / 2, pad_top * 0.46), title.upper(), font=ft, fill=INK, anchor="mm")
-    d.text((W / 2, pad_top * 0.80), subtitle, font=fs, fill=(90, 74, 56), anchor="mm")
+    d.text((W / 2, pad_top * 0.46), title.upper(), font=ft, fill=TH["title"], anchor="mm")
+    d.text((W / 2, pad_top * 0.80), subtitle, font=fs, fill=TH["ink2"], anchor="mm")
 
     # scale bar (km per hex from the grid)
     km_per_hex = (proj.settings.get("hexKm") or 7.3)
@@ -470,15 +510,15 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
     bx0, by0 = mx0 + r * 2.5, my1 - r * 2.5
     for i in range(4):
         x0 = bx0 + i * bar_px / 4
-        d.rectangle((x0, by0, x0 + bar_px / 4, by0 + r * 0.45), fill=INK if i % 2 == 0 else (250, 245, 232), outline=INK)
+        d.rectangle((x0, by0, x0 + bar_px / 4, by0 + r * 0.45), fill=INK_ if i % 2 == 0 else (250, 245, 232), outline=INK_)
     fl = _font(int(r * 0.95))
     halo_text((bx0, by0 - r * 0.4), "0", fl, anchor="ms", hw_=2)
     halo_text((bx0 + bar_px, by0 - r * 0.4), f"{bar_km} km", fl, anchor="ms", hw_=2)
 
     # compass
     cx, cy, cr = mx1 - r * 3.2, my0 + r * 3.6, r * 1.8
-    d.polygon([(cx, cy - cr), (cx + cr * 0.32, cy), (cx, cy + cr * 0.25), (cx - cr * 0.32, cy)], fill=INK)
-    d.polygon([(cx, cy + cr), (cx + cr * 0.32, cy), (cx, cy - cr * 0.25), (cx - cr * 0.32, cy)], fill=(250, 245, 232), outline=INK)
+    d.polygon([(cx, cy - cr), (cx + cr * 0.32, cy), (cx, cy + cr * 0.25), (cx - cr * 0.32, cy)], fill=INK_)
+    d.polygon([(cx, cy + cr), (cx + cr * 0.32, cy), (cx, cy - cr * 0.25), (cx - cr * 0.32, cy)], fill=(250, 245, 232), outline=INK_)
     halo_text((cx, cy - cr - r * 0.3), "N", _font(int(r * 1.3), bold=True), anchor="ms", hw_=2)
 
     # legend
@@ -506,10 +546,10 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
                 d.line((x + k * s, y, x + k * s + s * 0.6, y), fill=col, width=3)
         elif kind == "pale":
             d.rectangle((x, y - s, x + 2.6 * s, y + s), fill=col, outline=(150, 140, 120))
-        d.text((x + 3.2 * s, y), label, font=fl2, fill=INK, anchor="lm")
+        d.text((x + 3.2 * s, y), label, font=fl2, fill=INK_, anchor="lm")
         x += 3.2 * s + d.textlength(label, font=fl2) + r * 1.6
     note = "Relevo: NOAA ETOPO 2022 · Rios: WWF HydroRIVERS · Municípios: IBGE · Natural Earth"
-    d.text((mx1, ly), note, font=_font(int(r * 0.8), italic=True), fill=(110, 96, 78), anchor="rm")
+    d.text((mx1, ly), note, font=_font(int(r * 0.8), italic=True), fill=TH["ink2"], anchor="rm")
 
     out.save(out_path, optimize=True)
     return out_path
@@ -517,6 +557,7 @@ def render(proj, out_path, r=12.0, title="Paraná", subtitle="um mapa para Civil
 
 if __name__ == "__main__":
     key = sys.argv[1] if len(sys.argv) > 1 else "parana"
-    dst = sys.argv[2] if len(sys.argv) > 2 else f"build/{key}-map.png"
+    style = sys.argv[3] if len(sys.argv) > 3 else "atlas"
+    dst = sys.argv[2] if len(sys.argv) > 2 else f"build/{key}-map-{style}.png"
     p = MapProject.load(key)
-    print(render(p, dst))
+    print(render(p, dst, style=style))
