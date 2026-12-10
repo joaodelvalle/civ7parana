@@ -149,6 +149,28 @@ def build(proj):
           <Item>ui/map-icon.js</Item>
         </UIScripts>"""
 
+    # ---- optional rule changes (map.json settings.rules) ----
+    rule_items = ""
+    rules = s.get("rules") or {}
+    if rules.get("noRazeInfluencePenalty"):
+        (out / "data").mkdir(exist_ok=True)
+        (out / "data" / "rules-no-raze-penalty.sql").write_text(
+            "-- Razing settlements no longer costs Influence per turn. The age modules\n"
+            "-- attach this modifier to every civ trait; loaded late (LoadOrder) to run after them.\n"
+            "DELETE FROM TraitModifiers WHERE ModifierId = 'TRAIT_MOD_NEGATIVE_INFLUENCE_RAZED_SETTLEMENTS';\n",
+            encoding="utf-8")
+        rule_items = f"""
+    <ActionGroup id="{mod_id}-rules" scope="game" criteria="always">
+      <Properties>
+        <LoadOrder>6000</LoadOrder>
+      </Properties>
+      <Actions>
+        <UpdateDatabase>
+          <Item>data/rules-no-raze-penalty.sql</Item>
+        </UpdateDatabase>
+      </Actions>
+    </ActionGroup>"""
+
     # ---- .modinfo ----
     modinfo = f"""<?xml version="1.0" encoding="utf-8"?>
 <Mod id="{mod_id}" version="1" xmlns="ModInfo">
@@ -181,7 +203,7 @@ def build(proj):
           <Item>data/maps.xml</Item>
         </UpdateDatabase>{ui_items}
       </Actions>
-    </ActionGroup>{text_group}
+    </ActionGroup>{text_group}{rule_items}
   </ActionGroups>
 </Mod>
 """

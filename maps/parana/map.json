@@ -59508,5 +59508,9 @@
         ]
       ]
     }
-  ]
+  ],
+  "settings": {},
+  "rules": {
+    "noRazeInfluencePenalty": true
+  }
 }
