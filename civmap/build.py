@@ -152,13 +152,22 @@ def build(proj):
     # ---- optional rule changes (map.json settings.rules) ----
     rule_items = ""
     rules = s.get("rules") or {}
+    drop = []
     if rules.get("noRazeInfluencePenalty"):
+        drop.append(("TRAIT_MOD_NEGATIVE_INFLUENCE_RAZED_SETTLEMENTS", "arrasar: -2 influência/turno por assentamento (escala com a era)"))
+    if rules.get("noConquestInfluencePenalty"):
+        drop.append(("TRAIT_MOD_NEGATIVE_INFLUENCE_CONQUERED_SETTLEMENTS", "conquistar: -2 influência/turno por assentamento (escala com a era)"))
+    if rules.get("noOverCapHappinessPenalty"):
+        drop.append(("TRAIT_MOD_PENALTY_OVER_SETTLEMENT_CAP_SETTLEMENTS", "acima do limite: -5 felicidade em cada assentamento por assentamento excedente"))
+    if drop:
         (out / "data").mkdir(exist_ok=True)
-        (out / "data" / "rules-no-raze-penalty.sql").write_text(
-            "-- Razing settlements no longer costs Influence per turn. The age modules\n"
-            "-- attach this modifier to every civ trait; loaded late (LoadOrder) to run after them.\n"
-            "DELETE FROM TraitModifiers WHERE ModifierId = 'TRAIT_MOD_NEGATIVE_INFLUENCE_RAZED_SETTLEMENTS';\n",
-            encoding="utf-8")
+        sql = ["-- Optional rule changes from map.json \"rules\". The age modules attach these",
+               "-- modifiers to every civ trait; this group loads late (LoadOrder) to run after them.",
+               "-- Applies to NEW games: a saved game keeps the modifiers it already has."]
+        for mid, why in drop:
+            sql.append(f"-- {why}")
+            sql.append(f"DELETE FROM TraitModifiers WHERE ModifierId = '{mid}';")
+        (out / "data" / "rules.sql").write_text("\n".join(sql) + "\n", encoding="utf-8")
         rule_items = f"""
     <ActionGroup id="{mod_id}-rules" scope="game" criteria="always">
       <Properties>
@@ -166,7 +175,7 @@ def build(proj):
       </Properties>
       <Actions>
         <UpdateDatabase>
-          <Item>data/rules-no-raze-penalty.sql</Item>
+          <Item>data/rules.sql</Item>
         </UpdateDatabase>
       </Actions>
     </ActionGroup>"""

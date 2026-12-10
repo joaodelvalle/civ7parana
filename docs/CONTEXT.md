@@ -36,6 +36,7 @@ Dono: João (Curitiba). Jogo: Civ VII 1.5.x no Windows, com DLCs.
 | Maravilhas | Lugares reais com maravilhas do jogo, renomeadas: Cataratas do Iguaçu (Iguazu), Vila Velha (Zhangjiajie), Guartelá (Grand Canyon), Pico Paraná (Machapuchare), Araucárias (Redwood). Mais algumas aleatórias, sempre longe de água (a ≥2 hexes de mar, lago ou rio navegável). |
 | Recursos | Aleatórios do jogo, mais ~50 plausíveis por região (cavalos e lã nos Campos Gerais, café e algodão no norte, peixe no litoral, chá onde há erva-mate…). |
 | Cidades | Cidade fundada por você recebe o nome da maior cidade real livre: ≥15 mil hab. a até 4 hexes; senão ≥15 mil a até 7; senão qualquer tamanho a até 4, 7, 12. Só nomes do mesmo lado da divisa. Conquistadas e nomes já definidos não mudam. IA não pode ser renomeada (o jogo só deixa o dono). 854 nomes de PR, SP, SC, MS, Paraguai e Misiones. |
+| Regras opcionais | `map.json` → `rules`: sem penalidade de influência por arrasar ou conquistar, e sem a penalidade de felicidade por passar do limite de assentamentos (−5 em cada assentamento por excedente). Removem os modificadores dos traços de civilização; valem só para jogos novos. Pedido do João para jogar conquistando depois de desligar as vitórias. |
 | Ícone | Ícone no estilo dos mapas oficiais na tela de escolha (script de UI, o jogo não tem campo de ícone para mod) e categoria Regional. |
 | Penhascos | Queríamos nas escarpas, com passagens. Estão **desligados** porque quebravam os rios (veja CIV7-NOTES). |
 

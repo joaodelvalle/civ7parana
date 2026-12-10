@@ -50,3 +50,8 @@ Versão do jogo nos testes: 1.5.x, com DLCs (inclusive as maravilhas de montanha
 ## Nomes de cidades
 - `CityInitialized` dispara também em cidade conquistada e ao carregar o save. Renomear só quando `city.originalOwner === city.owner` e o nome cru ainda é chave `LOC_` (nome padrão).
 - `maps/<key>/city-restore.json`: reparo pontual de um jogo antigo ("x,y" → nome original), aplicado só a cidades conquistadas que ainda têm o nome que demos.
+
+## Penalidades de expansão (dados do jogo)
+- `TRAIT_MOD_NEGATIVE_INFLUENCE_RAZED_SETTLEMENTS` e `..._CONQUERED_SETTLEMENTS`: −2 influência/turno por assentamento arrasado ou conquistado, `ScaleByGameAge` (maior a cada era). Aparecem como "Other" no relatório de rendimentos.
+- `TRAIT_MOD_PENALTY_OVER_SETTLEMENT_CAP_SETTLEMENTS`: −5 felicidade em cada assentamento por assentamento acima do limite.
+- Remover de `TraitModifiers` (LoadOrder alto, depois dos módulos de era) só vale em jogo novo: o save guarda os modificadores já aplicados (testado no turno 301).

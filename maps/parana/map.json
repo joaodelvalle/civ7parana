@@ -59511,6 +59511,8 @@
   ],
   "settings": {},
   "rules": {
-    "noRazeInfluencePenalty": true
+    "noRazeInfluencePenalty": true,
+    "noConquestInfluencePenalty": true,
+    "noOverCapHappinessPenalty": true
   }
 }
