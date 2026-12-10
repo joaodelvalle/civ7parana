@@ -118,9 +118,12 @@ def build(proj):
         restore = json.loads(rpath.read_text(encoding="utf-8")) if rpath.exists() else {}
         names_js = names_js.replace("{{RESTORE}}", json.dumps(restore, ensure_ascii=False))
         (out / "ui" / "city-names.js").write_text(names_js, encoding="utf-8")
+        (out / "ui" / "diag-influence.js").write_text(
+            (TEMPLATE.parent / "diag-influence.js").read_text(encoding="utf-8"), encoding="utf-8")
         ui_items += """
         <UIScripts>
           <Item>ui/city-names.js</Item>
+          <Item>ui/diag-influence.js</Item>
         </UIScripts>"""
 
     name = s["name"]
